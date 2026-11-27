@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIAS — Program Agama Lansia 3 Bulan (Presentasi Asatidzah)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================
+       THEME: Soft Sage & Warm Sand (Menenangkan & Nyaman Mata)
+       ========================================================= */
+    :root {
+      --bg: #faf7f2;
+      --bg-alt: #f3efe6;
+      --surface: #ffffff;
+      --surface-sage: #edf2ee;
+      --surface-sand: #f6efe4;
+
+      --text: #242b26;
+      --text-muted: #56635a;
+      --border: #dfe5dc;
+      --border-strong: #c8d3c6;
+
+      --sage: #4a6b5d;
+      --sage-dark: #365246;
+      --sage-soft: #e2ece6;
+      --sage-text: #2c473b;
+
+      --sand-gold: #a97b38;
+      --sand-gold-soft: #f7ebd7;
+
+      --aqidah-bg: #e7f0eb;
+      --aqidah-text: #2b5442;
+      --fiqih-bg: #f6ebd9;
+      --fiqih-text: #7d5318;
+      --tazkiyah-bg: #e8eef4;
+      --tazkiyah-text: #2e4c6b;
+
+      --shadow-sm: 0 2px 10px rgba(36, 43, 38, 0.05);
+      --shadow-md: 0 10px 28px rgba(36, 43, 38, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #171c19;
+      --bg-alt: #1e2420;
+      --surface: #222925;
+      --surface-sage: #26312b;
+      --surface-sand: #2c2821;
+
+      --text: #eef1ec;
+      --text-muted: #aeb9b0;
+      --border: #323c35;
+      --border-strong: #414e45;
+
+      --sage: #7ea895;
+      --sage-dark: #94bda9;
+      --sage-soft: #263830;
+      --sage-text: #b7d9c8;
+
+      --sand-gold: #dfb36f;
+      --sand-gold-soft: #382f20;
+
+      --aqidah-bg: #23382e;
+      --aqidah-text: #9ed1b7;
+      --fiqih-bg: #3a301f;
+      --fiqih-text: #ecc382;
+      --tazkiyah-bg: #23303e;
+      --tazkiyah-text: #9fc4e8;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ar {
+      font-family: "Amiri", "Traditional Arabic", serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* =========================================================
+       STICKY NAVBAR
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .brand-mark {
+      color: #161c18;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage-text);
+      background: var(--sage-soft);
+    }
+
+    .presenter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--sage);
+      background: var(--surface-sage);
+    }
+
+    .btn-present {
+      border: none;
+      background: var(--sage);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    html[data-theme="dark"] .btn-present {
+      color: #161c18;
+    }
+
+    .btn-present:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       HERO SECTION
+       ========================================================= */
+    .hero {
+      position: relative;
+      padding: 58px 0 52px;
+      background: radial-gradient(circle at 85% 15%, var(--sage-soft) 0%, transparent 45%),
+                  radial-gradient(circle at 12% 85%, var(--sand-gold-soft) 0%, transparent 42%),
+                  var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-bismillah {
+      font-size: 1.55rem;
+      color: var(--sand-gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary-lg {
+      border: none;
+      background: var(--sage);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+    }
+
+    html[data-theme="dark"] .btn-primary-lg {
+      color: #161c18;
+    }
+
+    .btn-primary-lg:hover {
+      background: var(--sage-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary-lg {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary-lg:hover {
+      background: var(--surface-sage);
+      border-color: var(--sage);
+    }
+
+    .hero-stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stats-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      background: var(--surface-sage);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--sage);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .shortcut-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--bg-alt);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       SECTIONS & CARDS
+       ========================================================= */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 720px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-sage {
+      background: var(--surface-sage);
+      border-color: var(--border-strong);
+    }
+
+    .card-sand {
+      background: var(--surface-sand);
+      border-color: color-mix(in srgb, var(--sand-gold) 30%, var(--border));
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--sage);
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .badge-num {
+      color: #161c18;
+    }
+
+    /* Collapsible Presenter Script */
+    .script-box {
+      margin-bottom: 26px;
+      background: var(--surface-sand);
+      border: 1px solid color-mix(in srgb, var(--sand-gold) 35%, var(--border));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .script-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .script-toggle:hover {
+      background: color-mix(in srgb, var(--sand-gold) 10%, transparent);
+    }
+
+    .script-body {
+      padding: 0 22px 20px;
+      border-top: 1px dashed color-mix(in srgb, var(--sand-gold) 35%, var(--border));
+      display: none;
+    }
+
+    .script-box.open .script-body {
+      display: block;
+    }
+
+    .script-quote {
+      margin-top: 14px;
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--sand-gold);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: var(--surface-sage);
+      color: var(--sage-text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Curriculum Controls */
+    .curriculum-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--sage);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      color: #161c18;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--sage);
+    }
+
+    .month-block {
+      margin-bottom: 26px;
+    }
+
+    .month-header {
+      background: var(--surface-sage);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .month-header h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sage-text);
+    }
+
+    .month-header span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .session-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag-aqidah { background: var(--aqidah-bg); color: var(--aqidah-text); }
+    .tag-fiqih { background: var(--fiqih-bg); color: var(--fiqih-text); }
+    .tag-tazkiyah { background: var(--tazkiyah-bg); color: var(--tazkiyah-text); }
+
+    /* =========================================================
+       SCHEDULER 9 USTADZ
+       ========================================================= */
+    .scheduler-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scheduler-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .save-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-text);
+    }
+
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .teacher-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+
+    .teacher-slot-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sage-text);
+      background: var(--sage-soft);
+      padding: 3px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .teacher-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .teacher-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .month-assign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .month-assign-card {
+      background: var(--surface-sage);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .month-assign-card h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--sage-text);
+      margin-bottom: 10px;
+    }
+
+    .assign-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .assign-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .assign-row label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .assign-select, .session-teacher-select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .session-teacher-select {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      padding: 5px 7px;
+      background: var(--bg);
+    }
+
+    .session-teacher-select.is-override {
+      border-color: var(--sand-gold);
+      background: var(--sand-gold-soft);
+    }
+
+    .override-note {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--fiqih-text);
+    }
+
+    .rekap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .rekap-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .rekap-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* Penanggalan & Jam Kajian */
+    .date-config-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface-sand);
+      border: 1px solid color-mix(in srgb, var(--sand-gold) 30%, var(--border));
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .date-config-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .date-config-row.times-row {
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 10px;
+      border-top: 1px dashed color-mix(in srgb, var(--sand-gold) 30%, var(--border));
+    }
+
+    /* =========================================================
+       VISUAL MONTHLY CALENDAR GRID
+       ========================================================= */
+    .calendar-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calendar-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calendar-month-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      min-width: 170px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .cal-weekday {
+      background: var(--surface-sage);
+      color: var(--sage-text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 9px 4px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-weekday.is-sunday {
+      color: #b91c1c;
+    }
+
+    .cal-cell {
+      min-height: 104px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cal-cell.is-empty {
+      background: var(--bg);
+      opacity: 0.55;
+    }
+
+    .cal-cell.is-holiday {
+      background: color-mix(in srgb, #fee2e2 38%, var(--surface));
+    }
+
+    html[data-theme="dark"] .cal-cell.is-holiday {
+      background: color-mix(in srgb, #7f1d1d 28%, var(--surface));
+    }
+
+    .cal-cell-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .cal-day-num {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cal-cell.is-sunday .cal-day-num,
+    .cal-cell.is-holiday .cal-day-num {
+      color: #dc2626;
+    }
+
+    html[data-theme="dark"] .cal-cell.is-sunday .cal-day-num,
+    html[data-theme="dark"] .cal-cell.is-holiday .cal-day-num {
+      color: #fca5a5;
+    }
+
+    .cal-hijri-num {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cal-holiday-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .cal-holiday-badge.is-cuti {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    html[data-theme="dark"] .cal-holiday-badge {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    html[data-theme="dark"] .cal-holiday-badge.is-cuti {
+      background: #7c2d12;
+      color: #fed7aa;
+    }
+
+    .cal-session-pill {
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      padding: 5px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .cal-session-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cal-session-pill.pill-aqidah { background: var(--aqidah-bg); color: var(--aqidah-text); border-left: 3px solid var(--sage); }
+    .cal-session-pill.pill-fiqih { background: var(--fiqih-bg); color: var(--fiqih-text); border-left: 3px solid var(--sand-gold); }
+    .cal-session-pill.pill-tazkiyah { background: var(--tazkiyah-bg); color: var(--tazkiyah-text); border-left: 3px solid #3b82f6; }
+
+    .session-holiday-warn {
+      margin-top: 4px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .session-holiday-warn.is-cuti {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    html[data-theme="dark"] .session-holiday-warn {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 3px var(--sand-gold); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .cell-highlight {
+      animation: pulseHighlight 1.6s ease;
+    }
+
+    @media (max-width: 960px) {
+      .date-config-row, .date-config-row.times-row {
+        grid-template-columns: 1fr;
+      }
+      .cal-grid {
+        font-size: 0.75rem;
+      }
+      .cal-cell {
+        min-height: 82px;
+        padding: 4px;
+      }
+    }
+
+    .date-config-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-config-field label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--fiqih-text);
+    }
+
+    .date-config-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 9px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .date-config-input:focus {
+      border-color: var(--sage);
+    }
+
+    .session-date-box {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--surface-sage);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .session-date-box.is-date-override {
+      background: var(--sand-gold-soft);
+      border-color: var(--sand-gold);
+    }
+
+    .session-date-masehi {
+      font-weight: 800;
+      color: var(--sage-text);
+    }
+
+    .session-date-hijri {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .session-date-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .session-date-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .mini-reset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .teachers-grid, .month-assign-grid, .rekap-grid, .date-config-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Timeline 60 Menit */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .time-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sage);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .time-card.gold-top {
+      border-top-color: var(--sand-gold);
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-soft);
+      color: var(--sage-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Drive Cards */
+    .drive-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .drive-card:hover {
+      border-color: var(--sage);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .drive-card.primary-drive {
+      background: var(--surface-sage);
+      border-color: var(--sage);
+    }
+
+    .drive-cta {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* List styling */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--sage);
+      font-weight: 900;
+    }
+
+    .clean-list li strong {
+      color: var(--text);
+    }
+
+    /* =========================================================
+       FULLSCREEN SLIDE MODE OVERLAY
+       ========================================================= */
+    .slide-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+
+    .slide-overlay.active {
+      display: flex;
+    }
+
+    .slide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 26px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      gap: 12px;
+    }
+
+    .slide-progress-track {
+      height: 4px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--sage);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .slide-stage {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 26px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slide-nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       RESPONSIVE & PRINT
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-4, .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .slide-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @media print {
+      .navbar, .hero-actions, .presenter-controls, .curriculum-controls, .slide-overlay, .shortcut-note {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .card, .table-wrap, .time-card, .drive-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .script-body {
+        display: block !important;
+      }
+      .month-block {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Presenter Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">KIAS</div>
+        <div class="brand-text">
+          <span class="brand-title">KIAS — Program Agama Lansia 3 Bulan</span>
+          <span class="brand-sub">Presentasi &amp; Koordinasi Para Ustadz (Manhaj Salaf)</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Bagian">
+        <a href="#pengantar">Pengantar</a>
+        <a href="#struktur">Struktur &amp; Kitab</a>
+        <a href="#kurikulum">Kurikulum 36 Sesi</a>
+        <a href="#alur">Alur 60 Menit</a>
+        <a href="#modul-diskusi">Modul &amp; Diskusi</a>
+      </nav>
+
+      <div class="presenter-controls">
+        <button class="icon-btn" id="fontDecBtn" title="Perkecil Ukuran Teks">A-</button>
+        <button class="icon-btn" id="fontIncBtn" title="Perbesar Ukuran Teks">A+</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang / Gelap">🌙</button>
+        <button class="icon-btn" id="printBtn" title="Cetak atau Simpan PDF">🖨️ PDF</button>
+        <button class="btn-present" id="startPresentBtn">
+          <span>▶</span> Mode Slide
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">🕌 Rapat Koordinasi &amp; Pengenalan Program • Untuk Para Asatidzah</div>
+        <span class="hero-bismillah ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+        <h1 class="hero-title">Program Agama Lansia 3 Bulan (Manhaj Salaf)</h1>
+        <p class="hero-desc">
+          Kurikulum terstruktur khusus untuk membimbing orang tua dan lansia dalam mengokohkan tauhid, memahami fiqih uzur harian yang praktis, serta meraih ketenangan batin dan <em>husnul khatimah</em> secara daring.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary-lg" id="heroStartSlideBtn">
+            <span>▶</span> Mulai Presentasi (11 Slide)
+          </button>
+          <a href="#pengantar" class="btn-secondary-lg">
+            <span>↓</span> Jelajahi Materi
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <div class="stats-card-header">
+          <span>Ringkasan Program KIAS</span>
+          <span style="color: var(--sage); font-size: 0.85rem;">Daring • Zoom / Meet</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Bulan (12 Pekan)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">36</div>
+            <div class="stat-label">Sesi Terstruktur</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3×</div>
+            <div class="stat-label">Pertemuan / Pekan</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">60'</div>
+            <div class="stat-label">Durasi per Sesi</div>
+          </div>
+        </div>
+        <div class="shortcut-note">
+          Pintasan Slide: <kbd>←</kbd> <kbd>→</kbd> pindah slide • <kbd>Esc</kbd> keluar Mode Slide
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Pengantar & Latar Belakang -->
+  <section class="section" id="pengantar">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Bagian 01 • Pengantar &amp; Latar Belakang</span>
+        <h2 class="section-title">Mengapa Program Khusus Lansia Ini Dibuat?</h2>
+        <p class="section-sub">Memahami kebutuhan spesifik para sepuh umat agar mereka tetap bersemangat menuntut ilmu tanpa terbebani kondisi fisik.</p>
+      </div>
+
+      <!-- Toggleable Panduan Lisan -->
+      <div class="script-box" id="scriptBox">
+        <button class="script-toggle" id="scriptToggleBtn" aria-expanded="false">
+          <span>🎙️ Kalimat Pembuka Singkat (Panduan Lisan Presentasi — Klik untuk Buka/Tutup)</span>
+          <span id="scriptArrow">▼</span>
+        </button>
+        <div class="script-body">
+          <div class="script-quote">
+            "Assalamu'alaikum Warahmatullahi Wabarakatuh. Alhamdulillah, wash-shalatu was-salamu 'ala Rasulillah, wa 'ala alihi wa shahbihi ajma'in. Yang kami hormati para asatidzah, guru-guru kami yang semoga senantiasa dijaga dan dirahmati oleh Allah Ta'ala. Terima kasih atas kesediaan waktu Bapak Ustadz sekalian untuk hadir dalam rapat koordinasi dan pengenalan <strong>Program Agama Lansia 3 Bulan</strong> ini. Semoga pertemuan ini menjadi amal jariyah dan langkah awal yang berkah dalam melayani para sepuh umat ini."
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card card-sage">
+          <div class="card-title"><span class="badge-num">1</span> Semangat Tinggi, Keterbatasan Fisik</div>
+          <p style="color: var(--text-muted);">
+            Banyak orang tua dan lansia memiliki semangat yang sangat tinggi untuk memperdalam agama di usia senja. Namun, mereka sering terkendala keterbatasan fisik (lemah stamina, nyeri sendi, atau gangguan mobilitas) untuk hadir secara rutin ke majelis taklim tatap muka.
+          </p>
+        </div>
+        <div class="card card-sage">
+          <div class="card-title"><span class="badge-num">2</span> Kebutuhan Kurikulum Khusus</div>
+          <p style="color: var(--text-muted);">
+            Kajian umum sering kali bertempo terlalu cepat, berdurasi panjang, dan belum secara khusus menjawab problem ibadah harian lansia: shalat saat nyeri lutut/duduk di kursi, lupa jumlah rakaat, masalah beser (<em>salasul baul</em>), perban/infus, tayammum di tempat tidur, hingga fidyah puasa.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 16px;">🎯 Visi &amp; Tujuan Akhir Program</h3>
+        <div class="grid-3">
+          <div class="card card-sand" style="padding: 18px;">
+            <strong style="display:block; margin-bottom:6px; color: var(--sage-text);">1. Mengokohkan Tauhid &amp; Ma'rifatullah</strong>
+            <span style="font-size:0.92rem; color: var(--text-muted);">Menanamkan pengenalan mendalam kepada Allah Ta'ala sebagai sumber ketenangan batin sekaligus bekal utama menjawab tiga pertanyaan di alam kubur.</span>
+          </div>
+          <div class="card card-sand" style="padding: 18px;">
+            <strong style="display:block; margin-bottom:6px; color: var(--sage-text);">2. Panduan Fiqih Uzur Sah &amp; Praktis</strong>
+            <span style="font-size:0.92rem; color: var(--text-muted);">Memberikan kemudahan (<em>rukhshah</em>) dalam beribadah sesuai prinsip syariat dan Sunnah Nabi ﷺ tanpa memberatkan kondisi fisik peserta.</span>
+          </div>
+          <div class="card card-sand" style="padding: 18px;">
+            <strong style="display:block; margin-bottom:6px; color: var(--sage-text);">3. Ketenangan Batin &amp; Husnul Khatimah</strong>
+            <span style="font-size:0.92rem; color: var(--text-muted);">Menumbuhkan kelapangan dada, melatih prasangka baik (<em>husnudzon</em>) kepada Allah, dan membimbing persiapan mental serta amalan menuju <em>husnul khatimah</em>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Struktur Program & Rujukan Kitab -->
+  <section class="section section-alt" id="struktur">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Bagian 02 • Format &amp; Rujukan Ilmiah</span>
+        <h2 class="section-title">Gambaran Umum Format &amp; Rujukan Kitab Utama</h2>
+        <p class="section-sub">Seluruh materi disusun terstandar dan disandarkan pada kitab-kitab induk <em>Ahlus Sunnah wal Jama'ah</em>.</p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Parameter</th>
+              <th>Keterangan Dokumen &amp; Operasional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nama Program</strong></td>
+              <td>Program Agama Lansia 3 Bulan (Manhaj Salaf) — KIAS</td>
+            </tr>
+            <tr>
+              <td><strong>Format &amp; Durasi</strong></td>
+              <td>Daring (<em>online</em> via Zoom / Google Meet), <strong>3× pertemuan sepekan</strong>, <strong>60 menit</strong> per sesi</td>
+            </tr>
+            <tr>
+              <td><strong>Total Pertemuan</strong></td>
+              <td>3 Bulan (12 Pekan / Total <strong>36 Sesi</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Pola Kurikulum Pekanan</strong></td>
+              <td>
+                <span class="session-tag tag-aqidah">Sesi 1: Aqidah</span> &nbsp;
+                <span class="session-tag tag-fiqih">Sesi 2: Fiqih Ibadah &amp; Uzur</span> &nbsp;
+                <span class="session-tag tag-tazkiyah">Sesi 3: Tazkiyatun Nufus &amp; Doa</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Kesiapan Bahan Ajar</strong></td>
+              <td>Seluruh <strong>36 modul materi pengajar</strong> sudah selesai disusun lengkap dengan dalil terverifikasi dan tersimpan di Google Drive</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="session-tag tag-aqidah">Rujukan Bidang Aqidah</span>
+          <h3 class="card-title" style="margin-top: 6px;">Aqidah &amp; Tauhid</h3>
+          <ul class="clean-list">
+            <li><strong>Al-Ushul Ats-Tsalatsah</strong> (<em>Syaikh Muhammad bin Abdul Wahhab</em>)</li>
+            <li><strong>Syarah Tsalatsatul Ushul</strong> (<em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>)</li>
+            <li><strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong> (<em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="session-tag tag-fiqih">Rujukan Bidang Fiqih</span>
+          <h3 class="card-title" style="margin-top: 6px;">Fiqih Ibadah &amp; Uzur</h3>
+          <ul class="clean-list">
+            <li><strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong> (<em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>)</li>
+            <li><strong>Thaharah wa Shalatul Maridh / Fiqih Orang Sakit</strong> (<em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="session-tag tag-tazkiyah">Rujukan Tazkiyatun Nufus</span>
+          <h3 class="card-title" style="margin-top: 6px;">Adab, Hati &amp; Doa</h3>
+          <ul class="clean-list">
+            <li><strong>Riyadhus Shalihin</strong> (<em>Imam An-Nawawi</em>, dengan <em>Syarah Riyadhus Shalihin</em> oleh <em>Syaikh Ibnu Utsaimin</em>)</li>
+            <li><strong>Hisnul Muslim</strong> (<em>Syaikh Sa'id bin Ali bin Wahf Al-Qahthani</em>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Peta Kurikulum 3 Bulan (36 Sesi) -->
+  <section class="section" id="kurikulum">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Bagian 03 • Peta Kurikulum &amp; Penjadwalan 9 Ustadz</span>
+        <h2 class="section-title">Rincian 12 Pekan / 36 Sesi &amp; Pilih Ustadz Pengajar</h2>
+        <p class="section-sub">Atur daftar 9 ustadz pengajar (3 ustadz per bulan), tentukan pengampu per bidang atau ganti khusus per sesi, lalu salin jadwalnya.</p>
+      </div>
+
+      <!-- Panel Penjadwalan 9 Ustadz -->
+      <div class="scheduler-panel" id="schedulerPanel">
+        <div class="scheduler-header">
+          <div>
+            <h3 style="font-size:1.08rem; font-weight:800;">👨‍🏫 Daftar 9 Ustadz &amp; Penugasan 3 Ustadz per Bulan</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Isi nama 9 ustadz (bisa diisi belakangan saat rapat), lalu pilih pengampu untuk masing-masing bidang per bulan.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="save-status-pill" id="saveStatusPill">⏳ Memuat jadwal...</span>
+            <button class="icon-btn" id="autoAssignBtn" type="button" title="Isi otomatis U1-U3 untuk Bulan 1, U4-U6 untuk Bulan 2, U7-U9 untuk Bulan 3">✨ Isi Otomatis 3/Bulan</button>
+            <button class="icon-btn" id="resetScheduleBtn" type="button" title="Kosongkan pilihan jadwal">↺ Reset Jadwal</button>
+          </div>
+        </div>
+
+        <div class="date-config-bar" id="dateConfigBar">
+          <div class="date-config-row">
+            <div class="date-config-field">
+              <label for="startDateInput">📅 Tanggal Mulai Program</label>
+              <input type="date" id="startDateInput" class="date-config-input" />
+            </div>
+            <div class="date-config-field">
+              <label for="dayAqidahSelect">Hari Sesi 1 (Aqidah)</label>
+              <select id="dayAqidahSelect" class="date-config-input"></select>
+            </div>
+            <div class="date-config-field">
+              <label for="dayFiqihSelect">Hari Sesi 2 (Fiqih)</label>
+              <select id="dayFiqihSelect" class="date-config-input"></select>
+            </div>
+            <div class="date-config-field">
+              <label for="dayTazkiyahSelect">Hari Sesi 3 (Tazkiyah)</label>
+              <select id="dayTazkiyahSelect" class="date-config-input"></select>
+            </div>
+          </div>
+          <div class="date-config-row times-row">
+            <div class="date-config-field">
+              <label for="timeAqidahInput">⏰ Jam Kajian Aqidah</label>
+              <input type="text" id="timeAqidahInput" class="date-config-input" placeholder="08.00–09.00 WIB" />
+            </div>
+            <div class="date-config-field">
+              <label for="timeFiqihInput">⏰ Jam Kajian Fiqih Uzur</label>
+              <input type="text" id="timeFiqihInput" class="date-config-input" placeholder="09.30–10.30 WIB" />
+            </div>
+            <div class="date-config-field">
+              <label for="timeTazkiyahInput">⏰ Jam Kajian Tazkiyatun Nufus</label>
+              <input type="text" id="timeTazkiyahInput" class="date-config-input" placeholder="16.00–17.00 WIB" />
+            </div>
+          </div>
+        </div>
+
+        <div class="teachers-grid" id="teachersGrid"></div>
+        <div class="month-assign-grid" id="monthAssignGrid"></div>
+      </div>
+
+      <!-- Visual Monthly Calendar Grid -->
+      <div class="calendar-card" id="visualCalendarCard">
+        <div class="calendar-topbar">
+          <div>
+            <h3 style="font-size:1.08rem; font-weight:800;">🗓️ Kalender Jadwal &amp; Tanggal Merah Pemerintah</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Klik sesi pada kalender untuk langsung menuju pengaturan ustadz &amp; tanggal sesi tersebut.</p>
+          </div>
+          <div class="calendar-nav">
+            <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Bulan Sebelumnya">←</button>
+            <span class="calendar-month-title" id="calMonthTitle">Desember 2026</span>
+            <button type="button" class="icon-btn" id="calNextBtn" aria-label="Bulan Berikutnya">→</button>
+          </div>
+        </div>
+        <div class="calendar-legend" style="margin-bottom: 12px;">
+          <span class="legend-dot"><span class="legend-swatch" style="background:var(--sage);"></span> Aqidah</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:var(--sand-gold);"></span> Fiqih Uzur</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#3b82f6;"></span> Tazkiyatun Nufus</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#dc2626;"></span> Libur Nasional Pemerintah</span>
+          <span class="legend-dot"><span class="legend-swatch" style="background:#ea580c;"></span> Cuti Bersama</span>
+        </div>
+        <div id="visualCalendarGrid"></div>
+      </div>
+
+      <div class="curriculum-controls">
+        <div class="tab-group" id="monthTabs">
+          <button class="tab-btn active" data-month="all">Semua Bulan (36 Sesi)</button>
+          <button class="tab-btn" data-month="1">Bulan 1 (Sesi 1–12)</button>
+          <button class="tab-btn" data-month="2">Bulan 2 (Sesi 13–24)</button>
+          <button class="tab-btn" data-month="3">Bulan 3 (Sesi 25–36)</button>
+        </div>
+
+        <div class="filter-group">
+          <select id="topicFilter" class="search-input" style="min-width: 190px;" aria-label="Filter Bidang">
+            <option value="all">Semua Bidang</option>
+            <option value="aqidah">Aqidah saja</option>
+            <option value="fiqih">Fiqih Ibadah &amp; Uzur saja</option>
+            <option value="tazkiyah">Tazkiyatun Nufus &amp; Doa saja</option>
+          </select>
+          <input type="search" id="curriculumSearch" class="search-input" placeholder="Cari topik sesi..." aria-label="Cari topik sesi" />
+        </div>
+      </div>
+
+      <div id="curriculumContainer"></div>
+
+      <!-- Rekap Beban Mengajar & Ekspor WhatsApp -->
+      <div class="scheduler-panel" style="margin-top: 24px; margin-bottom: 0;">
+        <div class="scheduler-header">
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:800;">📊 Rekap Beban Mengajar 9 Ustadz</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Ringkasan jumlah sesi yang diampu masing-masing ustadz berdasarkan pilihan jadwal di atas.</p>
+          </div>
+          <button class="btn-present" id="copyWaBtn" type="button">📋 Salin Jadwal (Format WhatsApp)</button>
+        </div>
+        <div class="rekap-grid" id="rekapGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Alur Pengajaran 60 Menit & 4 Prinsip -->
+  <section class="section section-alt" id="alur">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Bagian 04 • Standar Pengajaran</span>
+        <h2 class="section-title">Alur Pengajaran 60 Menit &amp; Prinsip Ramah Lansia</h2>
+        <p class="section-sub">Ritme kelas dirancang santai, tidak melelahkan, dan berfokus pada praktik yang menenangkan hati peserta.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="time-card">
+          <span class="time-badge">⏱️ 00:00 – 00:10 (10 Menit)</span>
+          <h3 class="card-title">Pembuka &amp; Muroja'ah</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Sapaan hangat, pengecekan visual/audio peserta, serta mengulang 1 poin kunci dari sesi sebelumnya agar ingatan tetap terjaga.
+          </p>
+        </div>
+        <div class="time-card gold-top">
+          <span class="time-badge" style="background: var(--sand-gold-soft); color: var(--fiqih-text);">⏱️ 00:10 – 00:40 (30 Menit)</span>
+          <h3 class="card-title">Penyampaian Materi Inti</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Pemaparan materi secara santai, berfokus pada 1 sub-topik utama dengan tayangan slide teks berukuran besar dan jelas.
+          </p>
+        </div>
+        <div class="time-card">
+          <span class="time-badge">⏱️ 00:40 – 01:00 (20 Menit)</span>
+          <h3 class="card-title">Praktik, Talaqqi &amp; Tanya Jawab</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Bimbingan bacaan dzikir secara bertahap, simulasi gerakan shalat/bersuci uzur, dan sesi tanya jawab interaktif.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;">4 Prinsip Pengajaran Khusus Lansia bagi Para Ustadz</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="badge-num">1</span> Struktur Modul Sudah Terpisah Rapi</div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Seluruh modul (Sesi 1–36) memisahkan <strong>[Dalil Pokok — Tampil di Layar]</strong> yang ringkas &amp; berukuran besar agar tidak membebani daya ingat, dengan <strong>[Pengayaan Lisan Pengajar]</strong> sebagai ulasan lengkap bagi Ustadz.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="badge-num">2</span> Komunikasi Hangat &amp; Tempo Perlahan</div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Gunakan sapaan santun (<em>Bapak/Ibu</em>), hindari istilah yang terlalu rumit tanpa penjelasan sederhana, serta sampaikan materi dengan intonasi jelas dan bertempo tenang.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="badge-num">3</span> Kedepankan Kemudahan &amp; Harapan (Raja')</div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Tekankan kasih sayang Allah, pahala niat yang tetap mengalir penuh saat fisik uzur, serta kemudahan membaca doa dari teks tanpa menuntut hafalan berat.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="badge-num">4</span> Dukungan Pasca-Sesi (WA Group)</div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Setiap modul dilengkapi <strong>Lembar Ringkas Pegangan Peserta</strong> yang siap dibagikan ke WhatsApp Group usai kelas agar peserta dapat mengulang bacaan di rumah bersama keluarga.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Akses Folder Modul & Agenda Diskusi -->
+  <section class="section" id="modul-diskusi">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Bagian 05 • Bahan Ajar &amp; Musyawarah</span>
+        <h2 class="section-title">Akses Folder Modul &amp; Agenda Diskusi Tim Asatidzah</h2>
+        <p class="section-sub">Seluruh materi telah siap diakses dan diunduh melalui Google Drive berikut.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 32px;">
+        <a class="drive-card primary-drive" href="https://drive.google.com/drive/folders/1JyxssKXXxvkdON9TgL_nMD0FUkbnxbyv" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="session-tag tag-aqidah">Folder Utama</span>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-top: 6px;">Modul Isian Materi Lengkap (Sesi 1–36)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Akses seluruh direktori bahan ajar Program Agama Lansia 3 Bulan.</p>
+          </div>
+          <span class="drive-cta">Buka Google Drive ↗</span>
+        </a>
+
+        <a class="drive-card" href="https://drive.google.com/drive/folders/11_xgVCSby56Ui-JAaTGEvZzSscypE6oD" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="session-tag tag-fiqih">Bulan 1</span>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-top: 6px;">Pondasi Iman, Bersuci &amp; Kebersihan Hati</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Modul Sesi 1 – Sesi 12 siap pakai.</p>
+          </div>
+          <span class="drive-cta">Buka Folder Bulan 1 ↗</span>
+        </a>
+
+        <a class="drive-card" href="https://drive.google.com/drive/folders/1MU_AozxHqw6c4NGZJLIv1fiU91TjzfAm" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="session-tag tag-fiqih">Bulan 2</span>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-top: 6px;">Kemurnian Tauhid, Shalat Uzur &amp; Dzikir</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Modul Sesi 13 – Sesi 24 siap pakai.</p>
+          </div>
+          <span class="drive-cta">Buka Folder Bulan 2 ↗</span>
+        </a>
+
+        <a class="drive-card" href="https://drive.google.com/drive/folders/1_u4JPCUQZbQ_Ma5nHzaAVcYD3rryl5cr" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="session-tag tag-fiqih">Bulan 3</span>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-top: 6px;">Rukun Iman, Ibadah Harta &amp; Husnul Khatimah</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Modul Sesi 25 – Sesi 36 siap pakai.</p>
+          </div>
+          <span class="drive-cta">Buka Folder Bulan 3 ↗</span>
+        </a>
+      </div>
+
+      <div class="card card-sand">
+        <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 16px;">🤝 Agenda Diskusi &amp; Kesepakatan Bersama Para Ustadz</h3>
+        <div class="grid-2">
+          <div>
+            <p style="margin-bottom: 12px;"><strong>1. Pembagian Penugasan:</strong><br><span style="color: var(--text-muted);">Kesepakatan penentuan pengampu tetap per bidang (Aqidah, Fiqih Uzur, Tazkiyatun Nufus) atau skema rotasi mingguan di antara para ustadz.</span></p>
+            <p><strong>2. Jadwal &amp; Waktu Tayang:</strong><br><span style="color: var(--text-muted);">Penentuan 3 hari operasional dan jam kajian yang paling fit dengan kondisi kebugaran lansia (misal: Pukul 08.00–09.00 WIB atau Ba'da Ashar).</span></p>
+          </div>
+          <div>
+            <p style="margin-bottom: 12px;"><strong>3. Pendampingan Teknis:</strong><br><span style="color: var(--text-muted);">Tim operasional/admin mendampingi penuh di ruang Zoom untuk mengontrol tayangan slide (ukuran font minimal 16 pt) dan memoderasi pertanyaan peserta.</span></p>
+            <p><strong>4. Masukan &amp; Penyempurnaan:</strong><br><span style="color: var(--text-muted);">Kami memohon koreksi, saran penyempurnaan, serta arahan dari para asatidzah demi kelancaran pelaksanaan angkatan pertama program ini.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      KIAS — Program Agama Lansia 3 Bulan (Manhaj Salaf) • Bahan Presentasi &amp; Koordinasi Asatidzah
+    </div>
+  </footer>
+
+  <!-- Fullscreen Slide Mode Overlay -->
+  <div class="slide-overlay" id="slideOverlay" role="dialog" aria-modal="true" aria-label="Mode Slide Presentasi">
+    <div class="slide-topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brand-mark" style="width:34px; height:34px; font-size:0.78rem;">KIAS</span>
+        <strong id="slideHeaderTitle" style="font-size:0.95rem;">Slide Presentasi</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="slideCounter" style="font-size:0.88rem; font-weight:700; color:var(--text-muted); margin-right:6px;">1 / 11</span>
+        <button class="icon-btn" id="slideFontDec" title="Perkecil Teks">A-</button>
+        <button class="icon-btn" id="slideFontInc" title="Perbesar Teks">A+</button>
+        <button class="icon-btn" id="closeSlideBtn">✕ Tutup (Esc)</button>
+      </div>
+    </div>
+    <div class="slide-progress-track">
+      <div class="slide-progress-fill" id="slideProgressFill"></div>
+    </div>
+
+    <div class="slide-stage">
+      <div class="slide-card" id="slideCardContent"></div>
+    </div>
+
+    <div class="slide-footer">
+      <div style="font-size:0.84rem; color:var(--text-muted);">
+        Gunakan tombol panah <kbd>←</kbd> <kbd>→</kbd> atau klik tombol navigasi
+      </div>
+      <div class="slide-nav-btns">
+        <button class="icon-btn" id="prevSlideBtn">← Sebelumnya</button>
+        <button class="btn-present" id="nextSlideBtn">Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // DATA KURIKULUM 36 SESI (LENGKAP SESUAI DOKUMEN)
+    // =========================================================
+    const curriculumData = [
+      {
+        month: 1,
+        title: "Bulan 1 — Pondasi Iman, Bersuci, dan Kebersihan Hati",
+        range: "Sesi 1–12",
+        weeks: [
+          {
+            pekan: "Pekan 1",
+            aqidah: { sesi: 1, title: "Mengenal Allah (Ma'rifatullah) & Ketenangan Hati" },
+            fiqih: { sesi: 2, title: "Keutamaan & Tata Cara Wudhu Sunnah" },
+            tazkiyah: { sesi: 3, title: "Keikhlasan & Menjaga Niat di Usia Senja" }
+          },
+          {
+            pekan: "Pekan 2",
+            aqidah: { sesi: 4, title: "Tujuan Hidup & Tauhid Uluhiyyah" },
+            fiqih: { sesi: 5, title: "Mengusap Kaos Kaki (Khuf) & Perban (Jabirah)" },
+            tazkiyah: { sesi: 6, title: "Taubat Nasuha & Luasnya Ampunan Allah" }
+          },
+          {
+            pekan: "Pekan 3",
+            aqidah: { sesi: 7, title: "Mengenal Keindahan Asma'ul Husna" },
+            fiqih: { sesi: 8, title: "Kemudahan & Praktik Tayammum" },
+            tazkiyah: { sesi: 9, title: "Sabar Menghadapi Penurunan Fisik & Sakit" }
+          },
+          {
+            pekan: "Pekan 4",
+            aqidah: { sesi: 10, title: "Makna Syahadat Laa Ilaaha Illallah & Kunci Surga" },
+            fiqih: { sesi: 11, title: "Panduan Bersuci & Shalat bagi Lansia Beser" },
+            tazkiyah: { sesi: 12, title: "Mensyukuri Nikmat Umur Panjang" }
+          }
+        ]
+      },
+      {
+        month: 2,
+        title: "Bulan 2 — Kemurnian Tauhid, Shalat Uzur, dan Dzikir Harian",
+        range: "Sesi 13–24",
+        weeks: [
+          {
+            pekan: "Pekan 5",
+            aqidah: { sesi: 13, title: "Makna Syahadat Rasul & Mencintai Sunnah" },
+            fiqih: { sesi: 14, title: "Syarat Sah & Rukun Pokok Shalat" },
+            tazkiyah: { sesi: 15, title: "Menyeimbangkan Cinta, Takut, dan Harap (Khauf & Raja')" }
+          },
+          {
+            pekan: "Pekan 6",
+            aqidah: { sesi: 16, title: "Tiga Tingkatan Agama (Islam, Iman, Ihsan)" },
+            fiqih: { sesi: 17, title: "Praktik Shalat Sambil Duduk (Kursi/Lantai)" },
+            tazkiyah: { sesi: 18, title: "Dzikir Shahih Setelah Shalat Fardhu" }
+          },
+          {
+            pekan: "Pekan 7",
+            aqidah: { sesi: 19, title: "Waspada Bahaya Syirik & Pembatal Tauhid" },
+            fiqih: { sesi: 20, title: "Shalat Berbaring & Jamak Saat Sakit" },
+            tazkiyah: { sesi: 21, title: "Dzikir Pagi & Petang (Bagian 1: Perlindungan)" }
+          },
+          {
+            pekan: "Pekan 8",
+            aqidah: { sesi: 22, title: "Hakikat Tawakkal Syar'i dalam Berobat" },
+            fiqih: { sesi: 23, title: "Solusi Lupa Shalat & Tata Cara Sujud Sahwi" },
+            tazkiyah: { sesi: 24, title: "Dzikir Pagi & Petang (Bagian 2: Sayyidul Istighfar)" }
+          }
+        ]
+      },
+      {
+        month: 3,
+        title: "Bulan 3 — Rukun Iman, Ibadah Harta/Puasa, dan Husnul Khatimah",
+        range: "Sesi 25–36",
+        weeks: [
+          {
+            pekan: "Pekan 9",
+            aqidah: { sesi: 25, title: "Iman kepada Malaikat, Kitab, dan Rasul" },
+            fiqih: { sesi: 26, title: "Keringanan Puasa & Panduan Fidyah Lansia" },
+            tazkiyah: { sesi: 27, title: "Menjaga Lisan & Dzikir Ringan Pembuka Surga" }
+          },
+          {
+            pekan: "Pekan 10",
+            aqidah: { sesi: 28, title: "Iman kepada Hari Akhir & Alam Kubur" },
+            fiqih: { sesi: 29, title: "Sedekah, Zakat, dan Adab Hibah/Waris" },
+            tazkiyah: { sesi: 30, title: "Menyelesaikan Hak Sesama (Hutang & Maaf)" }
+          },
+          {
+            pekan: "Pekan 11",
+            aqidah: { sesi: 31, title: "Iman kepada Qadha & Qadar" },
+            fiqih: { sesi: 32, title: "Adab Sakit & Praktik Ruqyah Mandiri" },
+            tazkiyah: { sesi: 33, title: "Menguatkan Husnudzon kepada Allah" }
+          },
+          {
+            pekan: "Pekan 12",
+            aqidah: { sesi: 34, title: "Muroja'ah Tiga Landasan Utama" },
+            fiqih: { sesi: 35, title: "Adab Menulis Wasiat & Tata Cara Mentalqin" },
+            tazkiyah: { sesi: 36, title: "Kiat Meraih Husnul Khatimah & Penutupan" }
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // STATE & PERSISTENSI JADWAL 9 USTADZ (SQLite + localStorage)
+    // =========================================================
+    const LOCAL_STORAGE_KEY = "kias_schedule_v1";
+    let scheduleState = {
+      teachers: Array.from({ length: 9 }, (_, i) => ({ id: `u${i + 1}`, name: "" })),
+      monthDefaults: {
+        "1": { aqidah: "", fiqih: "", tazkiyah: "" },
+        "2": { aqidah: "", fiqih: "", tazkiyah: "" },
+        "3": { aqidah: "", fiqih: "", tazkiyah: "" }
+      },
+      sessionOverrides: {},
+      scheduleConfig: {
+        startDate: "",
+        days: [1, 3, 5],
+        timeSlots: {
+          aqidah: "08.00–09.00 WIB",
+          fiqih: "09.30–10.30 WIB",
+          tazkiyah: "16.00–17.00 WIB"
+        }
+      },
+      dateOverrides: {}
+    };
+
+    // Daftar Hari Libur Nasional & Cuti Bersama Indonesia 2026–2027 (SKB 3 Menteri)
+    const ID_HOLIDAYS = {
+      // 2026 Libur Nasional
+      "2026-01-01": { name: "Tahun Baru 2026 Masehi", type: "libur" },
+      "2026-01-16": { name: "Isra Mikraj Nabi Muhammad SAW", type: "libur" },
+      "2026-02-17": { name: "Tahun Baru Imlek 2577 Kongzili", type: "libur" },
+      "2026-03-19": { name: "Hari Suci Nyepi 1948", type: "libur" },
+      "2026-03-21": { name: "Hari Raya Idulfitri 1447 H", type: "libur" },
+      "2026-03-22": { name: "Hari Raya Idulfitri 1447 H", type: "libur" },
+      "2026-04-03": { name: "Wafat Yesus Kristus", type: "libur" },
+      "2026-04-05": { name: "Kebangkitan Yesus Kristus", type: "libur" },
+      "2026-05-01": { name: "Hari Buruh Internasional", type: "libur" },
+      "2026-05-14": { name: "Kenaikan Yesus Kristus", type: "libur" },
+      "2026-05-27": { name: "Hari Raya Idul Adha 1447 H", type: "libur" },
+      "2026-05-31": { name: "Hari Raya Waisak 2570 BE", type: "libur" },
+      "2026-06-01": { name: "Hari Lahir Pancasila", type: "libur" },
+      "2026-06-16": { name: "Tahun Baru Islam 1448 H", type: "libur" },
+      "2026-08-17": { name: "Hari Kemerdekaan RI", type: "libur" },
+      "2026-08-25": { name: "Maulid Nabi Muhammad SAW", type: "libur" },
+      "2026-12-25": { name: "Hari Raya Natal", type: "libur" },
+      // 2026 Cuti Bersama
+      "2026-02-16": { name: "Cuti Bersama Imlek", type: "cuti" },
+      "2026-03-18": { name: "Cuti Bersama Nyepi", type: "cuti" },
+      "2026-03-20": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2026-03-23": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2026-03-24": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2026-05-15": { name: "Cuti Bersama Kenaikan Yesus Kristus", type: "cuti" },
+      "2026-05-28": { name: "Cuti Bersama Idul Adha", type: "cuti" },
+      "2026-12-24": { name: "Cuti Bersama Natal", type: "cuti" },
+      // 2027 Libur Nasional
+      "2027-01-01": { name: "Tahun Baru 2027 Masehi", type: "libur" },
+      "2027-01-05": { name: "Isra Mikraj Nabi Muhammad SAW", type: "libur" },
+      "2027-02-06": { name: "Tahun Baru Imlek 2578 Kongzili", type: "libur" },
+      "2027-03-08": { name: "Hari Suci Nyepi 1949", type: "libur" },
+      "2027-03-10": { name: "Hari Raya Idulfitri 1448 H", type: "libur" },
+      "2027-03-11": { name: "Hari Raya Idulfitri 1448 H", type: "libur" },
+      "2027-03-26": { name: "Wafat Yesus Kristus", type: "libur" },
+      "2027-03-28": { name: "Kebangkitan Yesus Kristus", type: "libur" },
+      "2027-05-01": { name: "Hari Buruh Internasional", type: "libur" },
+      "2027-05-06": { name: "Kenaikan Yesus Kristus", type: "libur" },
+      "2027-05-17": { name: "Hari Raya Iduladha 1448 H", type: "libur" },
+      "2027-05-20": { name: "Hari Raya Waisak 2571 BE", type: "libur" },
+      "2027-06-01": { name: "Hari Lahir Pancasila", type: "libur" },
+      "2027-06-06": { name: "Tahun Baru Islam 1449 H", type: "libur" },
+      "2027-08-15": { name: "Maulid Nabi Muhammad SAW", type: "libur" },
+      "2027-08-17": { name: "Hari Kemerdekaan RI", type: "libur" },
+      "2027-12-25": { name: "Hari Raya Natal", type: "libur" },
+      "2027-12-26": { name: "Isra Mikraj 1449 H", type: "libur" },
+      // 2027 Cuti Bersama
+      "2027-02-05": { name: "Cuti Bersama Imlek", type: "cuti" },
+      "2027-03-09": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2027-03-12": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2027-03-15": { name: "Cuti Bersama Idulfitri", type: "cuti" },
+      "2027-03-25": { name: "Cuti Bersama Wafat Isa Almasih", type: "cuti" },
+      "2027-05-18": { name: "Cuti Bersama Iduladha", type: "cuti" },
+      "2027-05-19": { name: "Cuti Bersama Waisak", type: "cuti" },
+      "2027-12-24": { name: "Cuti Bersama Natal", type: "cuti" }
+    };
+
+    function getFieldTime(field) {
+      const slots = scheduleState.scheduleConfig?.timeSlots || {};
+      if (field === "aqidah") return slots.aqidah || "08.00–09.00 WIB";
+      if (field === "fiqih") return slots.fiqih || "09.30–10.30 WIB";
+      return slots.tazkiyah || "16.00–17.00 WIB";
+    }
+
+    const DAY_NAMES_ID = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const DAY_SHORT_ID = ["Ahd", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const hijriFormatter = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+    const masehiShortFormatter = new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+
+    function parseIsoDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toIsoDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(date, days) {
+      const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      copy.setDate(copy.getDate() + days);
+      return copy;
+    }
+
+    function nextOrSameWeekday(fromDate, targetDay) {
+      const diff = (targetDay - fromDate.getDay() + 7) % 7;
+      return addDays(fromDate, diff);
+    }
+
+    function computeAutoDateIso(sesi) {
+      const start = parseIsoDate(scheduleState.scheduleConfig?.startDate);
+      if (!start) return "";
+      const days = scheduleState.scheduleConfig?.days || [1, 3, 5];
+      const weekIdx = Math.floor((sesi - 1) / 3); // 0..11
+      const slotIdx = (sesi - 1) % 3; // 0=Aqidah, 1=Fiqih, 2=Tazkiyah
+
+      const w1d0 = nextOrSameWeekday(start, days[0]);
+      const w1d1 = nextOrSameWeekday(w1d0, days[1]);
+      const w1d2 = nextOrSameWeekday(w1d1, days[2]);
+      const baseWeekDates = [w1d0, w1d1, w1d2];
+      return toIsoDate(addDays(baseWeekDates[slotIdx], weekIdx * 7));
+    }
+
+    function getEffectiveDate(sesi) {
+      const ov = scheduleState.dateOverrides?.[String(sesi)];
+      if (ov) return { iso: ov, isOverride: true };
+      return { iso: computeAutoDateIso(sesi), isOverride: false };
+    }
+
+    function formatDatePair(iso) {
+      const d = parseIsoDate(iso);
+      if (!d) return { masehi: "Tanggal belum diatur", hijri: "" };
+      const dayShort = DAY_SHORT_ID[d.getDay()];
+      const masehi = `${dayShort}, ${masehiShortFormatter.format(d)}`;
+      let hijri = "";
+      try {
+        hijri = hijriFormatter.format(d);
+      } catch {
+        hijri = "";
+      }
+      return { masehi, hijri };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTeacherLabel(id) {
+      if (!id) return "Belum dipilih";
+      const idx = scheduleState.teachers.findIndex((t) => t.id === id);
+      if (idx === -1) return "Belum dipilih";
+      const name = scheduleState.teachers[idx].name.trim();
+      return name || `Ustadz ${idx + 1} (Slot ${idx + 1})`;
+    }
+
+    function getEffectiveTeacher(month, field, sesi) {
+      const ov = scheduleState.sessionOverrides[String(sesi)];
+      if (ov) return { id: ov, isOverride: true };
+      const def = scheduleState.monthDefaults[String(month)]?.[field] || "";
+      return { id: def, isOverride: false };
+    }
+
+    function setSaveStatus(text) {
+      const pill = document.getElementById("saveStatusPill");
+      if (pill) pill.textContent = text;
+    }
+
+    let saveTimer = null;
+    async function persistSchedule(immediate = false) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scheduleState));
+      setSaveStatus("💾 Menyimpan...");
+      clearTimeout(saveTimer);
+      const runSave = async () => {
+        try {
+          const res = await fetch("/api/kias-schedule", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(scheduleState)
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          setSaveStatus("✓ Tersimpan di Server (SQLite)");
+        } catch {
+          setSaveStatus("✓ Tersimpan Lokal (Offline)");
+        }
+      };
+      if (immediate) await runSave();
+      else saveTimer = setTimeout(runSave, 350);
+    }
+
+    async function loadSchedule() {
+      try {
+        const res = await fetch("/api/kias-schedule", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.teachers) && data.teachers.length === 9) {
+          const cfg = data.scheduleConfig || {};
+          scheduleState = {
+            teachers: data.teachers,
+            monthDefaults: data.monthDefaults || scheduleState.monthDefaults,
+            sessionOverrides: data.sessionOverrides || {},
+            scheduleConfig: {
+              startDate: cfg.startDate || "",
+              days: Array.isArray(cfg.days) ? cfg.days : [1, 3, 5],
+              timeSlots: cfg.timeSlots || {
+                aqidah: cfg.timeSlot || "08.00–09.00 WIB",
+                fiqih: cfg.timeSlot || "09.30–10.30 WIB",
+                tazkiyah: cfg.timeSlot || "16.00–17.00 WIB"
+              }
+            },
+            dateOverrides: data.dateOverrides || {}
+          };
+          const startDt = parseIsoDate(scheduleState.scheduleConfig.startDate);
+          if (startDt) {
+            calViewYear = startDt.getFullYear();
+            calViewMonth = startDt.getMonth();
+          }
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scheduleState));
+          setSaveStatus("✓ Tersimpan di Server (SQLite)");
+        }
+      } catch {
+        try {
+          const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed.teachers) && parsed.teachers.length === 9) {
+              scheduleState = parsed;
+            }
+          }
+          setSaveStatus("✓ Mode Lokal (Offline)");
+        } catch {
+          setSaveStatus("✓ Siap Diisi");
+        }
+      }
+      renderAllScheduler();
+    }
+
+    function buildTeacherOptionsHtml(selectedId, includeResetDefault = false, defaultId = "") {
+      const firstOpt = includeResetDefault
+        ? `<option value="__default__">— Ikuti Default Bulan (${escapeHtml(getTeacherLabel(defaultId))}) —</option>`
+        : `<option value="">— Pilih Ustadz —</option>`;
+      const opts = scheduleState.teachers.map((t, idx) => {
+        const label = t.name.trim() ? `${idx + 1}. ${t.name.trim()}` : `Ustadz ${idx + 1} (Slot ${idx + 1})`;
+        return `<option value="${t.id}" ${t.id === selectedId ? "selected" : ""}>${escapeHtml(label)}</option>`;
+      }).join("");
+      return firstOpt + opts;
+    }
+
+    function renderTeachersGrid() {
+      const grid = document.getElementById("teachersGrid");
+      grid.innerHTML = scheduleState.teachers.map((t, idx) => `
+        <div class="teacher-slot">
+          <span class="teacher-slot-badge">U${idx + 1}</span>
+          <input
+            type="text"
+            class="teacher-input"
+            data-teacher-id="${t.id}"
+            value="${escapeHtml(t.name)}"
+            placeholder="Nama Ustadz ${idx + 1} (Bulan ${Math.floor(idx / 3) + 1})"
+            aria-label="Nama Ustadz ${idx + 1}"
+          />
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".teacher-input").forEach((input) => {
+        input.addEventListener("input", (e) => {
+          const tid = e.target.dataset.teacherId;
+          const target = scheduleState.teachers.find((x) => x.id === tid);
+          if (target) target.name = e.target.value;
+          renderMonthAssignGrid();
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(false);
+        });
+      });
+    }
+
+    function renderMonthAssignGrid() {
+      const grid = document.getElementById("monthAssignGrid");
+      const fields = [
+        { key: "aqidah", label: "Sesi 1: Aqidah" },
+        { key: "fiqih", label: "Sesi 2: Fiqih Ibadah & Uzur" },
+        { key: "tazkiyah", label: "Sesi 3: Tazkiyatun Nufus & Doa" }
+      ];
+
+      grid.innerHTML = [1, 2, 3].map((m) => `
+        <div class="month-assign-card">
+          <h4>📅 Bulan ${m} (3 Ustadz)</h4>
+          ${fields.map((f) => {
+            const val = scheduleState.monthDefaults[String(m)]?.[f.key] || "";
+            return `
+              <div class="assign-row">
+                <label for="assign-m${m}-${f.key}">${f.label}</label>
+                <select id="assign-m${m}-${f.key}" class="assign-select" data-month="${m}" data-field="${f.key}">
+                  ${buildTeacherOptionsHtml(val, false)}
+                </select>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".assign-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const m = e.target.dataset.month;
+          const f = e.target.dataset.field;
+          scheduleState.monthDefaults[m][f] = e.target.value;
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        });
+      });
+    }
+
+    function renderRekapGrid() {
+      const grid = document.getElementById("rekapGrid");
+      const counts = {};
+      const details = {};
+      scheduleState.teachers.forEach((t) => {
+        counts[t.id] = 0;
+        details[t.id] = [];
+      });
+
+      let unassignedCount = 0;
+      curriculumData.forEach((m) => {
+        m.weeks.forEach((w) => {
+          [
+            { key: "aqidah", sesi: w.aqidah.sesi },
+            { key: "fiqih", sesi: w.fiqih.sesi },
+            { key: "tazkiyah", sesi: w.tazkiyah.sesi }
+          ].forEach((item) => {
+            const eff = getEffectiveTeacher(m.month, item.key, item.sesi);
+            const dt = getEffectiveDate(item.sesi);
+            const dateTag = dt.iso ? ` (${formatDatePair(dt.iso).masehi.split(", ")[1] || dt.iso})` : "";
+            if (eff.id && counts[eff.id] !== undefined) {
+              counts[eff.id]++;
+              details[eff.id].push(`S${item.sesi}${dateTag}`);
+            } else {
+              unassignedCount++;
+            }
+          });
+        });
+      });
+
+      grid.innerHTML = scheduleState.teachers.map((t, idx) => {
+        const list = details[t.id];
+        const summary = list.length ? `Sesi: ${list.join(", ")}` : "Belum ada jadwal";
+        return `
+          <div class="rekap-card">
+            <div class="rekap-card-top">
+              <strong style="font-size:0.9rem;">${escapeHtml(getTeacherLabel(t.id))}</strong>
+              <span class="teacher-slot-badge">${counts[t.id]} Sesi</span>
+            </div>
+            <div style="font-size:0.77rem; color:var(--text-muted);">${summary}</div>
+          </div>
+        `;
+      }).join("") + (unassignedCount > 0 ? `<div style="grid-column: 1 / -1; font-size:0.82rem; color:var(--fiqih-text);">ℹ️ Masih ada <strong>${unassignedCount} sesi</strong> yang belum memiliki ustadz pengampu.</div>` : "");
+    }
+
+    let calViewYear = 2026;
+    let calViewMonth = 11; // 0-indexed (11 = Desember 2026)
+
+    function renderVisualCalendar() {
+      const gridEl = document.getElementById("visualCalendarGrid");
+      const titleEl = document.getElementById("calMonthTitle");
+      if (!gridEl || !titleEl) return;
+
+      const monthNames = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      titleEl.textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+
+      // Map all 36 sessions by their effective ISO date
+      const sessionsByDate = {};
+      curriculumData.forEach((m) => {
+        m.weeks.forEach((w) => {
+          [
+            { key: "aqidah", label: "Aqidah", pillClass: "pill-aqidah", obj: w.aqidah },
+            { key: "fiqih", label: "Fiqih", pillClass: "pill-fiqih", obj: w.fiqih },
+            { key: "tazkiyah", label: "Tazkiyah", pillClass: "pill-tazkiyah", obj: w.tazkiyah }
+          ].forEach((item) => {
+            const dt = getEffectiveDate(item.obj.sesi);
+            if (!dt.iso) return;
+            if (!sessionsByDate[dt.iso]) sessionsByDate[dt.iso] = [];
+            const effTeacher = getEffectiveTeacher(m.month, item.key, item.obj.sesi);
+            sessionsByDate[dt.iso].push({
+              sesi: item.obj.sesi,
+              field: item.key,
+              label: item.label,
+              pillClass: item.pillClass,
+              title: item.obj.title,
+              time: getFieldTime(item.key),
+              teacherName: getTeacherLabel(effTeacher.id)
+            });
+          });
+        });
+      });
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const hijriDayFmt = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+        day: "numeric",
+        month: "short"
+      });
+
+      let html = `<div class="cal-grid">`;
+      DAY_SHORT_ID.forEach((dName, idx) => {
+        html += `<div class="cal-weekday ${idx === 0 ? "is-sunday" : ""}">${dName}</div>`;
+      });
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell is-empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(calViewYear, calViewMonth, day);
+        const iso = toIsoDate(dObj);
+        const isSun = dObj.getDay() === 0;
+        const holiday = ID_HOLIDAYS[iso];
+        const daySessions = sessionsByDate[iso] || [];
+        let hijriTxt = "";
+        try {
+          hijriTxt = hijriDayFmt.format(dObj);
+        } catch {
+          hijriTxt = "";
+        }
+
+        html += `
+          <div class="cal-cell ${isSun ? "is-sunday" : ""} ${holiday ? "is-holiday" : ""}">
+            <div class="cal-cell-head">
+              <span class="cal-day-num">${day}</span>
+              <span class="cal-hijri-num">${escapeHtml(hijriTxt)}</span>
+            </div>
+            ${holiday ? `<div class="cal-holiday-badge ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴" : "🟠"} ${escapeHtml(holiday.name)}</div>` : ""}
+            ${daySessions.map((s) => `
+              <button type="button" class="cal-session-pill ${s.pillClass}" data-jump-sesi="${s.sesi}" title="Klik untuk atur Ustadz / Tanggal Sesi ${s.sesi}">
+                <strong>S${s.sesi} • ${s.label}</strong>
+                <span>⏰ ${escapeHtml(s.time)}</span>
+                <span>👤 ${escapeHtml(s.teacherName)}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      const totalCells = firstDay + daysInMonth;
+      const trailing = (7 - (totalCells % 7)) % 7;
+      for (let i = 0; i < trailing; i++) {
+        html += `<div class="cal-cell is-empty"></div>`;
+      }
+      html += `</div>`;
+      gridEl.innerHTML = html;
+
+      gridEl.querySelectorAll("[data-jump-sesi]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sesiNum = btn.dataset.jumpSesi;
+          let targetCell = document.getElementById(`cell-sesi-${sesiNum}`);
+          if (!targetCell) {
+            activeMonth = "all";
+            activeTopic = "all";
+            searchQuery = "";
+            document.querySelectorAll("#monthTabs .tab-btn").forEach((b) => {
+              b.classList.toggle("active", b.dataset.month === "all");
+            });
+            document.getElementById("topicFilter").value = "all";
+            document.getElementById("curriculumSearch").value = "";
+            renderCurriculum();
+            targetCell = document.getElementById(`cell-sesi-${sesiNum}`);
+          }
+          if (targetCell) {
+            targetCell.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetCell.classList.remove("cell-highlight");
+            void targetCell.offsetWidth;
+            targetCell.classList.add("cell-highlight");
+          }
+        });
+      });
+    }
+
+    document.getElementById("calPrevBtn").addEventListener("click", () => {
+      calViewMonth--;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      }
+      renderVisualCalendar();
+    });
+
+    document.getElementById("calNextBtn").addEventListener("click", () => {
+      calViewMonth++;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderVisualCalendar();
+    });
+
+    function renderDateConfigBar() {
+      const startInput = document.getElementById("startDateInput");
+      const timeAq = document.getElementById("timeAqidahInput");
+      const timeFq = document.getElementById("timeFiqihInput");
+      const timeTz = document.getElementById("timeTazkiyahInput");
+      const daySelects = [
+        document.getElementById("dayAqidahSelect"),
+        document.getElementById("dayFiqihSelect"),
+        document.getElementById("dayTazkiyahSelect")
+      ];
+      const cfg = scheduleState.scheduleConfig || {
+        startDate: "",
+        days: [1, 3, 5],
+        timeSlots: { aqidah: "08.00–09.00 WIB", fiqih: "09.30–10.30 WIB", tazkiyah: "16.00–17.00 WIB" }
+      };
+      startInput.value = cfg.startDate || "";
+      timeAq.value = cfg.timeSlots?.aqidah || "08.00–09.00 WIB";
+      timeFq.value = cfg.timeSlots?.fiqih || "09.30–10.30 WIB";
+      timeTz.value = cfg.timeSlots?.tazkiyah || "16.00–17.00 WIB";
+
+      daySelects.forEach((sel, idx) => {
+        sel.innerHTML = DAY_NAMES_ID.map((name, dayNum) =>
+          `<option value="${dayNum}" ${cfg.days[idx] === dayNum ? "selected" : ""}>${name}</option>`
+        ).join("");
+      });
+    }
+
+    function renderAllScheduler() {
+      renderDateConfigBar();
+      renderTeachersGrid();
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+    }
+
+    document.getElementById("startDateInput").addEventListener("change", (e) => {
+      scheduleState.scheduleConfig.startDate = e.target.value;
+      const startDt = parseIsoDate(e.target.value);
+      if (startDt) {
+        calViewYear = startDt.getFullYear();
+        calViewMonth = startDt.getMonth();
+      }
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    });
+
+    [
+      { id: "timeAqidahInput", field: "aqidah" },
+      { id: "timeFiqihInput", field: "fiqih" },
+      { id: "timeTazkiyahInput", field: "tazkiyah" }
+    ].forEach((item) => {
+      document.getElementById(item.id).addEventListener("input", (e) => {
+        if (!scheduleState.scheduleConfig.timeSlots) {
+          scheduleState.scheduleConfig.timeSlots = {};
+        }
+        scheduleState.scheduleConfig.timeSlots[item.field] = e.target.value;
+        renderVisualCalendar();
+        renderCurriculum();
+        persistSchedule(false);
+      });
+    });
+
+    ["dayAqidahSelect", "dayFiqihSelect", "dayTazkiyahSelect"].forEach((id, idx) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        const val = Number(e.target.value);
+        const days = [...scheduleState.scheduleConfig.days];
+        const existingIdx = days.indexOf(val);
+        if (existingIdx !== -1 && existingIdx !== idx) {
+          days[existingIdx] = days[idx];
+        }
+        days[idx] = val;
+        scheduleState.scheduleConfig.days = days;
+        renderDateConfigBar();
+        renderVisualCalendar();
+        renderCurriculum();
+        renderRekapGrid();
+        persistSchedule(true);
+      });
+    });
+
+    document.getElementById("autoAssignBtn").addEventListener("click", () => {
+      scheduleState.monthDefaults = {
+        "1": { aqidah: "u1", fiqih: "u2", tazkiyah: "u3" },
+        "2": { aqidah: "u4", fiqih: "u5", tazkiyah: "u6" },
+        "3": { aqidah: "u7", fiqih: "u8", tazkiyah: "u9" }
+      };
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    });
+
+    document.getElementById("resetScheduleBtn").addEventListener("click", () => {
+      scheduleState.monthDefaults = {
+        "1": { aqidah: "", fiqih: "", tazkiyah: "" },
+        "2": { aqidah: "", fiqih: "", tazkiyah: "" },
+        "3": { aqidah: "", fiqih: "", tazkiyah: "" }
+      };
+      scheduleState.sessionOverrides = {};
+      scheduleState.dateOverrides = {};
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    });
+
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      const lines = [
+        "*JADWAL PENGAJAR — KIAS PROGRAM AGAMA LANSIA 3 BULAN*",
+        `⏰ Aqidah: ${getFieldTime("aqidah")} | Fiqih: ${getFieldTime("fiqih")} | Tazkiyah: ${getFieldTime("tazkiyah")}`,
+        ""
+      ];
+      curriculumData.forEach((m) => {
+        lines.push(`*${m.title}*`);
+        m.weeks.forEach((w) => {
+          [
+            { label: "Aqidah", key: "aqidah", obj: w.aqidah },
+            { label: "Fiqih", key: "fiqih", obj: w.fiqih },
+            { label: "Tazkiyah", key: "tazkiyah", obj: w.tazkiyah }
+          ].forEach((item) => {
+            const eff = getEffectiveTeacher(m.month, item.key, item.obj.sesi);
+            const dt = getEffectiveDate(item.obj.sesi);
+            const pair = dt.iso ? formatDatePair(dt.iso) : null;
+            const dateStr = pair ? `${pair.masehi}${pair.hijri ? ` (${pair.hijri})` : ""}` : "Tanggal belum diatur";
+            const hol = dt.iso && ID_HOLIDAYS[dt.iso] ? ` [⚠️ ${ID_HOLIDAYS[dt.iso].name}]` : "";
+            lines.push(`• S${item.obj.sesi} [${item.label} • ${getFieldTime(item.key)}] ${dateStr}${hol}: ${item.obj.title} — _${getTeacherLabel(eff.id)}_`);
+          });
+        });
+        lines.push("");
+      });
+      const text = lines.join("\n");
+      const btn = document.getElementById("copyWaBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = "✓ Jadwal Tersalin!";
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      } catch {
+        alert(text);
+      }
+    });
+
+    // =========================================================
+    // RENDER KURIKULUM INTERAKTIF
+    // =========================================================
+    let activeMonth = "all";
+    let activeTopic = "all";
+    let searchQuery = "";
+
+    function renderSessionCell(month, field, tagClass, sessionObj) {
+      const eff = getEffectiveTeacher(month, field, sessionObj.sesi);
+      const monthDefId = scheduleState.monthDefaults[String(month)]?.[field] || "";
+      const selectHtml = eff.isOverride
+        ? buildTeacherOptionsHtml(eff.id, true, monthDefId)
+        : buildTeacherOptionsHtml(eff.id, false);
+      const dt = getEffectiveDate(sessionObj.sesi);
+      const pair = formatDatePair(dt.iso);
+      const jam = getFieldTime(field);
+      const holiday = dt.iso ? ID_HOLIDAYS[dt.iso] : null;
+
+      return `
+        <td id="cell-sesi-${sessionObj.sesi}">
+          <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span><br>
+          ${sessionObj.title}
+          <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">
+            <div class="session-date-masehi">📅 ${escapeHtml(pair.masehi)} • ${escapeHtml(jam)}</div>
+            ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
+            ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
+            <div class="session-date-controls">
+              <input
+                type="date"
+                class="session-date-input"
+                data-sesi-date="${sessionObj.sesi}"
+                value="${escapeHtml(dt.iso)}"
+                aria-label="Tanggal Sesi ${sessionObj.sesi}"
+              />
+              ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
+            </div>
+          </div>
+          <select
+            class="session-teacher-select ${eff.isOverride ? "is-override" : ""}"
+            data-sesi="${sessionObj.sesi}"
+            data-month="${month}"
+            data-field="${field}"
+            aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
+          >${selectHtml}</select>
+          ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
+        </td>
+      `;
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById("curriculumContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredMonths = curriculumData
+        .filter((m) => activeMonth === "all" || String(m.month) === activeMonth)
+        .map((m) => {
+          const weeks = m.weeks.filter((w) => {
+            if (!q) return true;
+            const text = `${w.pekan} ${w.aqidah.title} ${w.fiqih.title} ${w.tazkiyah.title}`.toLowerCase();
+            return text.includes(q);
+          });
+          return { ...m, weeks };
+        })
+        .filter((m) => m.weeks.length > 0);
+
+      if (filteredMonths.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Tidak ada sesi yang cocok dengan kata kunci "${escapeHtml(searchQuery)}".</div>`;
+        return;
+      }
+
+      const showAqidah = activeTopic === "all" || activeTopic === "aqidah";
+      const showFiqih = activeTopic === "all" || activeTopic === "fiqih";
+      const showTazkiyah = activeTopic === "all" || activeTopic === "tazkiyah";
+
+      container.innerHTML = filteredMonths.map((m) => `
+        <div class="month-block">
+          <div class="month-header">
+            <h3>${m.title}</h3>
+            <span>${m.range}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:11%;">Pekan</th>
+                  ${showAqidah ? `<th>Sesi Aqidah</th>` : ""}
+                  ${showFiqih ? `<th>Sesi Fiqih Ibadah &amp; Uzur</th>` : ""}
+                  ${showTazkiyah ? `<th>Sesi Tazkiyatun Nufus &amp; Doa</th>` : ""}
+                </tr>
+              </thead>
+              <tbody>
+                ${m.weeks.map((w) => `
+                  <tr>
+                    <td><strong>${w.pekan}</strong></td>
+                    ${showAqidah ? renderSessionCell(m.month, "aqidah", "tag-aqidah", w.aqidah) : ""}
+                    ${showFiqih ? renderSessionCell(m.month, "fiqih", "tag-fiqih", w.fiqih) : ""}
+                    ${showTazkiyah ? renderSessionCell(m.month, "tazkiyah", "tag-tazkiyah", w.tazkiyah) : ""}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".session-teacher-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const sesi = e.target.dataset.sesi;
+          const m = e.target.dataset.month;
+          const f = e.target.dataset.field;
+          const val = e.target.value;
+          const monthDefId = scheduleState.monthDefaults[m]?.[f] || "";
+
+          if (val === "__default__" || val === monthDefId) {
+            delete scheduleState.sessionOverrides[sesi];
+          } else if (val === "") {
+            delete scheduleState.sessionOverrides[sesi];
+          } else {
+            scheduleState.sessionOverrides[sesi] = val;
+          }
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        });
+      });
+
+      container.querySelectorAll(".session-date-input").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const sesi = e.target.dataset.sesiDate;
+          const val = e.target.value;
+          if (!val) {
+            delete scheduleState.dateOverrides[sesi];
+          } else {
+            scheduleState.dateOverrides[sesi] = val;
+          }
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        });
+      });
+
+      container.querySelectorAll("[data-reset-date]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const sesi = e.target.dataset.resetDate;
+          delete scheduleState.dateOverrides[sesi];
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        });
+      });
+    }
+
+    document.querySelectorAll("#monthTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#monthTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMonth = btn.dataset.month;
+        renderCurriculum();
+      });
+    });
+
+    document.getElementById("topicFilter").addEventListener("change", (e) => {
+      activeTopic = e.target.value;
+      renderCurriculum();
+    });
+
+    document.getElementById("curriculumSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCurriculum();
+    });
+
+    loadSchedule();
+
+    // =========================================================
+    // PRESENTER CONTROLS (FONT SCALE, THEME, SCRIPT, PRINT)
+    // =========================================================
+    let fontScale = 1;
+    function updateFontScale(delta) {
+      fontScale = Math.min(1.3, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    }
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => updateFontScale(0.06));
+    document.getElementById("fontDecBtn").addEventListener("click", () => updateFontScale(-0.06));
+    document.getElementById("slideFontInc").addEventListener("click", () => updateFontScale(0.06));
+    document.getElementById("slideFontDec").addEventListener("click", () => updateFontScale(-0.06));
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    const scriptBox = document.getElementById("scriptBox");
+    const scriptToggleBtn = document.getElementById("scriptToggleBtn");
+    scriptToggleBtn.addEventListener("click", () => {
+      const isOpen = scriptBox.classList.toggle("open");
+      scriptToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      document.getElementById("scriptArrow").textContent = isOpen ? "▲" : "▼";
+    });
+
+    // =========================================================
+    // SLIDE DECK MODE (11 SLIDES)
+    // =========================================================
+    function buildMonthSlideTable(monthObj) {
+      return `
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Pekan</th>
+                <th>Aqidah</th>
+                <th>Fiqih Ibadah &amp; Uzur</th>
+                <th>Tazkiyatun Nufus &amp; Doa</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${monthObj.weeks.map((w) => `
+                <tr>
+                  <td><strong>${w.pekan}</strong></td>
+                  <td><strong>S${w.aqidah.sesi}:</strong> ${w.aqidah.title}</td>
+                  <td><strong>S${w.fiqih.sesi}:</strong> ${w.fiqih.title}</td>
+                  <td><strong>S${w.tazkiyah.sesi}:</strong> ${w.tazkiyah.title}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    const slides = [
+      {
+        title: "Sampul & Pembuka",
+        html: `
+          <div style="text-align:center; padding: 14px 0;">
+            <span class="hero-pill">🕌 Rapat Koordinasi &amp; Pengenalan Program</span>
+            <p class="ar" style="font-size:2rem; color:var(--sand-gold); margin-bottom:10px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <h2 style="font-size:2.1rem; font-weight:800; line-height:1.25; margin-bottom:14px;">KIAS — Program Agama Lansia 3 Bulan<br>(Manhaj Salaf)</h2>
+            <p style="font-size:1.1rem; color:var(--text-muted); max-width:680px; margin:0 auto 24px;">
+              Ditujukan kepada <strong>Para Ustadz / Tim Pengajar (Asatidzah)</strong><br>
+              Format Daring • 3× Sepekan • 60 Menit per Sesi • 12 Pekan (36 Sesi)
+            </p>
+            <div class="script-quote" style="text-align:left; max-width:780px; margin:0 auto;">
+              "Assalamu'alaikum Warahmatullahi Wabarakatuh. Terima kasih atas kesediaan waktu Bapak Ustadz sekalian untuk hadir dalam rapat koordinasi Program Agama Lansia 3 Bulan. Semoga menjadi amal jariyah dan langkah awal yang berkah dalam melayani para sepuh umat ini."
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Latar Belakang Program",
+        html: `
+          <span class="section-eyebrow">01 • Latar Belakang</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:20px;">Mengapa Program Khusus Lansia Ini Dibuat?</h2>
+          <div class="grid-2">
+            <div class="card card-sage">
+              <h3 class="card-title"><span class="badge-num">1</span> Semangat Tinggi, Keterbatasan Fisik</h3>
+              <p style="color:var(--text-muted);">Banyak orang tua dan lansia sangat bersemangat memperdalam agama di usia senja, namun terkendala stamina, nyeri sendi, atau mobilitas untuk hadir rutin ke majelis tatap muka.</p>
+            </div>
+            <div class="card card-sage">
+              <h3 class="card-title"><span class="badge-num">2</span> Kebutuhan Kurikulum Khusus</h3>
+              <p style="color:var(--text-muted);">Kajian umum sering bertempo terlalu cepat dan belum menjawab problem harian lansia: shalat duduk di kursi, lupa rakaat, beser (<em>salasul baul</em>), perban/infus, tayammum di tempat tidur, hingga fidyah puasa.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Visi & Tujuan Akhir",
+        html: `
+          <span class="section-eyebrow">02 • Visi &amp; Tujuan Akhir</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:20px;">3 Target Utama Program</h2>
+          <div class="grid-3">
+            <div class="card card-sand">
+              <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:8px; color:var(--sage-text);">1. Mengokohkan Tauhid &amp; Ma'rifatullah</h3>
+              <p style="font-size:0.95rem; color:var(--text-muted);">Mengenal Allah sebagai sumber ketenangan batin dan bekal utama menjawab tiga pertanyaan di alam kubur.</p>
+            </div>
+            <div class="card card-sand">
+              <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:8px; color:var(--sage-text);">2. Fiqih Uzur Sah &amp; Praktis</h3>
+              <p style="font-size:0.95rem; color:var(--text-muted);">Memberikan kemudahan (<em>rukhshah</em>) beribadah sesuai syariat dan Sunnah Nabi ﷺ tanpa memberatkan fisik.</p>
+            </div>
+            <div class="card card-sand">
+              <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:8px; color:var(--sage-text);">3. Ketenangan &amp; Husnul Khatimah</h3>
+              <p style="font-size:0.95rem; color:var(--text-muted);">Melatih <em>husnudzon</em> kepada Allah serta membimbing persiapan mental dan amalan menuju <em>husnul khatimah</em>.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Format & Struktur Operasional",
+        html: `
+          <span class="section-eyebrow">03 • Format Program</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:18px;">Gambaran Umum Format &amp; Struktur</h2>
+          <div class="grid-2">
+            <div class="card card-sage">
+              <p style="margin-bottom:10px;"><strong>Format &amp; Durasi:</strong><br>Daring (Zoom/Google Meet), 3× sepekan, 60 menit/sesi.</p>
+              <p style="margin-bottom:10px;"><strong>Total Pertemuan:</strong><br>3 Bulan (12 Pekan / Total 36 Sesi).</p>
+              <p><strong>Kesiapan Bahan Ajar:</strong><br>Seluruh 36 modul sudah selesai disusun lengkap dengan dalil terverifikasi di Google Drive.</p>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">Pola Kurikulum Pekanan</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="padding:10px 14px; border-radius:10px; background:var(--aqidah-bg); color:var(--aqidah-text); font-weight:700;">Sesi 1: Bidang Aqidah</div>
+                <div style="padding:10px 14px; border-radius:10px; background:var(--fiqih-bg); color:var(--fiqih-text); font-weight:700;">Sesi 2: Bidang Fiqih Ibadah &amp; Uzur</div>
+                <div style="padding:10px 14px; border-radius:10px; background:var(--tazkiyah-bg); color:var(--tazkiyah-text); font-weight:700;">Sesi 3: Bidang Tazkiyatun Nufus &amp; Doa</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Rujukan Kitab Utama",
+        html: `
+          <span class="section-eyebrow">04 • Rujukan Ilmiah (Manhaj Salaf)</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:18px;">Kitab Rujukan Induk Ahlus Sunnah</h2>
+          <div class="grid-3">
+            <div class="card">
+              <span class="session-tag tag-aqidah">Bidang Aqidah</span>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li><strong>Al-Ushul Ats-Tsalatsah</strong> (Syaikh Muhammad bin Abdul Wahhab)</li>
+                <li><strong>Syarah Tsalatsatul Ushul</strong> (Syaikh Ibnu Utsaimin)</li>
+                <li><strong>Ad-Durus Al-Muhimmah</strong> (Syaikh Bin Baz)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="session-tag tag-fiqih">Bidang Fiqih Uzur</span>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li><strong>Ad-Durus Al-Muhimmah</strong> (Syaikh Bin Baz)</li>
+                <li><strong>Thaharah wa Shalatul Maridh</strong> (Syaikh Ibnu Utsaimin)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="session-tag tag-tazkiyah">Tazkiyatun Nufus &amp; Doa</span>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li><strong>Riyadhus Shalihin</strong> (Imam An-Nawawi &amp; Syarah Syaikh Ibnu Utsaimin)</li>
+                <li><strong>Hisnul Muslim</strong> (Syaikh Sa'id Al-Qahthani)</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "Peta Kurikulum — Bulan 1",
+        html: `
+          <span class="section-eyebrow">05 • Peta Kurikulum (Sesi 1–12)</span>
+          <h2 style="font-size:1.55rem; font-weight:800;">${curriculumData[0].title}</h2>
+          ${buildMonthSlideTable(curriculumData[0])}
+        `
+      },
+      {
+        title: "Peta Kurikulum — Bulan 2",
+        html: `
+          <span class="section-eyebrow">06 • Peta Kurikulum (Sesi 13–24)</span>
+          <h2 style="font-size:1.55rem; font-weight:800;">${curriculumData[1].title}</h2>
+          ${buildMonthSlideTable(curriculumData[1])}
+        `
+      },
+      {
+        title: "Peta Kurikulum — Bulan 3",
+        html: `
+          <span class="section-eyebrow">07 • Peta Kurikulum (Sesi 25–36)</span>
+          <h2 style="font-size:1.55rem; font-weight:800;">${curriculumData[2].title}</h2>
+          ${buildMonthSlideTable(curriculumData[2])}
+        `
+      },
+      {
+        title: "Alur Pengajaran 60 Menit",
+        html: `
+          <span class="section-eyebrow">08 • Standar Alur Kelas</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:20px;">Alokasi Waktu Baku per Pertemuan (60 Menit)</h2>
+          <div class="grid-3">
+            <div class="time-card">
+              <span class="time-badge">00:00 – 00:10 (10 Menit)</span>
+              <h3 class="card-title">Pembuka &amp; Muroja'ah</h3>
+              <p style="font-size:0.94rem; color:var(--text-muted);">Sapaan hangat, cek visual/audio, mengulang 1 poin kunci sesi sebelumnya.</p>
+            </div>
+            <div class="time-card gold-top">
+              <span class="time-badge" style="background:var(--sand-gold-soft); color:var(--fiqih-text);">00:10 – 00:40 (30 Menit)</span>
+              <h3 class="card-title">Materi Inti</h3>
+              <p style="font-size:0.94rem; color:var(--text-muted);">Pemaparan santai, fokus 1 sub-topik dengan slide teks berukuran besar.</p>
+            </div>
+            <div class="time-card">
+              <span class="time-badge">00:40 – 01:00 (20 Menit)</span>
+              <h3 class="card-title">Praktik &amp; Tanya Jawab</h3>
+              <p style="font-size:0.94rem; color:var(--text-muted);">Talaqqi bacaan dzikir, simulasi gerakan uzur, dan tanya jawab interaktif.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: "4 Prinsip Pengajaran Lansia",
+        html: `
+          <span class="section-eyebrow">09 • Panduan Asatidzah</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:18px;">4 Prinsip Pengajaran Khusus Lansia</h2>
+          <div class="grid-2">
+            <div class="card card-sage"><strong>1. Struktur Modul Terpisah Rapi:</strong><br><span style="color:var(--text-muted);">[Dalil Pokok — Tampil di Layar] ringkas &amp; besar; [Pengayaan Lisan Pengajar] untuk diulas Ustadz.</span></div>
+            <div class="card card-sage"><strong>2. Komunikasi Hangat &amp; Tempo Tenang:</strong><br><span style="color:var(--text-muted);">Sapaan santun (Bapak/Ibu), bahasa sederhana, intonasi jelas dan tidak terburu-buru.</span></div>
+            <div class="card card-sage"><strong>3. Kedepankan Kemudahan &amp; Raja':</strong><br><span style="color:var(--text-muted);">Tekankan kasih sayang Allah, pahala niat yang penuh, dan doa dibaca dari teks tanpa tuntutan hafalan berat.</span></div>
+            <div class="card card-sage"><strong>4. Dukungan Pasca-Sesi:</strong><br><span style="color:var(--text-muted);">Lembar Ringkas Pegangan Peserta dibagikan ke WhatsApp Group setelah kelas usai.</span></div>
+          </div>
+        `
+      },
+      {
+        title: "Folder Modul & Agenda Diskusi",
+        html: `
+          <span class="section-eyebrow">10 • Penutup &amp; Kesepakatan</span>
+          <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:16px;">Agenda Diskusi Tim Asatidzah &amp; Akses Modul</h2>
+          <div class="card card-sand" style="margin-bottom:16px;">
+            <ol style="padding-left:20px; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Pembagian Penugasan:</strong> Pengampu tetap per bidang atau skema rotasi mingguan.</li>
+              <li><strong>Jadwal &amp; Waktu Tayang:</strong> Penentuan 3 hari dan jam kajian paling fit untuk lansia (misal: 08.00 WIB atau Ba'da Ashar).</li>
+              <li><strong>Pendampingan Teknis:</strong> Admin mendampingi penuh di Zoom (kontrol slide min. 16 pt &amp; moderasi tanya jawab).</li>
+              <li><strong>Masukan &amp; Penyempurnaan:</strong> Arahan dari para asatidzah untuk angkatan pertama.</li>
+            </ol>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn-primary-lg" href="https://drive.google.com/drive/folders/1JyxssKXXxvkdON9TgL_nMD0FUkbnxbyv" target="_blank" rel="noopener noreferrer">📁 Folder Utama (Sesi 1–36) ↗</a>
+            <a class="btn-secondary-lg" href="https://drive.google.com/drive/folders/11_xgVCSby56Ui-JAaTGEvZzSscypE6oD" target="_blank" rel="noopener noreferrer">Bulan 1 ↗</a>
+            <a class="btn-secondary-lg" href="https://drive.google.com/drive/folders/1MU_AozxHqw6c4NGZJLIv1fiU91TjzfAm" target="_blank" rel="noopener noreferrer">Bulan 2 ↗</a>
+            <a class="btn-secondary-lg" href="https://drive.google.com/drive/folders/1_u4JPCUQZbQ_Ma5nHzaAVcYD3rryl5cr" target="_blank" rel="noopener noreferrer">Bulan 3 ↗</a>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    const slideOverlay = document.getElementById("slideOverlay");
+    const slideCardContent = document.getElementById("slideCardContent");
+    const slideHeaderTitle = document.getElementById("slideHeaderTitle");
+    const slideCounter = document.getElementById("slideCounter");
+    const slideProgressFill = document.getElementById("slideProgressFill");
+    const prevSlideBtn = document.getElementById("prevSlideBtn");
+    const nextSlideBtn = document.getElementById("nextSlideBtn");
+
+    function renderSlide() {
+      const s = slides[currentSlide];
+      slideHeaderTitle.textContent = s.title;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      slideProgressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      slideCardContent.innerHTML = s.html;
+      prevSlideBtn.disabled = currentSlide === 0;
+      nextSlideBtn.textContent = currentSlide === slides.length - 1 ? "Selesai ✓" : "Berikutnya →";
+    }
+
+    function openSlideMode(index = 0) {
+      currentSlide = index;
+      renderSlide();
+      slideOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSlideMode() {
+      slideOverlay.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("startPresentBtn").addEventListener("click", () => openSlideMode(0));
+    document.getElementById("heroStartSlideBtn").addEventListener("click", () => openSlideMode(0));
+    document.getElementById("closeSlideBtn").addEventListener("click", closeSlideMode);
+
+    prevSlideBtn.addEventListener("click", () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    });
+
+    nextSlideBtn.addEventListener("click", () => {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+      } else {
+        closeSlideMode();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!slideOverlay.classList.contains("active")) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        if (currentSlide < slides.length - 1) {
+          currentSlide++;
+          renderSlide();
+        }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (currentSlide > 0) {
+          currentSlide--;
+          renderSlide();
+        }
+      } else if (e.key === "Escape") {
+        closeSlideMode();
+      }
+    });
+  </script>
+</body>
+</html>
