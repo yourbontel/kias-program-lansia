@@ -730,7 +730,7 @@
     .tag-tazkiyah { background: var(--tazkiyah-bg); color: var(--tazkiyah-text); }
 
     /* =========================================================
-       SCHEDULER 9 USTADZ
+       SCHEDULER 2 LANGKAH (PILIH USTADZ -> PILIH PELAJARAN)
        ========================================================= */
     .scheduler-panel {
       background: var(--surface);
@@ -764,21 +764,107 @@
       color: var(--sage-text);
     }
 
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .step-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .step-badge {
+      color: #161c18;
+    }
+
+    .step-badge.is-locked {
+      background: var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .teacher-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .teacher-add-row .date-config-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .teacher-pool-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .teachers-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
     }
 
     .teacher-slot {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .teacher-slot.is-active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .teacher-checkbox {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sage);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .teacher-slot-badge {
@@ -793,6 +879,7 @@
 
     .teacher-input {
       width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text);
@@ -805,6 +892,85 @@
     .teacher-input::placeholder {
       color: var(--text-muted);
       font-weight: 400;
+    }
+
+    .teacher-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .teacher-del-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    html[data-theme="dark"] .teacher-del-btn:hover {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    .teachers-empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .step-locked-box {
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed color-mix(in srgb, var(--sand-gold) 45%, var(--border));
+      background: var(--surface-sand);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .selected-teachers-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .selected-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-text);
     }
 
     .month-assign-grid {
@@ -1685,22 +1851,21 @@
   <section class="section" id="kurikulum">
     <div class="container">
       <div class="section-head">
-        <span class="section-eyebrow">Bagian 03 • Peta Kurikulum &amp; Penjadwalan 9 Ustadz</span>
+        <span class="section-eyebrow">Bagian 03 • Peta Kurikulum &amp; Penjadwalan Ustadz</span>
         <h2 class="section-title">Rincian 12 Pekan / 36 Sesi &amp; Pilih Ustadz Pengajar</h2>
-        <p class="section-sub">Atur daftar 9 ustadz pengajar (3 ustadz per bulan), tentukan pengampu per bidang atau ganti khusus per sesi, lalu salin jadwalnya.</p>
+        <p class="section-sub">Langkah 1: Tambahkan &amp; pilih nama ustadz yang mengajar. Langkah 2: Tentukan siapa ustadz yang mengampu tiap pelajaran per bulan atau per sesi.</p>
       </div>
 
-      <!-- Panel Penjadwalan 9 Ustadz -->
+      <!-- Panel Penjadwalan 2 Langkah -->
       <div class="scheduler-panel" id="schedulerPanel">
         <div class="scheduler-header">
           <div>
-            <h3 style="font-size:1.08rem; font-weight:800;">👨‍🏫 Daftar 9 Ustadz &amp; Penugasan 3 Ustadz per Bulan</h3>
-            <p style="font-size:0.84rem; color:var(--text-muted);">Isi nama 9 ustadz (bisa diisi belakangan saat rapat), lalu pilih pengampu untuk masing-masing bidang per bulan.</p>
+            <h3 style="font-size:1.08rem; font-weight:800;">👨‍🏫 Pengaturan Jadwal &amp; Penugasan Ustadz</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Simpan daftar nama ustadz Anda, centang siapa yang mengajar di angkatan ini, lalu pilih pengampu per pelajaran.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <span class="save-status-pill" id="saveStatusPill">⏳ Memuat jadwal...</span>
-            <button class="icon-btn" id="autoAssignBtn" type="button" title="Isi otomatis U1-U3 untuk Bulan 1, U4-U6 untuk Bulan 2, U7-U9 untuk Bulan 3">✨ Isi Otomatis 3/Bulan</button>
-            <button class="icon-btn" id="resetScheduleBtn" type="button" title="Kosongkan pilihan jadwal">↺ Reset Jadwal</button>
+            <button class="icon-btn" id="resetScheduleBtn" type="button" title="Kosongkan pilihan ustadz di semua pelajaran">↺ Reset Penugasan</button>
           </div>
         </div>
 
@@ -1739,8 +1904,49 @@
           </div>
         </div>
 
-        <div class="teachers-grid" id="teachersGrid"></div>
-        <div class="month-assign-grid" id="monthAssignGrid"></div>
+        <!-- Langkah 1: Pilih Nama Ustadz yang Mengajar -->
+        <div class="step-box" id="step1TeachersBox">
+          <div class="step-box-header">
+            <div class="step-title-wrap">
+              <span class="step-badge">Langkah 1</span>
+              <h4 style="font-size:1rem; font-weight:800;">Pilih Nama Ustadz yang Mengajar</h4>
+            </div>
+            <span class="save-status-pill" id="selectedTeachersCount">0 Ustadz dipilih</span>
+          </div>
+
+          <div class="teacher-add-row">
+            <input
+              type="text"
+              id="newTeacherInput"
+              class="date-config-input"
+              placeholder="Ketik nama ustadz (misal: Ustadz Abdullah, Lc.) lalu Enter..."
+              aria-label="Tambah nama ustadz baru"
+            />
+            <button class="btn-present" id="addTeacherBtn" type="button">➕ Tambah Ustadz</button>
+          </div>
+
+          <div class="teacher-pool-toolbar">
+            <span style="font-size:0.8rem; color:var(--text-muted);">Centang ustadz yang akan mengajar agar namanya muncul pada pilihan pelajaran di Langkah 2.</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="icon-btn" id="selectAllTeachersBtn" type="button" style="font-size:0.78rem; padding:5px 10px;">✓ Pilih Semua</button>
+              <button class="icon-btn" id="unselectAllTeachersBtn" type="button" style="font-size:0.78rem; padding:5px 10px;">Batal Pilih Semua</button>
+            </div>
+          </div>
+
+          <div class="teachers-grid" id="teachersGrid"></div>
+        </div>
+
+        <!-- Langkah 2: Pilih Ustadz per Pelajaran -->
+        <div class="step-box" id="step2AssignBox">
+          <div class="step-box-header">
+            <div class="step-title-wrap">
+              <span class="step-badge is-locked" id="step2Badge">Langkah 2</span>
+              <h4 style="font-size:1rem; font-weight:800;">Pilih Ustadz yang Mengajar di Pelajaran</h4>
+            </div>
+            <button class="icon-btn" id="autoAssignBtn" type="button" title="Bagikan ustadz terpilih secara merata ke setiap bidang pelajaran per bulan" disabled>✨ Bagi Otomatis ke Pelajaran</button>
+          </div>
+          <div id="step2AssignBody"></div>
+        </div>
       </div>
 
       <!-- Visual Monthly Calendar Grid -->
@@ -1791,8 +1997,8 @@
       <div class="scheduler-panel" style="margin-top: 24px; margin-bottom: 0;">
         <div class="scheduler-header">
           <div>
-            <h3 style="font-size:1.05rem; font-weight:800;">📊 Rekap Beban Mengajar 9 Ustadz</h3>
-            <p style="font-size:0.84rem; color:var(--text-muted);">Ringkasan jumlah sesi yang diampu masing-masing ustadz berdasarkan pilihan jadwal di atas.</p>
+            <h3 style="font-size:1.05rem; font-weight:800;">📊 Rekap Beban Mengajar Ustadz Terpilih</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Ringkasan jumlah sesi yang diampu masing-masing ustadz yang dipilih pada Langkah 1.</p>
           </div>
           <button class="btn-present" id="copyWaBtn" type="button">📋 Salin Jadwal (Format WhatsApp)</button>
         </div>
@@ -2067,11 +2273,11 @@
     ];
 
     // =========================================================
-    // STATE & PERSISTENSI JADWAL 9 USTADZ (SQLite + localStorage)
+    // STATE & PERSISTENSI JADWAL USTADZ (SQLite + localStorage)
     // =========================================================
     const LOCAL_STORAGE_KEY = "kias_schedule_v1";
     let scheduleState = {
-      teachers: Array.from({ length: 9 }, (_, i) => ({ id: `u${i + 1}`, name: "" })),
+      teachers: [],
       monthDefaults: {
         "1": { aqidah: "", fiqih: "", tazkiyah: "" },
         "2": { aqidah: "", fiqih: "", tazkiyah: "" },
@@ -2089,6 +2295,41 @@
       },
       dateOverrides: {}
     };
+
+    function normalizeTeachers(rawTeachers) {
+      if (!Array.isArray(rawTeachers)) return [];
+      const hasExplicitActive = rawTeachers.some((t) => typeof t?.active === "boolean");
+      const allEmptyLegacy =
+        !hasExplicitActive &&
+        rawTeachers.length === 9 &&
+        rawTeachers.every((t) => !String(t?.name || "").trim());
+      if (allEmptyLegacy) return [];
+
+      return rawTeachers
+        .filter((t) => t && t.id)
+        .map((t) => {
+          const name = String(t.name || "");
+          const active = typeof t.active === "boolean" ? t.active : Boolean(name.trim());
+          return { id: String(t.id), name, active };
+        });
+    }
+
+    function getActiveTeachers() {
+      return scheduleState.teachers.filter((t) => t.active && t.name.trim() !== "");
+    }
+
+    function isTeacherActive(id) {
+      if (!id) return false;
+      const t = scheduleState.teachers.find((x) => x.id === id);
+      return Boolean(t && t.active && t.name.trim() !== "");
+    }
+
+    function generateTeacherId() {
+      const existing = new Set(scheduleState.teachers.map((t) => t.id));
+      let n = scheduleState.teachers.length + 1;
+      while (existing.has(`u${n}`)) n++;
+      return `u${n}`;
+    }
 
     // Daftar Hari Libur Nasional & Cuti Bersama Indonesia 2026–2027 (SKB 3 Menteri)
     const ID_HOLIDAYS = {
@@ -2237,17 +2478,18 @@
 
     function getTeacherLabel(id) {
       if (!id) return "Belum dipilih";
-      const idx = scheduleState.teachers.findIndex((t) => t.id === id);
-      if (idx === -1) return "Belum dipilih";
-      const name = scheduleState.teachers[idx].name.trim();
-      return name || `Ustadz ${idx + 1} (Slot ${idx + 1})`;
+      const t = scheduleState.teachers.find((x) => x.id === id);
+      if (!t || !t.active) return "Belum dipilih";
+      const name = t.name.trim();
+      return name || "Belum dipilih";
     }
 
     function getEffectiveTeacher(month, field, sesi) {
       const ov = scheduleState.sessionOverrides[String(sesi)];
-      if (ov) return { id: ov, isOverride: true };
+      if (ov && isTeacherActive(ov)) return { id: ov, isOverride: true };
       const def = scheduleState.monthDefaults[String(month)]?.[field] || "";
-      return { id: def, isOverride: false };
+      if (def && isTeacherActive(def)) return { id: def, isOverride: false };
+      return { id: "", isOverride: false };
     }
 
     function setSaveStatus(text) {
@@ -2277,33 +2519,38 @@
       else saveTimer = setTimeout(runSave, 350);
     }
 
+    function applyLoadedScheduleData(data) {
+      if (!data || !Array.isArray(data.teachers)) return false;
+      const cfg = data.scheduleConfig || {};
+      scheduleState = {
+        teachers: normalizeTeachers(data.teachers),
+        monthDefaults: data.monthDefaults || scheduleState.monthDefaults,
+        sessionOverrides: data.sessionOverrides || {},
+        scheduleConfig: {
+          startDate: cfg.startDate || "",
+          days: Array.isArray(cfg.days) ? cfg.days : [1, 3, 5],
+          timeSlots: cfg.timeSlots || {
+            aqidah: cfg.timeSlot || "08.00–09.00 WIB",
+            fiqih: cfg.timeSlot || "09.30–10.30 WIB",
+            tazkiyah: cfg.timeSlot || "16.00–17.00 WIB"
+          }
+        },
+        dateOverrides: data.dateOverrides || {}
+      };
+      const startDt = parseIsoDate(scheduleState.scheduleConfig.startDate);
+      if (startDt) {
+        calViewYear = startDt.getFullYear();
+        calViewMonth = startDt.getMonth();
+      }
+      return true;
+    }
+
     async function loadSchedule() {
       try {
         const res = await fetch("/api/kias-schedule", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (Array.isArray(data.teachers) && data.teachers.length === 9) {
-          const cfg = data.scheduleConfig || {};
-          scheduleState = {
-            teachers: data.teachers,
-            monthDefaults: data.monthDefaults || scheduleState.monthDefaults,
-            sessionOverrides: data.sessionOverrides || {},
-            scheduleConfig: {
-              startDate: cfg.startDate || "",
-              days: Array.isArray(cfg.days) ? cfg.days : [1, 3, 5],
-              timeSlots: cfg.timeSlots || {
-                aqidah: cfg.timeSlot || "08.00–09.00 WIB",
-                fiqih: cfg.timeSlot || "09.30–10.30 WIB",
-                tazkiyah: cfg.timeSlot || "16.00–17.00 WIB"
-              }
-            },
-            dateOverrides: data.dateOverrides || {}
-          };
-          const startDt = parseIsoDate(scheduleState.scheduleConfig.startDate);
-          if (startDt) {
-            calViewYear = startDt.getFullYear();
-            calViewMonth = startDt.getMonth();
-          }
+        if (applyLoadedScheduleData(data)) {
           localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scheduleState));
           setSaveStatus("✓ Tersimpan di Server (SQLite)");
         }
@@ -2312,9 +2559,7 @@
           const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
           if (cached) {
             const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed.teachers) && parsed.teachers.length === 9) {
-              scheduleState = parsed;
-            }
+            applyLoadedScheduleData(parsed);
           }
           setSaveStatus("✓ Mode Lokal (Offline)");
         } catch {
@@ -2325,75 +2570,236 @@
     }
 
     function buildTeacherOptionsHtml(selectedId, includeResetDefault = false, defaultId = "") {
+      const activeTeachers = getActiveTeachers();
+      if (activeTeachers.length === 0) {
+        return `<option value="">— Pilih ustadz di Langkah 1 dulu —</option>`;
+      }
       const firstOpt = includeResetDefault
         ? `<option value="__default__">— Ikuti Default Bulan (${escapeHtml(getTeacherLabel(defaultId))}) —</option>`
         : `<option value="">— Pilih Ustadz —</option>`;
-      const opts = scheduleState.teachers.map((t, idx) => {
-        const label = t.name.trim() ? `${idx + 1}. ${t.name.trim()}` : `Ustadz ${idx + 1} (Slot ${idx + 1})`;
-        return `<option value="${t.id}" ${t.id === selectedId ? "selected" : ""}>${escapeHtml(label)}</option>`;
+      const opts = activeTeachers.map((t, idx) => {
+        const label = `${idx + 1}. ${t.name.trim()}`;
+        return `<option value="${escapeHtml(t.id)}" ${t.id === selectedId ? "selected" : ""}>${escapeHtml(label)}</option>`;
       }).join("");
       return firstOpt + opts;
     }
 
+    function updateTeachersCountUi() {
+      const activeCount = getActiveTeachers().length;
+      const totalSaved = scheduleState.teachers.filter((t) => t.name.trim() !== "").length;
+      const countEl = document.getElementById("selectedTeachersCount");
+      if (countEl) {
+        countEl.textContent = activeCount > 0
+          ? `✓ ${activeCount} Ustadz dipilih mengajar (dari ${totalSaved} tersimpan)`
+          : totalSaved > 0
+            ? `0 dipilih (dari ${totalSaved} tersimpan)`
+            : "Belum ada ustadz dipilih";
+      }
+      const selAllBtn = document.getElementById("selectAllTeachersBtn");
+      const unselAllBtn = document.getElementById("unselectAllTeachersBtn");
+      if (selAllBtn) selAllBtn.disabled = totalSaved === 0;
+      if (unselAllBtn) unselAllBtn.disabled = activeCount === 0;
+    }
+
+    function addTeacherFromInput() {
+      const inp = document.getElementById("newTeacherInput");
+      if (!inp) return;
+      const name = inp.value.trim();
+      if (!name) {
+        inp.focus();
+        return;
+      }
+      const existing = scheduleState.teachers.find(
+        (t) => t.name.trim().toLowerCase() === name.toLowerCase()
+      );
+      if (existing) {
+        existing.active = true;
+      } else {
+        scheduleState.teachers.push({
+          id: generateTeacherId(),
+          name,
+          active: true
+        });
+      }
+      inp.value = "";
+      inp.focus();
+      renderTeachersGrid();
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    }
+
+    function deleteTeacherById(tid) {
+      scheduleState.teachers = scheduleState.teachers.filter((t) => t.id !== tid);
+      ["1", "2", "3"].forEach((m) => {
+        ["aqidah", "fiqih", "tazkiyah"].forEach((f) => {
+          if (scheduleState.monthDefaults[m]?.[f] === tid) {
+            scheduleState.monthDefaults[m][f] = "";
+          }
+        });
+      });
+      Object.keys(scheduleState.sessionOverrides).forEach((sesi) => {
+        if (scheduleState.sessionOverrides[sesi] === tid) {
+          delete scheduleState.sessionOverrides[sesi];
+        }
+      });
+      renderTeachersGrid();
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    }
+
     function renderTeachersGrid() {
       const grid = document.getElementById("teachersGrid");
-      grid.innerHTML = scheduleState.teachers.map((t, idx) => `
-        <div class="teacher-slot">
-          <span class="teacher-slot-badge">U${idx + 1}</span>
-          <input
-            type="text"
-            class="teacher-input"
-            data-teacher-id="${t.id}"
-            value="${escapeHtml(t.name)}"
-            placeholder="Nama Ustadz ${idx + 1} (Bulan ${Math.floor(idx / 3) + 1})"
-            aria-label="Nama Ustadz ${idx + 1}"
-          />
-        </div>
-      `).join("");
+      updateTeachersCountUi();
+
+      if (scheduleState.teachers.length === 0) {
+        grid.innerHTML = `<div class="teachers-empty-state">Belum ada daftar nama ustadz tersimpan. Ketik nama ustadz di kolom atas lalu klik <strong>➕ Tambah Ustadz</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = scheduleState.teachers.map((t, idx) => {
+        const isActive = Boolean(t.active && t.name.trim() !== "");
+        return `
+          <div class="teacher-slot ${isActive ? "is-active" : ""}">
+            <input
+              type="checkbox"
+              class="teacher-checkbox"
+              data-toggle-teacher="${escapeHtml(t.id)}"
+              ${t.active ? "checked" : ""}
+              title="Centang jika ustadz ini ikut mengajar"
+              aria-label="Pilih ${escapeHtml(t.name || `Ustadz ${idx + 1}`)} untuk mengajar"
+            />
+            <span class="teacher-slot-badge">${idx + 1}</span>
+            <input
+              type="text"
+              class="teacher-input"
+              data-teacher-id="${escapeHtml(t.id)}"
+              value="${escapeHtml(t.name)}"
+              placeholder="Nama Ustadz..."
+              aria-label="Nama Ustadz ${idx + 1}"
+            />
+            <button
+              type="button"
+              class="teacher-del-btn"
+              data-del-teacher="${escapeHtml(t.id)}"
+              title="Hapus ustadz dari daftar"
+              aria-label="Hapus ${escapeHtml(t.name || `Ustadz ${idx + 1}`)}"
+            >✕</button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".teacher-checkbox").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const tid = e.target.dataset.toggleTeacher;
+          const target = scheduleState.teachers.find((x) => x.id === tid);
+          if (target) target.active = e.target.checked;
+          const slot = e.target.closest(".teacher-slot");
+          if (slot && target) {
+            slot.classList.toggle("is-active", Boolean(target.active && target.name.trim() !== ""));
+          }
+          updateTeachersCountUi();
+          renderMonthAssignGrid();
+          renderVisualCalendar();
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        });
+      });
 
       grid.querySelectorAll(".teacher-input").forEach((input) => {
         input.addEventListener("input", (e) => {
           const tid = e.target.dataset.teacherId;
           const target = scheduleState.teachers.find((x) => x.id === tid);
           if (target) target.name = e.target.value;
+          const slot = e.target.closest(".teacher-slot");
+          if (slot && target) {
+            slot.classList.toggle("is-active", Boolean(target.active && target.name.trim() !== ""));
+          }
+          updateTeachersCountUi();
           renderMonthAssignGrid();
+          renderVisualCalendar();
           renderCurriculum();
           renderRekapGrid();
           persistSchedule(false);
         });
       });
+
+      grid.querySelectorAll(".teacher-del-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          deleteTeacherById(e.currentTarget.dataset.delTeacher);
+        });
+      });
     }
 
     function renderMonthAssignGrid() {
-      const grid = document.getElementById("monthAssignGrid");
+      const body = document.getElementById("step2AssignBody");
+      const badge = document.getElementById("step2Badge");
+      const autoBtn = document.getElementById("autoAssignBtn");
+      const activeTeachers = getActiveTeachers();
+
+      if (badge) badge.classList.toggle("is-locked", activeTeachers.length === 0);
+      if (autoBtn) autoBtn.disabled = activeTeachers.length === 0;
+
+      if (activeTeachers.length === 0) {
+        body.innerHTML = `
+          <div class="step-locked-box">
+            🔒 <strong>Langkah 2 menunggu pilihan ustadz.</strong><br>
+            Tambahkan dan centang minimal 1 nama ustadz pada <strong>Langkah 1</strong> di atas, lalu pilihan ustadz per pelajaran akan otomatis terbuka di sini.
+          </div>
+        `;
+        return;
+      }
+
       const fields = [
         { key: "aqidah", label: "Sesi 1: Aqidah" },
         { key: "fiqih", label: "Sesi 2: Fiqih Ibadah & Uzur" },
         { key: "tazkiyah", label: "Sesi 3: Tazkiyatun Nufus & Doa" }
       ];
 
-      grid.innerHTML = [1, 2, 3].map((m) => `
-        <div class="month-assign-card">
-          <h4>📅 Bulan ${m} (3 Ustadz)</h4>
-          ${fields.map((f) => {
-            const val = scheduleState.monthDefaults[String(m)]?.[f.key] || "";
-            return `
-              <div class="assign-row">
-                <label for="assign-m${m}-${f.key}">${f.label}</label>
-                <select id="assign-m${m}-${f.key}" class="assign-select" data-month="${m}" data-field="${f.key}">
-                  ${buildTeacherOptionsHtml(val, false)}
-                </select>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
+      const chipsHtml = activeTeachers
+        .map((t, idx) => `<span class="selected-chip">${idx + 1}. ${escapeHtml(t.name.trim())}</span>`)
+        .join("");
 
-      grid.querySelectorAll(".assign-select").forEach((sel) => {
+      body.innerHTML = `
+        <div class="selected-teachers-bar">
+          <div class="selected-chips">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-right:4px;">Ustadz tersedia:</span>
+            ${chipsHtml}
+          </div>
+        </div>
+        <div class="month-assign-grid" id="monthAssignGrid">
+          ${[1, 2, 3].map((m) => `
+            <div class="month-assign-card">
+              <h4>📅 Bulan ${m}</h4>
+              ${fields.map((f) => {
+                const rawVal = scheduleState.monthDefaults[String(m)]?.[f.key] || "";
+                const val = isTeacherActive(rawVal) ? rawVal : "";
+                return `
+                  <div class="assign-row">
+                    <label for="assign-m${m}-${f.key}">${f.label}</label>
+                    <select id="assign-m${m}-${f.key}" class="assign-select" data-month="${m}" data-field="${f.key}">
+                      ${buildTeacherOptionsHtml(val, false)}
+                    </select>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      body.querySelectorAll(".assign-select").forEach((sel) => {
         sel.addEventListener("change", (e) => {
           const m = e.target.dataset.month;
           const f = e.target.dataset.field;
           scheduleState.monthDefaults[m][f] = e.target.value;
+          renderVisualCalendar();
           renderCurriculum();
           renderRekapGrid();
           persistSchedule(true);
@@ -2403,9 +2809,16 @@
 
     function renderRekapGrid() {
       const grid = document.getElementById("rekapGrid");
+      const activeTeachers = getActiveTeachers();
+
+      if (activeTeachers.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; font-size:0.84rem; color:var(--text-muted);">ℹ️ Belum ada ustadz yang dipilih pada <strong>Langkah 1</strong>.</div>`;
+        return;
+      }
+
       const counts = {};
       const details = {};
-      scheduleState.teachers.forEach((t) => {
+      activeTeachers.forEach((t) => {
         counts[t.id] = 0;
         details[t.id] = [];
       });
@@ -2431,9 +2844,9 @@
         });
       });
 
-      grid.innerHTML = scheduleState.teachers.map((t, idx) => {
+      grid.innerHTML = activeTeachers.map((t) => {
         const list = details[t.id];
-        const summary = list.length ? `Sesi: ${list.join(", ")}` : "Belum ada jadwal";
+        const summary = list.length ? `Sesi: ${list.join(", ")}` : "Belum dijadwalkan ke pelajaran";
         return `
           <div class="rekap-card">
             <div class="rekap-card-top">
@@ -2668,12 +3081,50 @@
       });
     });
 
+    document.getElementById("addTeacherBtn").addEventListener("click", addTeacherFromInput);
+
+    document.getElementById("newTeacherInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addTeacherFromInput();
+      }
+    });
+
+    document.getElementById("selectAllTeachersBtn").addEventListener("click", () => {
+      scheduleState.teachers.forEach((t) => {
+        if (t.name.trim() !== "") t.active = true;
+      });
+      renderTeachersGrid();
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    });
+
+    document.getElementById("unselectAllTeachersBtn").addEventListener("click", () => {
+      scheduleState.teachers.forEach((t) => {
+        t.active = false;
+      });
+      renderTeachersGrid();
+      renderMonthAssignGrid();
+      renderVisualCalendar();
+      renderCurriculum();
+      renderRekapGrid();
+      persistSchedule(true);
+    });
+
     document.getElementById("autoAssignBtn").addEventListener("click", () => {
-      scheduleState.monthDefaults = {
-        "1": { aqidah: "u1", fiqih: "u2", tazkiyah: "u3" },
-        "2": { aqidah: "u4", fiqih: "u5", tazkiyah: "u6" },
-        "3": { aqidah: "u7", fiqih: "u8", tazkiyah: "u9" }
-      };
+      const active = getActiveTeachers();
+      if (active.length === 0) return;
+      const fields = ["aqidah", "fiqih", "tazkiyah"];
+      let idx = 0;
+      ["1", "2", "3"].forEach((m) => {
+        fields.forEach((f) => {
+          scheduleState.monthDefaults[m][f] = active[idx % active.length].id;
+          idx++;
+        });
+      });
       renderMonthAssignGrid();
       renderVisualCalendar();
       renderCurriculum();
@@ -2741,7 +3192,9 @@
 
     function renderSessionCell(month, field, tagClass, sessionObj) {
       const eff = getEffectiveTeacher(month, field, sessionObj.sesi);
-      const monthDefId = scheduleState.monthDefaults[String(month)]?.[field] || "";
+      const rawMonthDefId = scheduleState.monthDefaults[String(month)]?.[field] || "";
+      const monthDefId = isTeacherActive(rawMonthDefId) ? rawMonthDefId : "";
+      const hasActiveTeachers = getActiveTeachers().length > 0;
       const selectHtml = eff.isOverride
         ? buildTeacherOptionsHtml(eff.id, true, monthDefId)
         : buildTeacherOptionsHtml(eff.id, false);
@@ -2775,6 +3228,7 @@
             data-month="${month}"
             data-field="${field}"
             aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
+            ${hasActiveTeachers ? "" : "disabled"}
           >${selectHtml}</select>
           ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
         </td>
@@ -2843,7 +3297,8 @@
           const m = e.target.dataset.month;
           const f = e.target.dataset.field;
           const val = e.target.value;
-          const monthDefId = scheduleState.monthDefaults[m]?.[f] || "";
+          const rawMonthDefId = scheduleState.monthDefaults[m]?.[f] || "";
+          const monthDefId = isTeacherActive(rawMonthDefId) ? rawMonthDefId : "";
 
           if (val === "__default__" || val === monthDefId) {
             delete scheduleState.sessionOverrides[sesi];
@@ -2852,6 +3307,7 @@
           } else {
             scheduleState.sessionOverrides[sesi] = val;
           }
+          renderVisualCalendar();
           renderCurriculum();
           renderRekapGrid();
           persistSchedule(true);
@@ -2867,6 +3323,7 @@
           } else {
             scheduleState.dateOverrides[sesi] = val;
           }
+          renderVisualCalendar();
           renderCurriculum();
           renderRekapGrid();
           persistSchedule(true);
@@ -2877,6 +3334,7 @@
         btn.addEventListener("click", (e) => {
           const sesi = e.target.dataset.resetDate;
           delete scheduleState.dateOverrides[sesi];
+          renderVisualCalendar();
           renderCurriculum();
           renderRekapGrid();
           persistSchedule(true);
