@@ -2340,6 +2340,43 @@
       gap: 10px;
       margin-top: 6px;
     }
+
+    .session-head-block {
+      width: 100%;
+    }
+
+    .session-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .session-present-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-text);
+      border: 1px solid color-mix(in srgb, var(--sage) 35%, var(--border));
+      transition: all 0.15s ease;
+    }
+
+    .session-present-link:hover {
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .session-present-link:hover {
+      color: #161c18;
+    }
   </style>
 </head>
 <body>
@@ -4629,7 +4666,10 @@
       return `
         <div id="cell-sesi-${sessionObj.sesi}" class="session-td">
           <div class="session-head-block">
-            <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span>
+            <div class="session-head-top">
+              <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span>
+              ${sessionObj.sesi <= 12 ? `<a class="session-present-link" href="sesi-${sessionObj.sesi}.html" target="_blank" rel="noopener noreferrer" title="Buka slide presentasi mengajar Sesi ${sessionObj.sesi}">▶ Presentasi</a>` : ""}
+            </div>
             <div class="session-title-text">${sessionObj.title}</div>
           </div>
           <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">

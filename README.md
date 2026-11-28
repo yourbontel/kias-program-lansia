@@ -1,10 +1,11 @@
 # KIAS — Program Agama Lansia 3 Bulan (Manhaj Salaf)
 
-Website **Program Agama Lansia 3 Bulan (Manhaj Salaf)** terdiri dari dua halaman terpisah:
+Website **Program Agama Lansia 3 Bulan (Manhaj Salaf)** terdiri dari:
 
 - **Landing Page Peserta Lansia (`index.html` / `/kiasprogramlansia.html`)**: Halaman ringkas dan ramah lansia berisi manfaat program, rujukan kitab, alur kelas 60 menit, dan peta kurikulum 36 sesi (tampilan baca saja).
-- **Halaman Koordinasi Asatidzah (`/koordinasi.html`)**: Halaman rapat koordinasi dan pengenalan program untuk para *asatidzah*, dilengkapi Mode Slide 11 layar penuh, kalender visual + tanggal merah Indonesia 2026–2027 (SKB 3 Menteri), akses Google Drive modul pengajar, dan ekspor jadwal WhatsApp.
+- **Halaman Koordinasi Asatidzah (`/koordinasi.html`)**: Halaman rapat koordinasi dan pengenalan program untuk para *asatidzah*, dilengkapi Mode Slide 11 layar penuh, kalender visual + tanggal merah Indonesia 2026–2027 (SKB 3 Menteri), akses Google Drive modul pengajar, ekspor jadwal WhatsApp, dan tautan presentasi mengajar Bulan 1.
   - **Mode Baca Asatidzah & Akses Superadmin (`/api/auth`)**: Para asatidzah dapat langsung membaca jadwal, kalender, dan menjalankan presentasi tanpa login. Fitur ubah data (kelola daftar ustadz, atur tanggal/jam, penugasan per pelajaran, reset penugasan) terkunci hingga login **Superadmin**.
+- **Slide Presentasi Mengajar Bulan 1 (`/sesi-1.html` – `/sesi-12.html`)**: 12 dek presentasi interaktif ramah lansia (`sesi-deck.css`, `sesi-deck.js`) berisi `[Dalil Pokok — Tampil di Layar]` berhuruf besar (Arab, Latin, Arti, Sumber), praktik/talaqqi, serta **Catatan Pengajar** terpisah (`[Pengayaan Lisan Pengajar]`) yang dapat dibuka sebagai panel maupun jendela popup tersinkron agar tidak ikut ter-share di Zoom.
 
 ## Konfigurasi Akun Superadmin (Vercel Environment Variables)
 

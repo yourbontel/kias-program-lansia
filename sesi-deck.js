@@ -1,0 +1,409 @@
+(function () {
+  const data = window.KIAS_SESSION_DATA;
+  if (!data || !Array.isArray(data.slides) || data.slides.length === 0) return;
+
+  let currentSlide = 0;
+  let notesOpen = false;
+  let notesPopup = null;
+
+  const THEME_KEY = "kias_deck_theme";
+  const FONT_KEY = "kias_deck_font_scale";
+
+  let fontScale = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+  if (!Number.isFinite(fontScale) || fontScale < 0.85 || fontScale > 1.45) fontScale = 1;
+  document.documentElement.style.setProperty("--font-scale", String(fontScale));
+
+  const savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  const channelName = `kias_notes_sync_sesi_${data.sesi}`;
+  const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(channelName) : null;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getTagClass(field) {
+    if (field === "aqidah") return "tag-aqidah";
+    if (field === "fiqih") return "tag-fiqih";
+    return "tag-tazkiyah";
+  }
+
+  function getScheduleMetaFromStorage() {
+    try {
+      const raw = localStorage.getItem("kias_schedule_v1");
+      if (!raw) return null;
+      const st = JSON.parse(raw);
+      const ov = st.sessionOverrides?.[String(data.sesi)];
+      const def = st.monthDefaults?.[String(data.month || 1)]?.[data.field];
+      const tid = ov || def || "";
+      const teacherObj = Array.isArray(st.teachers)
+        ? st.teachers.find((t) => t.id === tid && t.active && String(t.name || "").trim())
+        : null;
+      const teacherName = teacherObj ? teacherObj.name.trim() : "";
+
+      const dateIso = st.dateOverrides?.[String(data.sesi)] || "";
+      const jam = st.scheduleConfig?.timeSlots?.[data.field] || "";
+      return { teacherName, dateIso, jam };
+    } catch {
+      return null;
+    }
+  }
+
+  function buildDeckShell() {
+    const tagClass = getTagClass(data.field);
+    document.title = `Presentasi Sesi ${data.sesi}: ${data.title} — KIAS`;
+
+    document.body.innerHTML = `
+      <header class="deck-topbar">
+        <div class="deck-left">
+          <a href="koordinasi.html#kurikulum" class="back-link">← Koordinasi</a>
+          <div class="deck-meta">
+            <span class="session-tag ${tagClass}">Sesi ${data.sesi} • ${escapeHtml(data.fieldLabel)}</span>
+            <span class="deck-title-short" title="${escapeHtml(data.title)}">${escapeHtml(data.title)}</span>
+          </div>
+        </div>
+        <div class="deck-controls">
+          <span class="deck-counter" id="deckCounter">1 / ${data.slides.length}</span>
+          <button type="button" class="icon-btn" id="fontDecBtn" title="Perkecil Huruf">A-</button>
+          <button type="button" class="icon-btn" id="fontIncBtn" title="Perbesar Huruf">A+</button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang / Gelap">${savedTheme === "dark" ? "☀️" : "🌙"}</button>
+          <button type="button" class="icon-btn" id="toggleNotesBtn" title="Buka/Tutup Catatan Pengajar di halaman ini (N)">🗒️ Catatan Pengajar</button>
+          <button type="button" class="icon-btn" id="openPopupNotesBtn" title="Buka Catatan Pengajar di jendela terpisah agar tidak ikut ter-share Zoom">🪟 Jendela Catatan</button>
+          <button type="button" class="icon-btn" id="fullscreenBtn" title="Layar Penuh (F)">⛶ Penuh</button>
+        </div>
+      </header>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <main class="deck-workspace">
+        <div class="slide-stage">
+          <article class="slide-card" id="slideCard"></article>
+        </div>
+
+        <section class="notes-drawer" id="notesDrawer" aria-label="Catatan Lisan Pengajar" hidden>
+          <div class="notes-header">
+            <div>
+              <strong>🗒️ Catatan Pengajar (Khusus Ustadz — Tidak Wajib Ditampilkan ke Peserta)</strong>
+            </div>
+            <span class="notes-badge" id="notesStageBadge">Tahap Sesi</span>
+          </div>
+          <div class="notes-content" id="notesContent"></div>
+        </section>
+      </main>
+
+      <footer class="deck-footer">
+        <div class="slide-dots" id="slideDots" aria-label="Pilih Slide"></div>
+        <div class="nav-btn-group">
+          <button type="button" class="icon-btn" id="prevSlideBtn">← Sebelumnya</button>
+          <button type="button" class="btn-primary" id="nextSlideBtn">Berikutnya →</button>
+        </div>
+      </footer>
+    `;
+  }
+
+  function renderDalilItem(d) {
+    return `
+      <div class="dalil-box">
+        ${d.label ? `<span class="dalil-label">${escapeHtml(d.label)}</span>` : ""}
+        ${d.arab ? `<div class="dalil-arab" lang="ar">${escapeHtml(d.arab)}</div>` : ""}
+        ${d.latin ? `<div class="dalil-latin">${escapeHtml(d.latin)}</div>` : ""}
+        ${d.arti ? `<div class="dalil-arti">${escapeHtml(d.arti)}</div>` : ""}
+        ${d.sumber ? `<div class="dalil-sumber">📚 Sumber: ${escapeHtml(d.sumber)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderSlideBody(slide) {
+    if (slide.type === "cover") {
+      const sched = getScheduleMetaFromStorage();
+      const extraBits = [];
+      if (sched?.teacherName) extraBits.push(`👨‍🏫 ${sched.teacherName}`);
+      if (sched?.jam) extraBits.push(`⏰ ${sched.jam}`);
+      return `
+        <div class="cover-wrap">
+          <span class="cover-pill">KIAS • Program Agama Lansia 3 Bulan • ${escapeHtml(data.weekLabel)}</span>
+          <span class="cover-bismillah ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+          <h1 class="slide-h1">${escapeHtml(data.title)}</h1>
+          <p class="slide-lead" style="margin-left:auto; margin-right:auto;">
+            ${escapeHtml(slide.subtitle || `${data.fieldLabel} • Sesi ${data.sesi} dari 36 Pertemuan`)}
+          </p>
+          ${extraBits.length > 0 ? `<div class="cover-schedule-badge">${extraBits.map(escapeHtml).join(" &nbsp;•&nbsp; ")}</div>` : ""}
+          ${data.goal ? `<div class="cover-goal"><strong>🎯 Tujuan Sesi:</strong><br>${escapeHtml(data.goal)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    if (slide.type === "dalil") {
+      const dalilsHtml = (slide.dalils || []).map(renderDalilItem).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${dalilsHtml}
+        ${slide.takeaway ? `<div class="takeaway-box"><strong>💡 Pesan Praktis:</strong> ${escapeHtml(slide.takeaway)}</div>` : ""}
+      `;
+    }
+
+    if (slide.type === "points") {
+      const cardsHtml = (slide.points || []).map((pt, idx) => `
+        <div class="point-card ${idx % 2 === 1 ? "is-sand" : ""}">
+          <div class="point-head">
+            <span class="step-circle">${idx + 1}</span>
+            <span>${escapeHtml(pt.title)}</span>
+          </div>
+          <div class="point-body">${escapeHtml(pt.desc)}</div>
+        </div>
+      `).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        <div class="points-grid">${cardsHtml}</div>
+        ${slide.takeaway ? `<div class="takeaway-box" style="margin-top:16px;">${escapeHtml(slide.takeaway)}</div>` : ""}
+      `;
+    }
+
+    if (slide.type === "practice") {
+      const stepsHtml = (slide.steps || []).map((st, idx) => `
+        <li><strong>${idx + 1}. ${escapeHtml(st.title)}:</strong> ${escapeHtml(st.desc)}</li>
+      `).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${slide.dalils ? slide.dalils.map(renderDalilItem).join("") : ""}
+        ${stepsHtml ? `<ul class="bullets-list">${stepsHtml}</ul>` : ""}
+        ${slide.prompt ? `<div class="practice-prompt">💬 ${escapeHtml(slide.prompt)}</div>` : ""}
+      `;
+    }
+
+    if (slide.type === "closing") {
+      const takeawaysHtml = (slide.keyPoints || []).map((kp, idx) => `
+        <div class="point-card">
+          <div class="point-head"><span class="step-circle">${idx + 1}</span><span>Poin ${idx + 1}</span></div>
+          <div class="point-body">${escapeHtml(kp)}</div>
+        </div>
+      `).join("");
+      const nextNav = data.sesi < 12
+        ? `<a href="sesi-${data.sesi + 1}.html" class="btn-primary" style="margin-top:16px;">Lanjut ke Sesi ${data.sesi + 1} →</a>`
+        : `<a href="koordinasi.html#kurikulum" class="btn-primary" style="margin-top:16px;">Kembali ke Kurikulum Koordinasi ✓</a>`;
+      return `
+        <div class="slide-eyebrow">${escapeHtml(slide.eyebrow || "Penutup Sesi")}</div>
+        <h2 class="slide-h2">${escapeHtml(slide.title || "3 Poin Inti & Doa Penutup Majelis")}</h2>
+        <div class="points-grid" style="margin-bottom:16px;">${takeawaysHtml}</div>
+        <div class="dalil-box">
+          <span class="dalil-label">Doa Kafaratul Majelis</span>
+          <div class="dalil-arab" lang="ar">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div>
+          <div class="dalil-latin">Subhanakallahumma wa bihamdika, asyhadu alla ilaha illa anta, astaghfiruka wa atubu ilaik</div>
+          <div class="dalil-arti">"Mahasuci Engkau ya Allah, dan segala puji bagi-Mu. Aku bersaksi bahwa tiada sesembahan yang berhak disembah kecuali Engkau, aku memohon ampun dan bertaubat kepada-Mu."</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span style="color:var(--text-muted); font-size:0.92rem;">Jazakumullahu khairan Bapak &amp; Ibu atas kesungguhannya hari ini.</span>
+          ${nextNav}
+        </div>
+      `;
+    }
+
+    return `<h2 class="slide-h2">${escapeHtml(slide.title)}</h2>`;
+  }
+
+  function renderNotesHtml(slide) {
+    const notes = slide.notes || [];
+    if (notes.length === 0) {
+      return `<p style="color:var(--text-muted);">Ikuti poin tampilan layar dengan tempo tenang dan sapaan hangat kepada Bapak/Ibu peserta.</p>`;
+    }
+    return notes.map((n) => {
+      if (typeof n === "string") {
+        return `<p>${escapeHtml(n)}</p>`;
+      }
+      return `
+        <div class="note-quote-card">
+          ${n.heading ? `<strong>${escapeHtml(n.heading)}</strong>` : ""}
+          ${n.arab ? `<span class="ar" lang="ar">${escapeHtml(n.arab)}</span>` : ""}
+          ${n.text ? `<p style="margin-top:4px;">${escapeHtml(n.text)}</p>` : ""}
+          ${n.source ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Rujukan: ${escapeHtml(n.source)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function syncNotesPopup(slide) {
+    if (!notesPopup || notesPopup.closed) return;
+    try {
+      const doc = notesPopup.document;
+      const theme = document.documentElement.getAttribute("data-theme") || "light";
+      doc.documentElement.setAttribute("data-theme", theme);
+      const badgeEl = doc.getElementById("popBadge");
+      const titleEl = doc.getElementById("popSlideTitle");
+      const bodyEl = doc.getElementById("popNotesBody");
+      const prevEl = doc.getElementById("popPrevBtn");
+      const nextEl = doc.getElementById("popNextBtn");
+      if (badgeEl) badgeEl.textContent = `Slide ${currentSlide + 1} / ${data.slides.length} • ${slide.stage || "Materi"}`;
+      if (titleEl) titleEl.textContent = slide.title || data.title;
+      if (bodyEl) bodyEl.innerHTML = renderNotesHtml(slide);
+      if (prevEl) prevEl.disabled = currentSlide === 0;
+      if (nextEl) nextEl.disabled = currentSlide === data.slides.length - 1;
+    } catch {
+      // Ignore cross-context access edge cases
+    }
+  }
+
+  function openNotesPopup() {
+    if (notesPopup && !notesPopup.closed) {
+      notesPopup.focus();
+      syncNotesPopup(data.slides[currentSlide]);
+      return;
+    }
+    notesPopup = window.open("", `kiasNotesSesi${data.sesi}`, "width=540,height=720,resizable=yes,scrollbars=yes");
+    if (!notesPopup) {
+      alert("Pop-up jendela catatan diblokir oleh browser. Gunakan tombol 'Catatan Pengajar' atau izinkan pop-up untuk situs ini.");
+      return;
+    }
+    const theme = document.documentElement.getAttribute("data-theme") || "light";
+    notesPopup.document.open();
+    notesPopup.document.write(`<!DOCTYPE html>
+<html lang="id" data-theme="${theme}">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catatan Pengajar — Sesi ${data.sesi}: ${escapeHtml(data.title)}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="sesi-deck.css" />
+  <style>
+    body { padding: 18px; background: var(--bg); }
+    .pop-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .pop-card { background:var(--surface); border:1px solid var(--border-strong); border-radius:16px; padding:18px; box-shadow:var(--shadow-sm); }
+    .pop-nav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="pop-head">
+    <span class="notes-badge" id="popBadge"></span>
+    <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Catatan Pengajar • Sesi ${data.sesi}</span>
+  </div>
+  <div class="pop-card">
+    <h2 id="popSlideTitle" style="font-size:1.12rem; font-weight:800; margin-bottom:12px;"></h2>
+    <div id="popNotesBody" class="notes-content"></div>
+    <div class="pop-nav">
+      <button type="button" class="icon-btn" id="popPrevBtn">← Slide Sebelumnya</button>
+      <button type="button" class="btn-primary" id="popNextBtn">Slide Berikutnya →</button>
+    </div>
+  </div>
+</body>
+</html>`);
+    notesPopup.document.close();
+
+    const attachPopupHandlers = () => {
+      const pBtn = notesPopup.document.getElementById("popPrevBtn");
+      const nBtn = notesPopup.document.getElementById("popNextBtn");
+      if (pBtn) pBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+      if (nBtn) nBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+      syncNotesPopup(data.slides[currentSlide]);
+    };
+    setTimeout(attachPopupHandlers, 60);
+  }
+
+  function render() {
+    const slide = data.slides[currentSlide];
+    document.getElementById("deckCounter").textContent = `${currentSlide + 1} / ${data.slides.length}`;
+    document.getElementById("progressFill").style.width = `${((currentSlide + 1) / data.slides.length) * 100}%`;
+    document.getElementById("slideCard").innerHTML = renderSlideBody(slide);
+
+    document.getElementById("notesStageBadge").textContent = slide.stage || "Materi Inti";
+    document.getElementById("notesContent").innerHTML = renderNotesHtml(slide);
+
+    document.getElementById("prevSlideBtn").disabled = currentSlide === 0;
+    const nextBtn = document.getElementById("nextSlideBtn");
+    nextBtn.disabled = currentSlide === data.slides.length - 1;
+    nextBtn.textContent = currentSlide === data.slides.length - 1 ? "Akhir Sesi ✓" : "Berikutnya →";
+
+    const dotsEl = document.getElementById("slideDots");
+    dotsEl.innerHTML = data.slides.map((_, idx) => `
+      <button type="button" class="dot-btn ${idx === currentSlide ? "active" : ""}" data-slide-idx="${idx}" aria-label="Buka Slide ${idx + 1}">${idx + 1}</button>
+    `).join("");
+    dotsEl.querySelectorAll(".dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slideIdx)));
+    });
+
+    syncNotesPopup(slide);
+    if (syncChannel) {
+      syncChannel.postMessage({ type: "slide", index: currentSlide });
+    }
+  }
+
+  function goToSlide(idx) {
+    const clamped = Math.max(0, Math.min(data.slides.length - 1, idx));
+    if (clamped === currentSlide) return;
+    currentSlide = clamped;
+    render();
+  }
+
+  function toggleNotesDrawer() {
+    notesOpen = !notesOpen;
+    const drawer = document.getElementById("notesDrawer");
+    const btn = document.getElementById("toggleNotesBtn");
+    if (drawer) drawer.hidden = !notesOpen;
+    if (btn) btn.classList.toggle("is-active", notesOpen);
+  }
+
+  buildDeckShell();
+  render();
+
+  document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+  document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+  document.getElementById("toggleNotesBtn").addEventListener("click", toggleNotesDrawer);
+  document.getElementById("openPopupNotesBtn").addEventListener("click", openNotesPopup);
+
+  document.getElementById("fontIncBtn").addEventListener("click", () => {
+    fontScale = Math.min(1.45, +(fontScale + 0.06).toFixed(2));
+    document.documentElement.style.setProperty("--font-scale", String(fontScale));
+    localStorage.setItem(FONT_KEY, String(fontScale));
+  });
+
+  document.getElementById("fontDecBtn").addEventListener("click", () => {
+    fontScale = Math.max(0.85, +(fontScale - 0.06).toFixed(2));
+    document.documentElement.style.setProperty("--font-scale", String(fontScale));
+    localStorage.setItem(FONT_KEY, String(fontScale));
+  });
+
+  document.getElementById("themeToggleBtn").addEventListener("click", (e) => {
+    const html = document.documentElement;
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
+    e.currentTarget.textContent = next === "dark" ? "☀️" : "🌙";
+    syncNotesPopup(data.slides[currentSlide]);
+  });
+
+  document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen denial
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      goToSlide(currentSlide - 1);
+    } else if (e.key === "n" || e.key === "N") {
+      toggleNotesDrawer();
+    } else if (e.key === "f" || e.key === "F") {
+      document.getElementById("fullscreenBtn")?.click();
+    }
+  });
+})();
