@@ -45,10 +45,8 @@
         ? st.teachers.find((t) => t.id === tid && t.active && String(t.name || "").trim())
         : null;
       const teacherName = teacherObj ? teacherObj.name.trim() : "";
-
-      const dateIso = st.dateOverrides?.[String(data.sesi)] || "";
       const jam = st.scheduleConfig?.timeSlots?.[data.field] || "";
-      return { teacherName, dateIso, jam };
+      return { teacherName, jam };
     } catch {
       return null;
     }
@@ -139,6 +137,19 @@
       `;
     }
 
+    if (slide.type === "murojaah") {
+      const itemsHtml = (slide.recapItems || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${slide.highlight ? `<div class="murojaah-box"><strong>📌 Ingat Kembali:</strong><p style="margin-top:6px; font-size:1.05rem;">${escapeHtml(slide.highlight)}</p></div>` : ""}
+        ${itemsHtml ? `<ul class="murojaah-list">${itemsHtml}</ul>` : ""}
+        ${slide.dalils ? `<div style="margin-top:14px;">${slide.dalils.map(renderDalilItem).join("")}</div>` : ""}
+        ${slide.takeaway ? `<div class="takeaway-box" style="margin-top:14px;"><strong>🌿 Pengantar Materi Hari Ini:</strong> ${escapeHtml(slide.takeaway)}</div>` : ""}
+      `;
+    }
+
     if (slide.type === "dalil") {
       const dalilsHtml = (slide.dalils || []).map(renderDalilItem).join("");
       return `
@@ -169,6 +180,45 @@
       `;
     }
 
+    if (slide.type === "table") {
+      const headersHtml = (slide.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("");
+      const rowsHtml = (slide.rows || []).map((r) => `
+        <tr>${r.map((cell, idx) => `<td>${idx === 0 ? `<strong>${escapeHtml(cell)}</strong>` : escapeHtml(cell)}</td>`).join("")}</tr>
+      `).join("");
+      const flowHtml = (slide.flowSteps || []).map((st, idx) => `
+        <div class="flow-step">
+          <span class="flow-step-num">Langkah ${idx + 1}</span>
+          <h4>${escapeHtml(st.title)}</h4>
+          <p>${escapeHtml(st.desc)}</p>
+        </div>
+      `).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${headersHtml ? `<div class="deck-table-wrap"><table class="deck-table"><thead><tr>${headersHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>` : ""}
+        ${flowHtml ? `<div class="flow-grid">${flowHtml}</div>` : ""}
+        ${slide.takeaway ? `<div class="takeaway-box">${escapeHtml(slide.takeaway)}</div>` : ""}
+      `;
+    }
+
+    if (slide.type === "talaqqi") {
+      const chunksHtml = (slide.chunks || []).map((ch, idx) => `
+        <div class="talaqqi-chunk">
+          <div class="talaqqi-num">Penggalan ${idx + 1}${ch.repeat ? ` • ${escapeHtml(ch.repeat)}` : ""}</div>
+          <div class="talaqqi-phrase">${escapeHtml(ch.phrase)}</div>
+        </div>
+      `).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${slide.dalil ? renderDalilItem(slide.dalil) : ""}
+        ${chunksHtml ? `<div class="talaqqi-grid">${chunksHtml}</div>` : ""}
+        ${slide.takeaway ? `<div class="takeaway-box"><strong>🤲 Panduan Pengamalan:</strong> ${escapeHtml(slide.takeaway)}</div>` : ""}
+      `;
+    }
+
     if (slide.type === "practice") {
       const stepsHtml = (slide.steps || []).map((st, idx) => `
         <li><strong>${idx + 1}. ${escapeHtml(st.title)}:</strong> ${escapeHtml(st.desc)}</li>
@@ -180,6 +230,23 @@
         ${slide.dalils ? slide.dalils.map(renderDalilItem).join("") : ""}
         ${stepsHtml ? `<ul class="bullets-list">${stepsHtml}</ul>` : ""}
         ${slide.prompt ? `<div class="practice-prompt">💬 ${escapeHtml(slide.prompt)}</div>` : ""}
+      `;
+    }
+
+    if (slide.type === "quiz") {
+      const ansHtml = (slide.answers || []).map((a) => `
+        <div class="quiz-answer-card">
+          ${a.title ? `<strong style="display:block; margin-bottom:4px; color:var(--sage-text);">${escapeHtml(a.title)}</strong>` : ""}
+          <span>${escapeHtml(a.desc)}</span>
+        </div>
+      `).join("");
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${escapeHtml(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${escapeHtml(slide.intro)}</p>` : ""}
+        ${slide.question ? `<div class="quiz-question-box">❓ ${escapeHtml(slide.question)}</div>` : ""}
+        ${ansHtml}
+        ${slide.takeaway ? `<div class="takeaway-box" style="margin-top:8px;"><strong>🗣️ Ruang Tanya Jawab:</strong> ${escapeHtml(slide.takeaway)}</div>` : ""}
       `;
     }
 
@@ -250,7 +317,7 @@
       if (prevEl) prevEl.disabled = currentSlide === 0;
       if (nextEl) nextEl.disabled = currentSlide === data.slides.length - 1;
     } catch {
-      // Ignore cross-context access edge cases
+      // Ignore cross-context edge cases
     }
   }
 

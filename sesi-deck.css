@@ -376,6 +376,32 @@ html[data-theme="dark"] .btn-primary {
   border-radius: 999px;
 }
 
+/* Murojaah card */
+.murojaah-box {
+  background: var(--surface-sage);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.murojaah-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.murojaah-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
 /* Dalil display card (Large & Calm for Elderly) */
 .dalil-box {
   background: var(--surface-sand);
@@ -401,7 +427,7 @@ html[data-theme="dark"] .btn-primary {
   font-family: "Amiri", "Traditional Arabic", serif;
   direction: rtl;
   unicode-bidi: isolate;
-  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
+  font-size: clamp(1.72rem, 2.75vw, 2.35rem);
   line-height: 2.05;
   color: var(--text);
   text-align: right;
@@ -488,7 +514,7 @@ html[data-theme="dark"] .step-circle {
 }
 
 .point-body {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--text);
   line-height: 1.6;
 }
@@ -518,6 +544,132 @@ html[data-theme="dark"] .step-circle {
   font-size: 1.04rem;
   font-weight: 700;
   color: var(--text);
+}
+
+/* Comparison Table & Step Flow */
+.deck-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  margin-bottom: 14px;
+}
+
+.deck-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.deck-table th, .deck-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.deck-table th {
+  background: var(--surface-sage);
+  color: var(--sage-text);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.deck-table tr:last-child td {
+  border-bottom: none;
+}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 10px 0 16px;
+}
+
+.flow-step {
+  background: var(--surface-sage);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+
+.flow-step-num {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--sage-text);
+  background: var(--sage-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.flow-step h4 {
+  font-size: 1.04rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.flow-step p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Talaqqi chunks */
+.talaqqi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+
+.talaqqi-chunk {
+  background: var(--surface-sage);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.talaqqi-num {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--sage-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.talaqqi-phrase {
+  font-size: 1.12rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Evaluation / Quiz */
+.quiz-question-box {
+  background: var(--surface-sand);
+  border: 1px solid color-mix(in srgb, var(--sand-gold) 45%, var(--border));
+  border-left: 5px solid var(--sand-gold);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.quiz-answer-card {
+  background: var(--surface-sage);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 12px;
 }
 
 /* Teacher Notes Inline Drawer (Hidden by default so Share Screen stays clean) */
