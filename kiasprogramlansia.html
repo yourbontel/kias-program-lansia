@@ -620,6 +620,50 @@
       border-bottom: none;
     }
 
+    .curriculum-table {
+      table-layout: fixed;
+      min-width: 780px;
+    }
+
+    .curriculum-table tbody tr {
+      height: 1px;
+    }
+
+    .curriculum-table td.session-td {
+      height: 100%;
+    }
+
+    .session-cell-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .session-head-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .session-title-text {
+      line-height: 1.45;
+      min-height: 2.9em;
+    }
+
+    .session-bottom-block {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .session-bottom-block .session-date-box,
+    .session-bottom-block .session-teacher-select {
+      margin-top: 0;
+    }
+
     /* Curriculum Controls */
     .curriculum-controls {
       display: flex;
@@ -4033,38 +4077,44 @@
       const holiday = dt.iso ? ID_HOLIDAYS[dt.iso] : null;
 
       return `
-        <td id="cell-sesi-${sessionObj.sesi}">
-          <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span><br>
-          ${sessionObj.title}
-          <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">
-            <div class="session-date-masehi">📅 ${escapeHtml(pair.masehi)} • ${escapeHtml(jam)}</div>
-            ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
-            ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
-            <div class="session-date-controls">
-              <button
-                type="button"
-                class="session-date-btn"
-                data-sesi-date="${sessionObj.sesi}"
-                data-current-iso="${escapeHtml(dt.iso)}"
-                aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
-                aria-haspopup="dialog"
-                aria-expanded="false"
-              >
-                <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
-                <span class="dp-caret">▾</span>
-              </button>
-              ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
+        <td id="cell-sesi-${sessionObj.sesi}" class="session-td">
+          <div class="session-cell-inner">
+            <div class="session-head-block">
+              <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span>
+              <div class="session-title-text">${sessionObj.title}</div>
+            </div>
+            <div class="session-bottom-block">
+              <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">
+                <div class="session-date-masehi">📅 ${escapeHtml(pair.masehi)} • ${escapeHtml(jam)}</div>
+                ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
+                ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
+                <div class="session-date-controls">
+                  <button
+                    type="button"
+                    class="session-date-btn"
+                    data-sesi-date="${sessionObj.sesi}"
+                    data-current-iso="${escapeHtml(dt.iso)}"
+                    aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
+                    <span class="dp-caret">▾</span>
+                  </button>
+                  ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
+                </div>
+              </div>
+              <select
+                class="session-teacher-select ${eff.isOverride ? "is-override" : ""}"
+                data-sesi="${sessionObj.sesi}"
+                data-month="${month}"
+                data-field="${field}"
+                aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
+                ${hasActiveTeachers ? "" : "disabled"}
+              >${selectHtml}</select>
+              ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
             </div>
           </div>
-          <select
-            class="session-teacher-select ${eff.isOverride ? "is-override" : ""}"
-            data-sesi="${sessionObj.sesi}"
-            data-month="${month}"
-            data-field="${field}"
-            aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
-            ${hasActiveTeachers ? "" : "disabled"}
-          >${selectHtml}</select>
-          ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
         </td>
       `;
     }
@@ -4101,10 +4151,10 @@
             <span>${m.range}</span>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="curriculum-table">
               <thead>
                 <tr>
-                  <th style="width:11%;">Pekan</th>
+                  <th style="width:104px;">Pekan</th>
                   ${showAqidah ? `<th>Sesi Aqidah</th>` : ""}
                   ${showFiqih ? `<th>Sesi Fiqih Ibadah &amp; Uzur</th>` : ""}
                   ${showTazkiyah ? `<th>Sesi Tazkiyatun Nufus &amp; Doa</th>` : ""}
