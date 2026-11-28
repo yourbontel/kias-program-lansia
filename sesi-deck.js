@@ -27,6 +27,31 @@
       .replace(/"/g, "&quot;");
   }
 
+  function applyBasicEmphasis(escapedText) {
+    return escapedText
+      .replace(/\\([.!()\-&_])/g, "$1")
+      .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+  }
+
+  function formatRichInline(str) {
+    const src = String(str || "");
+    const linkRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    let out = "";
+    let lastIdx = 0;
+    let match;
+    while ((match = linkRe.exec(src)) !== null) {
+      out += applyBasicEmphasis(escapeHtml(src.slice(lastIdx, match.index)));
+      const labelHtml = applyBasicEmphasis(escapeHtml(match[1]));
+      const safeHref = escapeHtml(match[2]);
+      out += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="deck-link">${labelHtml}</a>`;
+      lastIdx = linkRe.lastIndex;
+    }
+    out += applyBasicEmphasis(escapeHtml(src.slice(lastIdx)));
+    return out;
+  }
+
   function getTagClass(field) {
     if (field === "aqidah") return "tag-aqidah";
     if (field === "fiqih") return "tag-fiqih";
@@ -108,32 +133,93 @@
   function renderDalilItem(d) {
     return `
       <div class="dalil-box">
-        ${d.label ? `<span class="dalil-label">${escapeHtml(d.label)}</span>` : ""}
-        ${d.arab ? `<div class="dalil-arab" lang="ar">${escapeHtml(d.arab)}</div>` : ""}
-        ${d.latin ? `<div class="dalil-latin">${escapeHtml(d.latin)}</div>` : ""}
-        ${d.arti ? `<div class="dalil-arti">${escapeHtml(d.arti)}</div>` : ""}
-        ${d.sumber ? `<div class="dalil-sumber">📚 Sumber: ${escapeHtml(d.sumber)}</div>` : ""}
+        ${d.label ? `<span class="dalil-label">${formatRichInline(d.label)}</span>` : ""}
+        ${d.arab ? `<div class="dalil-arab ${d.hero ? "is-hero" : ""}" lang="ar">${escapeHtml(d.arab)}</div>` : ""}
+        ${d.latin ? `<div class="dalil-latin">${formatRichInline(d.latin)}</div>` : ""}
+        ${d.arti ? `<div class="dalil-arti">${formatRichInline(d.arti)}</div>` : ""}
+        ${d.sumber ? `<div class="dalil-sumber">📚 Sumber: ${formatRichInline(d.sumber)}</div>` : ""}
       </div>
     `;
   }
 
-  function renderSlideBody(slide) {
+  function renderRichBlock(block) {
+    if (!block) return "";
+    if (block.kind === "dalil") {
+      return renderDalilItem(block);
+    }
+    if (block.kind === "callout") {
+      const toneClass = block.tone === "sand" ? "is-sand" : "";
+      return `<div class="rich-callout ${toneClass}">${block.heading ? `<strong style="display:block; margin-bottom:4px;">${formatRichInline(block.heading)}</strong>` : ""}${formatRichInline(block.text)}</div>`;
+    }
+    if (block.kind === "table") {
+      const headersHtml = (block.headers || []).map((h) => `<th>${formatRichInline(h)}</th>`).join("");
+      const rowsHtml = (block.rows || []).map((r) => `
+        <tr>${r.map((cell, idx) => `<td>${idx === 0 ? `<strong>${formatRichInline(cell)}</strong>` : formatRichInline(cell)}</td>`).join("")}</tr>
+      `).join("");
+      return `<div class="deck-table-wrap"><table class="deck-table"><thead><tr>${headersHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+    }
+    if (block.kind === "bullets") {
+      const itemsHtml = (block.items || []).map((item, idx) => {
+        const text = typeof item === "string" ? item : item.text;
+        const children = Array.isArray(item?.children) ? item.children : [];
+        const subHtml = children.length > 0
+          ? `<ul class="sub-bullets">${children.map((ch) => `<li>${formatRichInline(ch)}</li>`).join("")}</ul>`
+          : "";
+        const prefix = block.ordered ? `<strong style="color:var(--sage-text); margin-right:6px;">${idx + 1}.</strong>` : "";
+        return `<li>${prefix}${formatRichInline(text)}${subHtml}</li>`;
+      }).join("");
+      return `<ul class="bullets-list ${block.ordered ? "is-ordered" : ""}">${itemsHtml}</ul>`;
+    }
+    return "";
+  }
+
+  function renderSlideBody(slide, slideIdx) {
     if (slide.type === "cover") {
       const sched = getScheduleMetaFromStorage();
       const extraBits = [];
       if (sched?.teacherName) extraBits.push(`👨‍🏫 ${sched.teacherName}`);
       if (sched?.jam) extraBits.push(`⏰ ${sched.jam}`);
+      const metaHtml = Array.isArray(slide.metaItems) && slide.metaItems.length > 0
+        ? `<div class="cover-meta-grid">${slide.metaItems.map((m) => `
+            <div class="cover-meta-card">
+              <strong>${escapeHtml(m.label)}</strong>
+              <div>${formatRichInline(m.value)}</div>
+            </div>
+          `).join("")}</div>`
+        : "";
       return `
         <div class="cover-wrap">
           <span class="cover-pill">KIAS • Program Agama Lansia 3 Bulan • ${escapeHtml(data.weekLabel)}</span>
           <span class="cover-bismillah ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-          <h1 class="slide-h1">${escapeHtml(data.title)}</h1>
+          <h1 class="slide-h1">${formatRichInline(data.title)}</h1>
           <p class="slide-lead" style="margin-left:auto; margin-right:auto;">
-            ${escapeHtml(slide.subtitle || `${data.fieldLabel} • Sesi ${data.sesi} dari 36 Pertemuan`)}
+            ${formatRichInline(slide.subtitle || `${data.fieldLabel} • Sesi ${data.sesi} dari 36 Pertemuan`)}
           </p>
           ${extraBits.length > 0 ? `<div class="cover-schedule-badge">${extraBits.map(escapeHtml).join(" &nbsp;•&nbsp; ")}</div>` : ""}
-          ${data.goal ? `<div class="cover-goal"><strong>🎯 Tujuan Sesi:</strong><br>${escapeHtml(data.goal)}</div>` : ""}
+          ${metaHtml}
+          ${data.goal ? `<div class="cover-goal"><strong>🎯 Tujuan Sesi:</strong><br>${formatRichInline(data.goal)}</div>` : ""}
         </div>
+      `;
+    }
+
+    if (slide.type === "rich") {
+      const blocksHtml = (slide.blocks || []).map(renderRichBlock).join("");
+      const isLast = slideIdx === data.slides.length - 1;
+      const nextNav = isLast
+        ? `<div class="deck-next-row">
+            <span style="color:var(--text-muted); font-size:0.92rem;">Akhir presentasi Sesi ${data.sesi}. Jazakumullahu khairan Bapak &amp; Ibu.</span>
+            ${data.sesi < 12
+              ? `<a href="sesi-${data.sesi + 1}.html" class="btn-primary">Lanjut ke Sesi ${data.sesi + 1} →</a>`
+              : `<a href="koordinasi.html#kurikulum" class="btn-primary">Kembali ke Kurikulum Koordinasi ✓</a>`}
+          </div>`
+        : "";
+      return `
+        ${slide.eyebrow ? `<div class="slide-eyebrow">${escapeHtml(slide.eyebrow)}</div>` : ""}
+        <h2 class="slide-h2">${formatRichInline(slide.title)}</h2>
+        ${slide.intro ? `<p class="slide-lead">${formatRichInline(slide.intro)}</p>` : ""}
+        <div class="rich-blocks">${blocksHtml}</div>
+        ${slide.takeaway ? `<div class="takeaway-box" style="margin-top:14px;">${formatRichInline(slide.takeaway)}</div>` : ""}
+        ${nextNav}
       `;
     }
 
@@ -379,7 +465,7 @@
     const slide = data.slides[currentSlide];
     document.getElementById("deckCounter").textContent = `${currentSlide + 1} / ${data.slides.length}`;
     document.getElementById("progressFill").style.width = `${((currentSlide + 1) / data.slides.length) * 100}%`;
-    document.getElementById("slideCard").innerHTML = renderSlideBody(slide);
+    document.getElementById("slideCard").innerHTML = renderSlideBody(slide, currentSlide);
 
     document.getElementById("notesStageBadge").textContent = slide.stage || "Materi Inti";
     document.getElementById("notesContent").innerHTML = renderNotesHtml(slide);
