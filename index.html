@@ -1098,9 +1098,9 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
     }
 
     .calendar-topbar {
@@ -1115,22 +1115,32 @@
     .calendar-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .calendar-month-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      min-width: 170px;
-      text-align: center;
+    .calendar-select {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
       color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .calendar-select:focus {
+      border-color: var(--sage);
     }
 
     .calendar-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.76rem;
+      gap: 12px;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -1148,13 +1158,63 @@
       display: inline-block;
     }
 
+    .cal-holiday-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .cal-holiday-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .cal-holiday-chip.is-cuti {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .cal-holiday-chip.is-ok {
+      background: var(--sage-soft);
+      color: var(--sage-text);
+    }
+
+    html[data-theme="dark"] .cal-holiday-chip {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    html[data-theme="dark"] .cal-holiday-chip.is-cuti {
+      background: #7c2d12;
+      color: #fed7aa;
+    }
+
+    html[data-theme="dark"] .cal-holiday-chip.is-ok {
+      background: var(--sage-soft);
+      color: var(--sage-text);
+    }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     .cal-weekday {
@@ -1163,25 +1223,41 @@
       font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       text-align: center;
-      padding: 9px 4px;
+      padding: 10px 4px;
       border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .cal-weekday:nth-child(7n) {
+      border-right: none;
     }
 
     .cal-weekday.is-sunday {
       color: #b91c1c;
+      background: color-mix(in srgb, #fee2e2 35%, var(--surface-sage));
+    }
+
+    html[data-theme="dark"] .cal-weekday.is-sunday {
+      color: #fca5a5;
+      background: color-mix(in srgb, #7f1d1d 35%, var(--surface-sage));
     }
 
     .cal-cell {
-      min-height: 104px;
+      min-height: 110px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 7px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .cal-cell:nth-child(7n) {
+      border-right: none;
     }
 
     .cal-cell.is-empty {
@@ -1189,25 +1265,65 @@
       opacity: 0.55;
     }
 
+    .cal-cell.is-sunday:not(.is-empty) {
+      background: color-mix(in srgb, #fee2e2 18%, var(--surface));
+    }
+
     .cal-cell.is-holiday {
-      background: color-mix(in srgb, #fee2e2 38%, var(--surface));
+      background: color-mix(in srgb, #fee2e2 44%, var(--surface));
+    }
+
+    .cal-cell.is-cuti {
+      background: color-mix(in srgb, #ffedd5 46%, var(--surface));
+    }
+
+    .cal-cell.is-today {
+      box-shadow: inset 0 0 0 2px var(--sage);
+      background: color-mix(in srgb, var(--sage-soft) 45%, var(--surface));
+    }
+
+    html[data-theme="dark"] .cal-cell.is-sunday:not(.is-empty) {
+      background: color-mix(in srgb, #7f1d1d 14%, var(--surface));
     }
 
     html[data-theme="dark"] .cal-cell.is-holiday {
-      background: color-mix(in srgb, #7f1d1d 28%, var(--surface));
+      background: color-mix(in srgb, #7f1d1d 32%, var(--surface));
+    }
+
+    html[data-theme="dark"] .cal-cell.is-cuti {
+      background: color-mix(in srgb, #7c2d12 28%, var(--surface));
     }
 
     .cal-cell-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cal-day-wrap {
+      display: inline-flex;
+      align-items: center;
       gap: 4px;
     }
 
     .cal-day-num {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text);
+    }
+
+    .cal-today-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .cal-today-tag {
+      color: #161c18;
     }
 
     .cal-cell.is-sunday .cal-day-num,
@@ -1215,13 +1331,21 @@
       color: #dc2626;
     }
 
+    .cal-cell.is-cuti .cal-day-num {
+      color: #c2410c;
+    }
+
     html[data-theme="dark"] .cal-cell.is-sunday .cal-day-num,
     html[data-theme="dark"] .cal-cell.is-holiday .cal-day-num {
       color: #fca5a5;
     }
 
+    html[data-theme="dark"] .cal-cell.is-cuti .cal-day-num {
+      color: #fdba74;
+    }
+
     .cal-hijri-num {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1230,8 +1354,8 @@
       font-size: 0.67rem;
       font-weight: 700;
       line-height: 1.25;
-      padding: 2px 5px;
-      border-radius: 5px;
+      padding: 3px 6px;
+      border-radius: 6px;
       background: #fee2e2;
       color: #991b1b;
     }
@@ -1249,6 +1373,315 @@
     html[data-theme="dark"] .cal-holiday-badge.is-cuti {
       background: #7c2d12;
       color: #fed7aa;
+    }
+
+    /* =========================================================
+       CUSTOM KIAS DATE PICKER POPOVER (DENGAN TANGGAL MERAH)
+       ========================================================= */
+    .date-picker-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-picker-trigger:hover {
+      border-color: var(--sage);
+    }
+
+    .date-picker-trigger.has-value {
+      color: var(--text);
+    }
+
+    .dp-caret {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .session-date-btn {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .session-date-btn:hover {
+      border-color: var(--sage);
+      background: var(--surface-sage);
+    }
+
+    .kias-dp-popover {
+      position: fixed;
+      z-index: 300;
+      width: 332px;
+      max-width: calc(100vw - 20px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(24, 32, 27, 0.22);
+      padding: 14px;
+      animation: fadeSlide 0.16s ease;
+    }
+
+    .kias-dp-popover[hidden] {
+      display: none !important;
+    }
+
+    .kias-dp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .kias-dp-selects {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .kias-dp-select {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .kias-dp-select:first-child {
+      flex: 1;
+    }
+
+    .kias-dp-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .kias-dp-nav-btn:hover {
+      border-color: var(--sage);
+      background: var(--surface-sage);
+    }
+
+    .kias-dp-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .kias-dp-weekday {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 4px 0 6px;
+      text-transform: uppercase;
+    }
+
+    .kias-dp-weekday.is-sunday {
+      color: #dc2626;
+    }
+
+    html[data-theme="dark"] .kias-dp-weekday.is-sunday {
+      color: #fca5a5;
+    }
+
+    .kias-dp-day {
+      position: relative;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      height: 38px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.12s ease;
+    }
+
+    .kias-dp-day:hover {
+      background: var(--surface-sage);
+      border-color: var(--border-strong);
+    }
+
+    .kias-dp-day.is-other-month {
+      opacity: 0.36;
+    }
+
+    .kias-dp-day.is-sunday {
+      color: #dc2626;
+    }
+
+    .kias-dp-day.is-libur {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 800;
+    }
+
+    .kias-dp-day.is-cuti {
+      background: #ffedd5;
+      color: #c2410c;
+      font-weight: 800;
+    }
+
+    html[data-theme="dark"] .kias-dp-day.is-sunday {
+      color: #fca5a5;
+    }
+
+    html[data-theme="dark"] .kias-dp-day.is-libur {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    html[data-theme="dark"] .kias-dp-day.is-cuti {
+      background: #7c2d12;
+      color: #fed7aa;
+    }
+
+    .kias-dp-day.is-today {
+      box-shadow: inset 0 0 0 1.5px var(--sage);
+    }
+
+    .kias-dp-day.is-selected {
+      background: var(--sage) !important;
+      color: #ffffff !important;
+      border-color: var(--sage-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    html[data-theme="dark"] .kias-dp-day.is-selected {
+      color: #161c18 !important;
+    }
+
+    .kias-dp-dots {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 5px;
+    }
+
+    .kias-dp-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .kias-dp-dot.dot-libur { background: #dc2626; }
+    .kias-dp-dot.dot-cuti { background: #ea580c; }
+    .kias-dp-dot.dot-session { background: var(--sage); }
+
+    .kias-dp-day.is-selected .kias-dp-dot {
+      background: #ffffff;
+    }
+
+    .kias-dp-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-sage);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .kias-dp-holidays {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      max-height: 92px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kias-dp-holiday-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .kias-dp-holiday-item strong {
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .kias-dp-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .kias-dp-foot-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .kias-dp-foot-btn:hover {
+      border-color: var(--sage);
+      background: var(--surface-sage);
+    }
+
+    .kias-dp-foot-btn.is-primary {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .kias-dp-foot-btn.is-primary {
+      color: #161c18;
     }
 
     .cal-session-pill {
@@ -1872,8 +2305,11 @@
         <div class="date-config-bar" id="dateConfigBar">
           <div class="date-config-row">
             <div class="date-config-field">
-              <label for="startDateInput">📅 Tanggal Mulai Program</label>
-              <input type="date" id="startDateInput" class="date-config-input" />
+              <label for="startDateBtn">📅 Tanggal Mulai Program</label>
+              <button type="button" id="startDateBtn" class="date-config-input date-picker-trigger" aria-haspopup="dialog" aria-expanded="false">
+                <span id="startDateBtnText">📅 Pilih Tanggal Mulai</span>
+                <span class="dp-caret">▾</span>
+              </button>
             </div>
             <div class="date-config-field">
               <label for="dayAqidahSelect">Hari Sesi 1 (Aqidah)</label>
@@ -1954,21 +2390,25 @@
         <div class="calendar-topbar">
           <div>
             <h3 style="font-size:1.08rem; font-weight:800;">🗓️ Kalender Jadwal &amp; Tanggal Merah Pemerintah</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted);">Klik sesi pada kalender untuk langsung menuju pengaturan ustadz &amp; tanggal sesi tersebut.</p>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Penanggalan lengkap dengan Hari Libur Nasional &amp; Cuti Bersama resmi (SKB 3 Menteri 2026–2027) serta tanggal Hijriah.</p>
           </div>
           <div class="calendar-nav">
             <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Bulan Sebelumnya">←</button>
-            <span class="calendar-month-title" id="calMonthTitle">Desember 2026</span>
+            <select id="calMonthSelect" class="calendar-select" aria-label="Pilih Bulan Kalender"></select>
+            <select id="calYearSelect" class="calendar-select" aria-label="Pilih Tahun Kalender"></select>
             <button type="button" class="icon-btn" id="calNextBtn" aria-label="Bulan Berikutnya">→</button>
+            <button type="button" class="icon-btn" id="calTodayBtn" title="Lompat ke bulan hari ini">Hari Ini</button>
+            <button type="button" class="icon-btn" id="calStartBtn" title="Lompat ke bulan tanggal mulai program" hidden>Awal Program</button>
           </div>
         </div>
-        <div class="calendar-legend" style="margin-bottom: 12px;">
+        <div class="calendar-legend" style="margin-bottom: 10px;">
           <span class="legend-dot"><span class="legend-swatch" style="background:var(--sage);"></span> Aqidah</span>
           <span class="legend-dot"><span class="legend-swatch" style="background:var(--sand-gold);"></span> Fiqih Uzur</span>
           <span class="legend-dot"><span class="legend-swatch" style="background:#3b82f6;"></span> Tazkiyatun Nufus</span>
           <span class="legend-dot"><span class="legend-swatch" style="background:#dc2626;"></span> Libur Nasional Pemerintah</span>
           <span class="legend-dot"><span class="legend-swatch" style="background:#ea580c;"></span> Cuti Bersama</span>
         </div>
+        <div id="calHolidaySummary" class="cal-holiday-summary"></div>
         <div id="visualCalendarGrid"></div>
       </div>
 
@@ -2171,6 +2611,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Custom Calendar Date Picker Popover (Dengan Tanggal Merah Pemerintah) -->
+  <div class="kias-dp-popover" id="kiasDatePicker" role="dialog" aria-label="Pilih Tanggal Kalender" hidden></div>
 
   <script>
     // =========================================================
@@ -2859,21 +3302,16 @@
       }).join("") + (unassignedCount > 0 ? `<div style="grid-column: 1 / -1; font-size:0.82rem; color:var(--fiqih-text);">ℹ️ Masih ada <strong>${unassignedCount} sesi</strong> yang belum memiliki ustadz pengampu.</div>` : "");
     }
 
-    let calViewYear = 2026;
-    let calViewMonth = 11; // 0-indexed (11 = Desember 2026)
+    const MONTH_NAMES_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+    const MONTH_SHORT_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
-    function renderVisualCalendar() {
-      const gridEl = document.getElementById("visualCalendarGrid");
-      const titleEl = document.getElementById("calMonthTitle");
-      if (!gridEl || !titleEl) return;
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
 
-      const monthNames = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
-      titleEl.textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
-
-      // Map all 36 sessions by their effective ISO date
+    function getSessionsDateMap() {
       const sessionsByDate = {};
       curriculumData.forEach((m) => {
         m.weeks.forEach((w) => {
@@ -2898,7 +3336,311 @@
           });
         });
       });
+      return sessionsByDate;
+    }
 
+    function getMonthHolidays(year, monthZeroIndexed) {
+      const prefix = `${year}-${String(monthZeroIndexed + 1).padStart(2, "0")}-`;
+      return Object.keys(ID_HOLIDAYS)
+        .filter((iso) => iso.startsWith(prefix))
+        .sort()
+        .map((iso) => ({
+          iso,
+          day: Number(iso.slice(8, 10)),
+          ...ID_HOLIDAYS[iso]
+        }));
+    }
+
+    function formatDayPreviewHtml(iso, sessionsByDate) {
+      if (!iso) return `<span style="color:var(--text-muted);">Pilih tanggal pada kalender di atas.</span>`;
+      const pair = formatDatePair(iso);
+      const holiday = ID_HOLIDAYS[iso];
+      const daySessions = sessionsByDate[iso] || [];
+      let html = `<div><strong>📅 ${escapeHtml(pair.masehi)}</strong>${pair.hijri ? ` <span style="color:var(--text-muted);">• 🌙 ${escapeHtml(pair.hijri)}</span>` : ""}</div>`;
+      if (holiday) {
+        const badge = holiday.type === "libur" ? "🔴 Libur Nasional Pemerintah" : "🟠 Cuti Bersama Pemerintah";
+        html += `<div style="margin-top:3px; font-weight:700; color:${holiday.type === "libur" ? "#dc2626" : "#c2410c"};">${badge}: ${escapeHtml(holiday.name)}</div>`;
+      }
+      if (daySessions.length > 0) {
+        html += `<div style="margin-top:3px; color:var(--sage-text); font-weight:700;">📚 Jadwal KIAS: ${daySessions.map((s) => `S${s.sesi} (${s.label})`).join(", ")}</div>`;
+      }
+      return html;
+    }
+
+    // =========================================================
+    // CUSTOM KIAS DATE PICKER POPOVER (DENGAN TANGGAL MERAH)
+    // =========================================================
+    const dpState = {
+      isOpen: false,
+      anchorEl: null,
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(),
+      selectedIso: "",
+      hoveredIso: "",
+      clearLabel: "Hapus",
+      onSelect: null,
+      onClear: null
+    };
+
+    function positionDatePicker() {
+      const pop = document.getElementById("kiasDatePicker");
+      if (!pop || !dpState.isOpen || !dpState.anchorEl) return;
+      const rect = dpState.anchorEl.getBoundingClientRect();
+      const popW = pop.offsetWidth || 332;
+      const popH = pop.offsetHeight || 420;
+      let left = rect.left;
+      if (left + popW > window.innerWidth - 10) {
+        left = window.innerWidth - popW - 10;
+      }
+      if (left < 10) left = 10;
+      let top = rect.bottom + 6;
+      if (top + popH > window.innerHeight - 10 && rect.top - popH - 6 > 10) {
+        top = rect.top - popH - 6;
+      }
+      if (top + popH > window.innerHeight - 10) {
+        top = Math.max(10, window.innerHeight - popH - 10);
+      }
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+
+    function closeDatePicker() {
+      const pop = document.getElementById("kiasDatePicker");
+      if (!pop) return;
+      if (dpState.anchorEl) dpState.anchorEl.setAttribute("aria-expanded", "false");
+      dpState.isOpen = false;
+      dpState.anchorEl = null;
+      pop.hidden = true;
+    }
+
+    function renderDatePicker() {
+      const pop = document.getElementById("kiasDatePicker");
+      if (!pop || !dpState.isOpen) return;
+
+      const sessionsByDate = getSessionsDateMap();
+      const todayIso = toIsoDate(new Date());
+      const firstWeekday = new Date(dpState.viewYear, dpState.viewMonth, 1).getDay();
+      const daysInMonth = new Date(dpState.viewYear, dpState.viewMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(dpState.viewYear, dpState.viewMonth, 0).getDate();
+
+      const cells = [];
+      for (let i = firstWeekday - 1; i >= 0; i--) {
+        const d = new Date(dpState.viewYear, dpState.viewMonth - 1, prevMonthDays - i);
+        cells.push({ date: d, otherMonth: true });
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        cells.push({ date: new Date(dpState.viewYear, dpState.viewMonth, day), otherMonth: false });
+      }
+      while (cells.length % 7 !== 0 || cells.length < 42) {
+        const nextIdx = cells.length - (firstWeekday + daysInMonth) + 1;
+        cells.push({ date: new Date(dpState.viewYear, dpState.viewMonth + 1, nextIdx), otherMonth: true });
+      }
+
+      const monthOptions = MONTH_NAMES_ID.map((name, idx) =>
+        `<option value="${idx}" ${idx === dpState.viewMonth ? "selected" : ""}>${name}</option>`
+      ).join("");
+      const years = [2025, 2026, 2027, 2028];
+      if (!years.includes(dpState.viewYear)) years.push(dpState.viewYear);
+      years.sort((a, b) => a - b);
+      const yearOptions = years.map((y) =>
+        `<option value="${y}" ${y === dpState.viewYear ? "selected" : ""}>${y}</option>`
+      ).join("");
+
+      const monthHolidays = getMonthHolidays(dpState.viewYear, dpState.viewMonth);
+      const holidaysListHtml = monthHolidays.length > 0
+        ? monthHolidays.map((h) => `
+            <div class="kias-dp-holiday-item">
+              <span>${h.type === "libur" ? "🔴" : "🟠"}</span>
+              <span><strong>${h.day} ${MONTH_SHORT_ID[dpState.viewMonth]}</strong> — ${escapeHtml(h.name)}</span>
+            </div>
+          `).join("")
+        : `<div class="kias-dp-holiday-item"><span>✓</span><span>Tidak ada tanggal merah pemerintah pada bulan ini.</span></div>`;
+
+      const previewIso = dpState.hoveredIso || dpState.selectedIso || todayIso;
+
+      pop.innerHTML = `
+        <div class="kias-dp-header">
+          <button type="button" class="kias-dp-nav-btn" id="dpPrevBtn" aria-label="Bulan Sebelumnya">‹</button>
+          <div class="kias-dp-selects">
+            <select class="kias-dp-select" id="dpMonthSelect" aria-label="Pilih Bulan">${monthOptions}</select>
+            <select class="kias-dp-select" id="dpYearSelect" aria-label="Pilih Tahun">${yearOptions}</select>
+          </div>
+          <button type="button" class="kias-dp-nav-btn" id="dpNextBtn" aria-label="Bulan Berikutnya">›</button>
+        </div>
+
+        <div class="kias-dp-grid">
+          ${DAY_SHORT_ID.map((dName, idx) => `<div class="kias-dp-weekday ${idx === 0 ? "is-sunday" : ""}">${dName}</div>`).join("")}
+          ${cells.map(({ date, otherMonth }) => {
+            const iso = toIsoDate(date);
+            const isSun = date.getDay() === 0;
+            const hol = ID_HOLIDAYS[iso];
+            const hasSes = Boolean(sessionsByDate[iso]?.length);
+            const isToday = iso === todayIso;
+            const isSelected = iso === dpState.selectedIso;
+            const classes = [
+              "kias-dp-day",
+              otherMonth ? "is-other-month" : "",
+              isSun ? "is-sunday" : "",
+              hol ? (hol.type === "libur" ? "is-libur" : "is-cuti") : "",
+              isToday ? "is-today" : "",
+              isSelected ? "is-selected" : ""
+            ].filter(Boolean).join(" ");
+
+            const dots = [];
+            if (hol) dots.push(`<span class="kias-dp-dot ${hol.type === "libur" ? "dot-libur" : "dot-cuti"}"></span>`);
+            if (hasSes) dots.push(`<span class="kias-dp-dot dot-session"></span>`);
+
+            return `
+              <button type="button" class="${classes}" data-dp-iso="${iso}" title="${hol ? escapeHtml(hol.name) : escapeHtml(formatDatePair(iso).masehi)}">
+                <span>${date.getDate()}</span>
+                <span class="kias-dp-dots">${dots.join("")}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="kias-dp-preview" id="dpPreviewBox">
+          ${formatDayPreviewHtml(previewIso, sessionsByDate)}
+        </div>
+
+        <div class="kias-dp-holidays">
+          <div style="font-weight:800; color:var(--text); margin-bottom:2px;">🗓️ Tanggal Merah Pemerintah (${MONTH_NAMES_ID[dpState.viewMonth]} ${dpState.viewYear})</div>
+          ${holidaysListHtml}
+        </div>
+
+        <div class="kias-dp-footer">
+          <button type="button" class="kias-dp-foot-btn" id="dpClearBtn">${escapeHtml(dpState.clearLabel)}</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="kias-dp-foot-btn" id="dpTodayBtn">Hari Ini</button>
+            <button type="button" class="kias-dp-foot-btn is-primary" id="dpCloseBtn">Tutup</button>
+          </div>
+        </div>
+      `;
+
+      pop.querySelector("#dpPrevBtn").addEventListener("click", () => {
+        dpState.viewMonth--;
+        if (dpState.viewMonth < 0) {
+          dpState.viewMonth = 11;
+          dpState.viewYear--;
+        }
+        renderDatePicker();
+      });
+
+      pop.querySelector("#dpNextBtn").addEventListener("click", () => {
+        dpState.viewMonth++;
+        if (dpState.viewMonth > 11) {
+          dpState.viewMonth = 0;
+          dpState.viewYear++;
+        }
+        renderDatePicker();
+      });
+
+      pop.querySelector("#dpMonthSelect").addEventListener("change", (e) => {
+        dpState.viewMonth = Number(e.target.value);
+        renderDatePicker();
+      });
+
+      pop.querySelector("#dpYearSelect").addEventListener("change", (e) => {
+        dpState.viewYear = Number(e.target.value);
+        renderDatePicker();
+      });
+
+      pop.querySelectorAll("[data-dp-iso]").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => {
+          dpState.hoveredIso = btn.dataset.dpIso;
+          const previewEl = pop.querySelector("#dpPreviewBox");
+          if (previewEl) previewEl.innerHTML = formatDayPreviewHtml(dpState.hoveredIso, sessionsByDate);
+        });
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.dpIso;
+          if (typeof dpState.onSelect === "function") dpState.onSelect(picked);
+          closeDatePicker();
+        });
+      });
+
+      pop.querySelector("#dpClearBtn").addEventListener("click", () => {
+        if (typeof dpState.onClear === "function") dpState.onClear();
+        closeDatePicker();
+      });
+
+      pop.querySelector("#dpTodayBtn").addEventListener("click", () => {
+        if (typeof dpState.onSelect === "function") dpState.onSelect(todayIso);
+        closeDatePicker();
+      });
+
+      pop.querySelector("#dpCloseBtn").addEventListener("click", closeDatePicker);
+
+      positionDatePicker();
+    }
+
+    function openDatePicker({ anchorEl, currentIso, clearLabel = "Hapus", onSelect, onClear }) {
+      const pop = document.getElementById("kiasDatePicker");
+      if (!pop || !anchorEl) return;
+      if (dpState.isOpen && dpState.anchorEl === anchorEl) {
+        closeDatePicker();
+        return;
+      }
+      if (dpState.anchorEl) dpState.anchorEl.setAttribute("aria-expanded", "false");
+
+      const baseDate = parseIsoDate(currentIso) || new Date();
+      dpState.isOpen = true;
+      dpState.anchorEl = anchorEl;
+      dpState.viewYear = baseDate.getFullYear();
+      dpState.viewMonth = baseDate.getMonth();
+      dpState.selectedIso = currentIso || "";
+      dpState.hoveredIso = "";
+      dpState.clearLabel = clearLabel;
+      dpState.onSelect = onSelect;
+      dpState.onClear = onClear;
+
+      anchorEl.setAttribute("aria-expanded", "true");
+      pop.hidden = false;
+      renderDatePicker();
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!dpState.isOpen) return;
+      const pop = document.getElementById("kiasDatePicker");
+      if (pop && pop.contains(e.target)) return;
+      if (dpState.anchorEl && dpState.anchorEl.contains(e.target)) return;
+      closeDatePicker();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dpState.isOpen) {
+        closeDatePicker();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (dpState.isOpen) positionDatePicker();
+    });
+
+    function renderVisualCalendar() {
+      const gridEl = document.getElementById("visualCalendarGrid");
+      const monthSel = document.getElementById("calMonthSelect");
+      const yearSel = document.getElementById("calYearSelect");
+      const startBtn = document.getElementById("calStartBtn");
+      const summaryEl = document.getElementById("calHolidaySummary");
+      if (!gridEl || !monthSel || !yearSel) return;
+
+      monthSel.innerHTML = MONTH_NAMES_ID.map((name, idx) =>
+        `<option value="${idx}" ${idx === calViewMonth ? "selected" : ""}>${name}</option>`
+      ).join("");
+
+      const years = [2025, 2026, 2027, 2028];
+      if (!years.includes(calViewYear)) years.push(calViewYear);
+      years.sort((a, b) => a - b);
+      yearSel.innerHTML = years.map((y) =>
+        `<option value="${y}" ${y === calViewYear ? "selected" : ""}>${y}</option>`
+      ).join("");
+
+      if (startBtn) {
+        startBtn.hidden = !scheduleState.scheduleConfig?.startDate;
+      }
+
+      const sessionsByDate = getSessionsDateMap();
+      const todayIso = toIsoDate(new Date());
       const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const hijriDayFmt = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
@@ -2906,7 +3648,32 @@
         month: "short"
       });
 
-      let html = `<div class="cal-grid">`;
+      const monthHolidays = getMonthHolidays(calViewYear, calViewMonth);
+      let conflictCount = 0;
+      monthHolidays.forEach((h) => {
+        if (sessionsByDate[h.iso]?.length) conflictCount += sessionsByDate[h.iso].length;
+      });
+
+      if (summaryEl) {
+        const chips = monthHolidays.length > 0
+          ? monthHolidays.map((h) => `
+              <span class="cal-holiday-chip ${h.type === "cuti" ? "is-cuti" : ""}">
+                ${h.type === "libur" ? "🔴" : "🟠"} ${h.day} ${MONTH_SHORT_ID[calViewMonth]} — ${escapeHtml(h.name)}
+              </span>
+            `).join("")
+          : `<span class="cal-holiday-chip is-ok">✓ Tidak ada tanggal merah pemerintah di bulan ${MONTH_NAMES_ID[calViewMonth]} ${calViewYear}</span>`;
+        const warnChip = conflictCount > 0
+          ? `<span class="cal-holiday-chip">⚠️ ${conflictCount} sesi bertepatan tanggal merah</span>`
+          : "";
+        summaryEl.innerHTML = `<strong style="color:var(--text);">Tanggal Merah Pemerintah:</strong> ${chips} ${warnChip}`;
+      }
+
+      let html = "";
+      if (!scheduleState.scheduleConfig?.startDate) {
+        html += `<div style="margin-bottom:10px; padding:8px 12px; border-radius:10px; background:var(--surface-sand); border:1px dashed color-mix(in srgb, var(--sand-gold) 45%, var(--border)); font-size:0.8rem; color:var(--text-muted);">💡 Pilih <strong>Tanggal Mulai Program</strong> di atas untuk memetakan 36 sesi kajian ke kalender ini secara otomatis.</div>`;
+      }
+
+      html += `<div class="cal-grid">`;
       DAY_SHORT_ID.forEach((dName, idx) => {
         html += `<div class="cal-weekday ${idx === 0 ? "is-sunday" : ""}">${dName}</div>`;
       });
@@ -2919,6 +3686,7 @@
         const dObj = new Date(calViewYear, calViewMonth, day);
         const iso = toIsoDate(dObj);
         const isSun = dObj.getDay() === 0;
+        const isToday = iso === todayIso;
         const holiday = ID_HOLIDAYS[iso];
         const daySessions = sessionsByDate[iso] || [];
         let hijriTxt = "";
@@ -2928,10 +3696,20 @@
           hijriTxt = "";
         }
 
+        const cellClasses = [
+          "cal-cell",
+          isSun ? "is-sunday" : "",
+          holiday ? (holiday.type === "cuti" ? "is-cuti" : "is-holiday") : "",
+          isToday ? "is-today" : ""
+        ].filter(Boolean).join(" ");
+
         html += `
-          <div class="cal-cell ${isSun ? "is-sunday" : ""} ${holiday ? "is-holiday" : ""}">
+          <div class="${cellClasses}">
             <div class="cal-cell-head">
-              <span class="cal-day-num">${day}</span>
+              <span class="cal-day-wrap">
+                <span class="cal-day-num">${day}</span>
+                ${isToday ? `<span class="cal-today-tag">Hari Ini</span>` : ""}
+              </span>
               <span class="cal-hijri-num">${escapeHtml(hijriTxt)}</span>
             </div>
             ${holiday ? `<div class="cal-holiday-badge ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴" : "🟠"} ${escapeHtml(holiday.name)}</div>` : ""}
@@ -2998,8 +3776,34 @@
       renderVisualCalendar();
     });
 
+    document.getElementById("calMonthSelect").addEventListener("change", (e) => {
+      calViewMonth = Number(e.target.value);
+      renderVisualCalendar();
+    });
+
+    document.getElementById("calYearSelect").addEventListener("change", (e) => {
+      calViewYear = Number(e.target.value);
+      renderVisualCalendar();
+    });
+
+    document.getElementById("calTodayBtn").addEventListener("click", () => {
+      const now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      renderVisualCalendar();
+    });
+
+    document.getElementById("calStartBtn").addEventListener("click", () => {
+      const startDt = parseIsoDate(scheduleState.scheduleConfig?.startDate);
+      if (!startDt) return;
+      calViewYear = startDt.getFullYear();
+      calViewMonth = startDt.getMonth();
+      renderVisualCalendar();
+    });
+
     function renderDateConfigBar() {
-      const startInput = document.getElementById("startDateInput");
+      const startBtn = document.getElementById("startDateBtn");
+      const startBtnText = document.getElementById("startDateBtnText");
       const timeAq = document.getElementById("timeAqidahInput");
       const timeFq = document.getElementById("timeFiqihInput");
       const timeTz = document.getElementById("timeTazkiyahInput");
@@ -3013,7 +3817,16 @@
         days: [1, 3, 5],
         timeSlots: { aqidah: "08.00–09.00 WIB", fiqih: "09.30–10.30 WIB", tazkiyah: "16.00–17.00 WIB" }
       };
-      startInput.value = cfg.startDate || "";
+      if (startBtn && startBtnText) {
+        if (cfg.startDate) {
+          const pair = formatDatePair(cfg.startDate);
+          startBtnText.textContent = `📅 ${pair.masehi}`;
+          startBtn.classList.add("has-value");
+        } else {
+          startBtnText.textContent = "📅 Pilih Tanggal Mulai";
+          startBtn.classList.remove("has-value");
+        }
+      }
       timeAq.value = cfg.timeSlots?.aqidah || "08.00–09.00 WIB";
       timeFq.value = cfg.timeSlots?.fiqih || "09.30–10.30 WIB";
       timeTz.value = cfg.timeSlots?.tazkiyah || "16.00–17.00 WIB";
@@ -3034,17 +3847,33 @@
       renderRekapGrid();
     }
 
-    document.getElementById("startDateInput").addEventListener("change", (e) => {
-      scheduleState.scheduleConfig.startDate = e.target.value;
-      const startDt = parseIsoDate(e.target.value);
-      if (startDt) {
-        calViewYear = startDt.getFullYear();
-        calViewMonth = startDt.getMonth();
-      }
-      renderVisualCalendar();
-      renderCurriculum();
-      renderRekapGrid();
-      persistSchedule(true);
+    document.getElementById("startDateBtn").addEventListener("click", (e) => {
+      openDatePicker({
+        anchorEl: e.currentTarget,
+        currentIso: scheduleState.scheduleConfig.startDate || "",
+        clearLabel: "Hapus Tanggal",
+        onSelect: (iso) => {
+          scheduleState.scheduleConfig.startDate = iso;
+          const startDt = parseIsoDate(iso);
+          if (startDt) {
+            calViewYear = startDt.getFullYear();
+            calViewMonth = startDt.getMonth();
+          }
+          renderDateConfigBar();
+          renderVisualCalendar();
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        },
+        onClear: () => {
+          scheduleState.scheduleConfig.startDate = "";
+          renderDateConfigBar();
+          renderVisualCalendar();
+          renderCurriculum();
+          renderRekapGrid();
+          persistSchedule(true);
+        }
+      });
     });
 
     [
@@ -3212,13 +4041,18 @@
             ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
             ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
             <div class="session-date-controls">
-              <input
-                type="date"
-                class="session-date-input"
+              <button
+                type="button"
+                class="session-date-btn"
                 data-sesi-date="${sessionObj.sesi}"
-                value="${escapeHtml(dt.iso)}"
-                aria-label="Tanggal Sesi ${sessionObj.sesi}"
-              />
+                data-current-iso="${escapeHtml(dt.iso)}"
+                aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
+                <span class="dp-caret">▾</span>
+              </button>
               ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
             </div>
           </div>
@@ -3314,19 +4148,30 @@
         });
       });
 
-      container.querySelectorAll(".session-date-input").forEach((inp) => {
-        inp.addEventListener("change", (e) => {
-          const sesi = e.target.dataset.sesiDate;
-          const val = e.target.value;
-          if (!val) {
-            delete scheduleState.dateOverrides[sesi];
-          } else {
-            scheduleState.dateOverrides[sesi] = val;
-          }
-          renderVisualCalendar();
-          renderCurriculum();
-          renderRekapGrid();
-          persistSchedule(true);
+      container.querySelectorAll(".session-date-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const trigger = e.currentTarget;
+          const sesi = trigger.dataset.sesiDate;
+          const currentIso = trigger.dataset.currentIso || "";
+          openDatePicker({
+            anchorEl: trigger,
+            currentIso,
+            clearLabel: "Reset Otomatis",
+            onSelect: (iso) => {
+              scheduleState.dateOverrides[sesi] = iso;
+              renderVisualCalendar();
+              renderCurriculum();
+              renderRekapGrid();
+              persistSchedule(true);
+            },
+            onClear: () => {
+              delete scheduleState.dateOverrides[sesi];
+              renderVisualCalendar();
+              renderCurriculum();
+              renderRekapGrid();
+              persistSchedule(true);
+            }
+          });
         });
       });
 
