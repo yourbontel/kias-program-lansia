@@ -19,6 +19,10 @@
   const channelName = `kias_notes_sync_sesi_${data.sesi}`;
   const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(channelName) : null;
 
+  function unescapeMarkdown(str) {
+    return String(str || "").replace(/\\([\\`*_{}\[\]()#+\-.!|&~<>])/g, "$1");
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -29,9 +33,10 @@
 
   function applyBasicEmphasis(escapedText) {
     return escapedText
-      .replace(/\\([.!()\-&_])/g, "$1")
-      .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\\([\\`*_{}\[\]()#+\-.!|&~<>])/g, "$1")
+      .replace(/-&gt;/g, "→")
+      .replace(/\*\*\*((?:(?!\*\*\*).)+)\*\*\*/g, "<strong><em>$1</em></strong>")
+      .replace(/\*\*((?:(?!\*\*).)+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   }
 
@@ -131,10 +136,11 @@
   }
 
   function renderDalilItem(d) {
+    const cleanArab = unescapeMarkdown(d.arab || "").replace(/\*+/g, "").trim();
     return `
       <div class="dalil-box">
         ${d.label ? `<span class="dalil-label">${formatRichInline(d.label)}</span>` : ""}
-        ${d.arab ? `<div class="dalil-arab ${d.hero ? "is-hero" : ""}" lang="ar">${escapeHtml(d.arab)}</div>` : ""}
+        ${cleanArab ? `<div class="dalil-arab ${d.hero ? "is-hero" : ""}" lang="ar">${escapeHtml(cleanArab)}</div>` : ""}
         ${d.latin ? `<div class="dalil-latin">${formatRichInline(d.latin)}</div>` : ""}
         ${d.arti ? `<div class="dalil-arti">${formatRichInline(d.arti)}</div>` : ""}
         ${d.sumber ? `<div class="dalil-sumber">📚 Sumber: ${formatRichInline(d.sumber)}</div>` : ""}
@@ -148,8 +154,29 @@
       return renderDalilItem(block);
     }
     if (block.kind === "callout") {
-      const toneClass = block.tone === "sand" ? "is-sand" : "";
+      const toneClass =
+        block.tone === "sand" ? "is-sand"
+        : block.tone === "question" ? "is-question"
+        : block.tone === "warn" ? "is-warn"
+        : "";
       return `<div class="rich-callout ${toneClass}">${block.heading ? `<strong style="display:block; margin-bottom:4px;">${formatRichInline(block.heading)}</strong>` : ""}${formatRichInline(block.text)}</div>`;
+    }
+    if (block.kind === "flow") {
+      const stepsHtml = (block.items || []).map((st, idx) => `
+        <div class="flow-step">
+          <span class="flow-step-num">${escapeHtml(st.badge || `Tahap ${idx + 1}`)}</span>
+          <h4>${formatRichInline(st.title || "")}</h4>
+          ${st.desc ? `<p>${formatRichInline(st.desc)}</p>` : ""}
+        </div>
+      `).join("");
+      return `<div class="flow-grid">${stepsHtml}</div>`;
+    }
+    if (block.kind === "refs") {
+      const refsHtml = (block.items || []).map((item, idx) => {
+        const text = typeof item === "string" ? item : item.text;
+        return `<li><span class="refs-num">${idx + 1}.</span><span>${formatRichInline(text)}</span></li>`;
+      }).join("");
+      return `<ol class="refs-list">${refsHtml}</ol>`;
     }
     if (block.kind === "table") {
       const headersHtml = (block.headers || []).map((h) => `<th>${formatRichInline(h)}</th>`).join("");
@@ -161,14 +188,16 @@
     if (block.kind === "bullets") {
       const itemsHtml = (block.items || []).map((item, idx) => {
         const text = typeof item === "string" ? item : item.text;
+        const tone = typeof item === "object" && item?.tone ? `is-tone-${item.tone}` : "";
         const children = Array.isArray(item?.children) ? item.children : [];
         const subHtml = children.length > 0
           ? `<ul class="sub-bullets">${children.map((ch) => `<li>${formatRichInline(ch)}</li>`).join("")}</ul>`
           : "";
         const prefix = block.ordered ? `<strong style="color:var(--sage-text); margin-right:6px;">${idx + 1}.</strong>` : "";
-        return `<li>${prefix}${formatRichInline(text)}${subHtml}</li>`;
+        return `<li class="${tone}">${prefix}${formatRichInline(text)}${subHtml}</li>`;
       }).join("");
-      return `<ul class="bullets-list ${block.ordered ? "is-ordered" : ""}">${itemsHtml}</ul>`;
+      const colClass = block.columns === 2 ? "is-two-col" : "";
+      return `<ul class="bullets-list ${block.ordered ? "is-ordered" : ""} ${colClass}">${itemsHtml}</ul>`;
     }
     return "";
   }
@@ -373,14 +402,14 @@
     }
     return notes.map((n) => {
       if (typeof n === "string") {
-        return `<p>${escapeHtml(n)}</p>`;
+        return `<p>${formatRichInline(n)}</p>`;
       }
       return `
         <div class="note-quote-card">
-          ${n.heading ? `<strong>${escapeHtml(n.heading)}</strong>` : ""}
-          ${n.arab ? `<span class="ar" lang="ar">${escapeHtml(n.arab)}</span>` : ""}
-          ${n.text ? `<p style="margin-top:4px;">${escapeHtml(n.text)}</p>` : ""}
-          ${n.source ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Rujukan: ${escapeHtml(n.source)}</div>` : ""}
+          ${n.heading ? `<strong>${formatRichInline(n.heading)}</strong>` : ""}
+          ${n.arab ? `<span class="ar" lang="ar">${escapeHtml(unescapeMarkdown(n.arab))}</span>` : ""}
+          ${n.text ? `<p style="margin-top:4px;">${formatRichInline(n.text)}</p>` : ""}
+          ${n.source ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Rujukan: ${formatRichInline(n.source)}</div>` : ""}
         </div>
       `;
     }).join("");
@@ -504,6 +533,22 @@
     if (btn) btn.classList.toggle("is-active", notesOpen);
   }
 
+  function readInitialSlideIndex() {
+    try {
+      const qsSlide = new URLSearchParams(window.location.search).get("slide");
+      const hashMatch = window.location.hash.match(/slide=(\d+)/i);
+      const raw = qsSlide || (hashMatch ? hashMatch[1] : "");
+      const num = parseInt(raw, 10);
+      if (Number.isFinite(num) && num >= 1 && num <= data.slides.length) {
+        return num - 1;
+      }
+    } catch {
+      // Ignore invalid URL
+    }
+    return 0;
+  }
+
+  currentSlide = readInitialSlideIndex();
   buildDeckShell();
   render();
 

@@ -841,6 +841,101 @@ html[data-theme="dark"] .dot-btn.active {
   border-left-color: var(--sand-gold);
 }
 
+.rich-callout.is-question {
+  background: var(--surface-sand);
+  border: 1px solid color-mix(in srgb, var(--sand-gold) 45%, var(--border));
+  border-left: 5px solid var(--sand-gold);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.rich-callout.is-warn {
+  background: color-mix(in srgb, #b84a39 7%, var(--surface));
+  border-color: color-mix(in srgb, #b84a39 30%, var(--border));
+  border-left-color: #b84a39;
+}
+
+html[data-theme="dark"] .rich-callout.is-warn {
+  background: color-mix(in srgb, #e07a68 11%, var(--surface));
+  border-color: color-mix(in srgb, #e07a68 35%, var(--border));
+  border-left-color: #e07a68;
+}
+
+.bullets-list li.is-tone-warn {
+  background: color-mix(in srgb, #b84a39 6%, var(--surface));
+  border-color: color-mix(in srgb, #b84a39 28%, var(--border));
+  border-left: 5px solid #b84a39;
+}
+
+html[data-theme="dark"] .bullets-list li.is-tone-warn {
+  background: color-mix(in srgb, #e07a68 10%, var(--surface));
+  border-color: color-mix(in srgb, #e07a68 32%, var(--border));
+  border-left: 5px solid #e07a68;
+}
+
+.bullets-list li.is-tone-good {
+  background: var(--surface-sage);
+  border-color: var(--border-strong);
+  border-left: 5px solid var(--sage);
+}
+
+.bullets-list li.is-tone-sand {
+  background: var(--surface-sand);
+  border-color: color-mix(in srgb, var(--sand-gold) 35%, var(--border));
+  border-left: 5px solid var(--sand-gold);
+}
+
+.bullets-list li.is-tone-sage {
+  background: var(--bg-alt);
+  border-color: var(--border-strong);
+  border-left: 5px solid var(--sage);
+}
+
+.bullets-list.is-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.dalil-box .dalil-sumber {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed color-mix(in srgb, var(--sand-gold) 38%, var(--border));
+}
+
+.refs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.refs-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.refs-list li:last-child {
+  border-bottom: none;
+}
+
+.refs-num {
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--sage-text);
+  min-width: 24px;
+}
+
 .bullets-list.is-ordered {
   counter-reset: kias-item;
 }
