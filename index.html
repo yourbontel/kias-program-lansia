@@ -620,24 +620,58 @@
       border-bottom: none;
     }
 
-    .curriculum-table {
-      table-layout: fixed;
-      min-width: 780px;
+    .curriculum-grid {
+      width: 100%;
+      min-width: calc(104px + var(--topic-cols, 3) * 225px);
     }
 
-    .curriculum-table tbody tr {
-      height: 1px;
+    .curriculum-row {
+      display: grid;
+      grid-template-columns: 104px repeat(var(--topic-cols, 3), minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
     }
 
-    .curriculum-table td.session-td {
-      height: 100%;
+    .curriculum-row:last-child {
+      border-bottom: none;
     }
 
-    .session-cell-inner {
+    .curriculum-head-cell {
+      padding: 14px 18px;
+      background: var(--surface-sage);
+      color: var(--sage-text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .curriculum-row.is-body {
+      padding: 14px 0;
+      grid-template-rows: auto auto auto;
+      row-gap: 10px;
+    }
+
+    .curriculum-week-cell {
+      grid-row: 1 / -1;
+      padding: 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .curriculum-row.is-body > .session-td {
+      grid-row: 1 / -1;
+      padding: 0 18px;
+      font-size: 0.94rem;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      height: 100%;
       gap: 10px;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      .curriculum-row.is-body > .session-td {
+        display: grid;
+        grid-template-rows: subgrid;
+      }
     }
 
     .session-head-block {
@@ -645,22 +679,20 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 5px;
+      align-self: start;
     }
 
     .session-title-text {
       line-height: 1.45;
-      min-height: 2.9em;
     }
 
-    .session-bottom-block {
-      margin-top: auto;
+    .session-teacher-wrap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-self: start;
     }
 
-    .session-bottom-block .session-date-box,
-    .session-bottom-block .session-teacher-select {
+    .session-teacher-wrap .session-teacher-select {
       margin-top: 0;
     }
 
@@ -1825,13 +1857,21 @@
     }
 
     .session-date-box {
-      margin-top: 8px;
-      padding: 7px 9px;
+      margin-top: 0;
+      padding: 8px 10px;
       border-radius: 8px;
       background: var(--surface-sage);
       border: 1px solid var(--border);
       font-size: 0.75rem;
       line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session-date-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .session-date-box.is-date-override {
@@ -1853,7 +1893,8 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      margin-top: 5px;
+      margin-top: auto;
+      padding-top: 6px;
     }
 
     .session-date-input {
@@ -4077,45 +4118,45 @@
       const holiday = dt.iso ? ID_HOLIDAYS[dt.iso] : null;
 
       return `
-        <td id="cell-sesi-${sessionObj.sesi}" class="session-td">
-          <div class="session-cell-inner">
-            <div class="session-head-block">
-              <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span>
-              <div class="session-title-text">${sessionObj.title}</div>
+        <div id="cell-sesi-${sessionObj.sesi}" class="session-td">
+          <div class="session-head-block">
+            <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi}</span>
+            <div class="session-title-text">${sessionObj.title}</div>
+          </div>
+          <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">
+            <div class="session-date-info">
+              <div class="session-date-masehi">📅 ${escapeHtml(pair.masehi)} • ${escapeHtml(jam)}</div>
+              ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
+              ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
             </div>
-            <div class="session-bottom-block">
-              <div class="session-date-box ${dt.isOverride ? "is-date-override" : ""}">
-                <div class="session-date-masehi">📅 ${escapeHtml(pair.masehi)} • ${escapeHtml(jam)}</div>
-                ${pair.hijri ? `<div class="session-date-hijri">🌙 ${escapeHtml(pair.hijri)}${dt.isOverride ? " (Diubah manual)" : ""}</div>` : ""}
-                ${holiday ? `<div class="session-holiday-warn ${holiday.type === "cuti" ? "is-cuti" : ""}">${holiday.type === "libur" ? "🔴 Libur Nasional" : "🟠 Cuti Bersama"}: ${escapeHtml(holiday.name)}</div>` : ""}
-                <div class="session-date-controls">
-                  <button
-                    type="button"
-                    class="session-date-btn"
-                    data-sesi-date="${sessionObj.sesi}"
-                    data-current-iso="${escapeHtml(dt.iso)}"
-                    aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
-                    aria-haspopup="dialog"
-                    aria-expanded="false"
-                  >
-                    <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
-                    <span class="dp-caret">▾</span>
-                  </button>
-                  ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
-                </div>
-              </div>
-              <select
-                class="session-teacher-select ${eff.isOverride ? "is-override" : ""}"
-                data-sesi="${sessionObj.sesi}"
-                data-month="${month}"
-                data-field="${field}"
-                aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
-                ${hasActiveTeachers ? "" : "disabled"}
-              >${selectHtml}</select>
-              ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
+            <div class="session-date-controls">
+              <button
+                type="button"
+                class="session-date-btn"
+                data-sesi-date="${sessionObj.sesi}"
+                data-current-iso="${escapeHtml(dt.iso)}"
+                aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
+                <span class="dp-caret">▾</span>
+              </button>
+              ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
             </div>
           </div>
-        </td>
+          <div class="session-teacher-wrap">
+            <select
+              class="session-teacher-select ${eff.isOverride ? "is-override" : ""}"
+              data-sesi="${sessionObj.sesi}"
+              data-month="${month}"
+              data-field="${field}"
+              aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
+              ${hasActiveTeachers ? "" : "disabled"}
+            >${selectHtml}</select>
+            ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
+          </div>
+        </div>
       `;
     }
 
@@ -4143,6 +4184,7 @@
       const showAqidah = activeTopic === "all" || activeTopic === "aqidah";
       const showFiqih = activeTopic === "all" || activeTopic === "fiqih";
       const showTazkiyah = activeTopic === "all" || activeTopic === "tazkiyah";
+      const topicCols = (showAqidah ? 1 : 0) + (showFiqih ? 1 : 0) + (showTazkiyah ? 1 : 0);
 
       container.innerHTML = filteredMonths.map((m) => `
         <div class="month-block">
@@ -4151,26 +4193,22 @@
             <span>${m.range}</span>
           </div>
           <div class="table-wrap">
-            <table class="curriculum-table">
-              <thead>
-                <tr>
-                  <th style="width:104px;">Pekan</th>
-                  ${showAqidah ? `<th>Sesi Aqidah</th>` : ""}
-                  ${showFiqih ? `<th>Sesi Fiqih Ibadah &amp; Uzur</th>` : ""}
-                  ${showTazkiyah ? `<th>Sesi Tazkiyatun Nufus &amp; Doa</th>` : ""}
-                </tr>
-              </thead>
-              <tbody>
-                ${m.weeks.map((w) => `
-                  <tr>
-                    <td><strong>${w.pekan}</strong></td>
-                    ${showAqidah ? renderSessionCell(m.month, "aqidah", "tag-aqidah", w.aqidah) : ""}
-                    ${showFiqih ? renderSessionCell(m.month, "fiqih", "tag-fiqih", w.fiqih) : ""}
-                    ${showTazkiyah ? renderSessionCell(m.month, "tazkiyah", "tag-tazkiyah", w.tazkiyah) : ""}
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
+            <div class="curriculum-grid" style="--topic-cols:${topicCols};">
+              <div class="curriculum-row is-head">
+                <div class="curriculum-head-cell">Pekan</div>
+                ${showAqidah ? `<div class="curriculum-head-cell">Sesi Aqidah</div>` : ""}
+                ${showFiqih ? `<div class="curriculum-head-cell">Sesi Fiqih Ibadah &amp; Uzur</div>` : ""}
+                ${showTazkiyah ? `<div class="curriculum-head-cell">Sesi Tazkiyatun Nufus &amp; Doa</div>` : ""}
+              </div>
+              ${m.weeks.map((w) => `
+                <div class="curriculum-row is-body">
+                  <div class="curriculum-week-cell"><strong>${w.pekan}</strong></div>
+                  ${showAqidah ? renderSessionCell(m.month, "aqidah", "tag-aqidah", w.aqidah) : ""}
+                  ${showFiqih ? renderSessionCell(m.month, "fiqih", "tag-fiqih", w.fiqih) : ""}
+                  ${showTazkiyah ? renderSessionCell(m.month, "tazkiyah", "tag-tazkiyah", w.tazkiyah) : ""}
+                </div>
+              `).join("")}
+            </div>
           </div>
         </div>
       `).join("");
