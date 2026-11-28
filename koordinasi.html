@@ -2129,7 +2129,7 @@
     }
 
     @media print {
-      .navbar, .hero-actions, .presenter-controls, .curriculum-controls, .slide-overlay, .shortcut-note {
+      .navbar, .hero-actions, .presenter-controls, .curriculum-controls, .slide-overlay, .shortcut-note, .auth-banner, .auth-modal-backdrop {
         display: none !important;
       }
       body {
@@ -2146,6 +2146,199 @@
       .month-block {
         display: block !important;
       }
+    }
+
+    /* =========================================================
+       SUPERADMIN AUTH & READ-ONLY LOCK UI
+       ========================================================= */
+    .superadmin-nav-btn {
+      border-color: color-mix(in srgb, var(--sand-gold) 45%, var(--border));
+      background: var(--sand-gold-soft);
+      color: var(--fiqih-text);
+    }
+
+    .superadmin-nav-btn.is-unlocked {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage-text);
+      cursor: default;
+    }
+
+    .auth-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--sand-gold) 40%, var(--border));
+      background: var(--surface-sand);
+      color: var(--text);
+    }
+
+    .auth-banner.is-unlocked {
+      border-color: var(--sage);
+      background: var(--surface-sage);
+    }
+
+    .auth-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .auth-banner-text strong {
+      font-size: 0.9rem;
+    }
+
+    .auth-banner-text span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    body:not(.is-superadmin) .teacher-add-row,
+    body:not(.is-superadmin) .teacher-pool-toolbar,
+    body:not(.is-superadmin) .teacher-del-btn,
+    body:not(.is-superadmin) #autoAssignBtn,
+    body:not(.is-superadmin) #resetScheduleBtn,
+    body:not(.is-superadmin) .session-date-controls {
+      display: none !important;
+    }
+
+    body:not(.is-superadmin) .date-config-input:disabled,
+    body:not(.is-superadmin) .assign-select:disabled,
+    body:not(.is-superadmin) .session-teacher-select:disabled,
+    body:not(.is-superadmin) .teacher-input:disabled {
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .auth-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(18, 24, 20, 0.56);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .auth-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .auth-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .auth-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .auth-modal-head h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .auth-modal-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .auth-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-input-wrap input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 10px 40px 10px 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .auth-input-wrap input:focus {
+      border-color: var(--sage);
+      background: var(--surface);
+    }
+
+    .auth-eye-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 4px 6px;
+    }
+
+    .auth-alert {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .auth-alert.is-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .auth-alert.is-info {
+      background: var(--surface-sand);
+      border: 1px solid color-mix(in srgb, var(--sand-gold) 40%, var(--border));
+      color: var(--text);
+    }
+
+    html[data-theme="dark"] .auth-alert.is-error {
+      background: #3b1c1c;
+      border-color: #7f1d1d;
+      color: #fca5a5;
+    }
+
+    .auth-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -2175,6 +2368,8 @@
         <button class="icon-btn" id="fontIncBtn" title="Perbesar Ukuran Teks">A+</button>
         <button class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang / Gelap">🌙</button>
         <button class="icon-btn" id="printBtn" title="Cetak atau Simpan PDF">🖨️ PDF</button>
+        <button class="icon-btn superadmin-nav-btn" id="authActionBtn" type="button" title="Masuk sebagai Superadmin untuk mengubah jadwal &amp; ustadz">🔐 Login Superadmin</button>
+        <button class="icon-btn" id="authLogoutBtn" type="button" hidden title="Keluar dari akun Superadmin">Keluar</button>
         <button class="btn-present" id="startPresentBtn">
           <span>▶</span> Mode Slide
         </button>
@@ -2376,6 +2571,17 @@
 
       <!-- Panel Penjadwalan 2 Langkah -->
       <div class="scheduler-panel" id="schedulerPanel">
+        <div class="auth-banner" id="schedulerAuthBanner">
+          <div class="auth-banner-text">
+            <strong id="authBannerTitle">🔒 Mode Baca (Asatidzah) — Pengaturan Jadwal Terkunci</strong>
+            <span id="authBannerDesc">Para asatidzah dapat melihat jadwal, kalender, dan menyalin ringkasan WhatsApp. Login Superadmin untuk menambah ustadz atau mengubah jadwal.</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn-present" id="bannerLoginBtn">🔐 Login Superadmin</button>
+            <button type="button" class="icon-btn" id="bannerLogoutBtn" hidden>Keluar Superadmin</button>
+          </div>
+        </div>
+
         <div class="scheduler-header">
           <div>
             <h3 style="font-size:1.08rem; font-weight:800;">👨‍🏫 Pengaturan Jadwal &amp; Penugasan Ustadz</h3>
@@ -2700,6 +2906,40 @@
   <!-- Custom Calendar Date Picker Popover (Dengan Tanggal Merah Pemerintah) -->
   <div class="kias-dp-popover" id="kiasDatePicker" role="dialog" aria-label="Pilih Tanggal Kalender" hidden></div>
 
+  <!-- Modal Login Superadmin -->
+  <div class="auth-modal-backdrop" id="superadminModal" role="dialog" aria-modal="true" aria-labelledby="superadminModalTitle" hidden>
+    <div class="auth-modal">
+      <div class="auth-modal-head">
+        <h3 id="superadminModalTitle">🔐 Login Superadmin KIAS</h3>
+        <button type="button" class="icon-btn" id="closeAuthModalBtn" aria-label="Tutup dialog login">✕</button>
+      </div>
+      <p class="auth-modal-sub">Masuk dengan akun Superadmin untuk membuka akses kelola daftar ustadz, tanggal mulai, dan penugasan pelajaran.</p>
+      <div class="auth-alert is-info" id="authConfigNotice" hidden>
+        Server autentikasi belum dikonfigurasi. Pastikan Environment Variables <code>SUPERADMIN_USERNAME</code> dan <code>SUPERADMIN_PASSWORD</code> sudah ditambahkan di Vercel.
+      </div>
+      <div class="auth-alert is-error" id="loginErrorBox" hidden></div>
+      <form id="superadminLoginForm">
+        <div class="auth-field">
+          <label for="loginUsernameInput">Username Superadmin</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="loginUsernameInput" autocomplete="username" placeholder="Masukkan username..." required />
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="loginPasswordInput">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="loginPasswordInput" autocomplete="current-password" placeholder="Masukkan password..." required />
+            <button type="button" class="auth-eye-btn" id="togglePasswordBtn" aria-label="Tampilkan atau sembunyikan password">👁️</button>
+          </div>
+        </div>
+        <div class="auth-modal-actions">
+          <button type="button" class="icon-btn" id="cancelAuthModalBtn">Batal</button>
+          <button type="submit" class="btn-present" id="loginSubmitBtn">Masuk sebagai Superadmin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================
     // DATA KURIKULUM 36 SESI (LENGKAP SESUAI DOKUMEN)
@@ -2799,6 +3039,232 @@
         ]
       }
     ];
+
+    // =========================================================
+    // SUPERADMIN AUTH & READ-ONLY GUARD
+    // =========================================================
+    let authState = {
+      checked: false,
+      configured: true,
+      authenticated: false,
+      username: null
+    };
+
+    function isSuperadmin() {
+      return Boolean(authState.authenticated);
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById("superadminModal");
+      const errBox = document.getElementById("loginErrorBox");
+      const cfgNotice = document.getElementById("authConfigNotice");
+      const userInp = document.getElementById("loginUsernameInput");
+      const passInp = document.getElementById("loginPasswordInput");
+      if (!modal) return;
+      if (errBox) {
+        errBox.hidden = true;
+        errBox.textContent = "";
+      }
+      if (cfgNotice) {
+        cfgNotice.hidden = authState.configured !== false;
+      }
+      if (passInp) passInp.value = "";
+      modal.hidden = false;
+      setTimeout(() => {
+        if (userInp) userInp.focus();
+      }, 20);
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById("superadminModal");
+      if (modal) modal.hidden = true;
+    }
+
+    function requireSuperadmin() {
+      if (isSuperadmin()) return true;
+      openLoginModal();
+      return false;
+    }
+
+    function applyAuthUiState() {
+      const unlocked = isSuperadmin();
+      document.body.classList.toggle("is-superadmin", unlocked);
+
+      const navBtn = document.getElementById("authActionBtn");
+      const navLogout = document.getElementById("authLogoutBtn");
+      const banner = document.getElementById("schedulerAuthBanner");
+      const bannerTitle = document.getElementById("authBannerTitle");
+      const bannerDesc = document.getElementById("authBannerDesc");
+      const bannerLogin = document.getElementById("bannerLoginBtn");
+      const bannerLogout = document.getElementById("bannerLogoutBtn");
+
+      if (navBtn) {
+        navBtn.classList.toggle("is-unlocked", unlocked);
+        navBtn.textContent = unlocked
+          ? `🛡️ Superadmin: ${authState.username || "Admin"}`
+          : "🔐 Login Superadmin";
+        navBtn.title = unlocked
+          ? "Anda login sebagai Superadmin (akses edit aktif)"
+          : "Masuk sebagai Superadmin untuk mengubah jadwal & ustadz";
+      }
+      if (navLogout) navLogout.hidden = !unlocked;
+
+      if (banner) banner.classList.toggle("is-unlocked", unlocked);
+      if (bannerTitle) {
+        bannerTitle.textContent = unlocked
+          ? `🛡️ Mode Superadmin Aktif (${authState.username || "Admin"})`
+          : "🔒 Mode Baca (Asatidzah) — Pengaturan Jadwal Terkunci";
+      }
+      if (bannerDesc) {
+        bannerDesc.textContent = unlocked
+          ? "Seluruh pengaturan daftar ustadz, tanggal mulai, jam kajian, dan penugasan sesi terbuka untuk diubah."
+          : "Para asatidzah dapat melihat jadwal, kalender, dan menyalin ringkasan WhatsApp. Login Superadmin untuk menambah ustadz atau mengubah jadwal.";
+      }
+      if (bannerLogin) bannerLogin.hidden = unlocked;
+      if (bannerLogout) bannerLogout.hidden = !unlocked;
+
+      const adminIds = [
+        "startDateBtn",
+        "dayAqidahSelect",
+        "dayFiqihSelect",
+        "dayTazkiyahSelect",
+        "timeAqidahInput",
+        "timeFiqihInput",
+        "timeTazkiyahInput",
+        "newTeacherInput",
+        "addTeacherBtn",
+        "resetScheduleBtn"
+      ];
+      adminIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !unlocked;
+      });
+
+      if (!unlocked && typeof closeDatePicker === "function") {
+        closeDatePicker();
+      }
+    }
+
+    async function checkServerSession() {
+      try {
+        const res = await fetch("/api/auth", { cache: "no-store", credentials: "same-origin" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        authState = {
+          checked: true,
+          configured: data.configured !== false,
+          authenticated: Boolean(data.authenticated),
+          username: data.username || null
+        };
+      } catch {
+        authState = {
+          checked: true,
+          configured: false,
+          authenticated: false,
+          username: null
+        };
+      }
+      applyAuthUiState();
+      return authState;
+    }
+
+    async function logoutSuperadmin() {
+      try {
+        await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ action: "logout" })
+        });
+      } catch {
+        // Ignore network errors during logout
+      }
+      authState.authenticated = false;
+      authState.username = null;
+      renderAllScheduler();
+      applyAuthUiState();
+    }
+
+    document.getElementById("authActionBtn").addEventListener("click", () => {
+      if (!isSuperadmin()) openLoginModal();
+    });
+    document.getElementById("bannerLoginBtn").addEventListener("click", openLoginModal);
+    document.getElementById("authLogoutBtn").addEventListener("click", logoutSuperadmin);
+    document.getElementById("bannerLogoutBtn").addEventListener("click", logoutSuperadmin);
+    document.getElementById("closeAuthModalBtn").addEventListener("click", closeLoginModal);
+    document.getElementById("cancelAuthModalBtn").addEventListener("click", closeLoginModal);
+
+    document.getElementById("superadminModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeLoginModal();
+    });
+
+    document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+      const passInp = document.getElementById("loginPasswordInput");
+      if (!passInp) return;
+      passInp.type = passInp.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("superadminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userInp = document.getElementById("loginUsernameInput");
+      const passInp = document.getElementById("loginPasswordInput");
+      const errBox = document.getElementById("loginErrorBox");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      const username = userInp ? userInp.value.trim() : "";
+      const password = passInp ? passInp.value : "";
+
+      if (errBox) {
+        errBox.hidden = true;
+        errBox.textContent = "";
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Memeriksa...";
+      }
+
+      try {
+        const res = await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ action: "login", username, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.authenticated) {
+          if (data.configured === false) authState.configured = false;
+          throw new Error(data.error || "Login gagal. Periksa username dan password.");
+        }
+        authState = {
+          checked: true,
+          configured: true,
+          authenticated: true,
+          username: data.username || username
+        };
+        closeLoginModal();
+        renderAllScheduler();
+        applyAuthUiState();
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || "Tidak dapat terhubung ke server login.";
+          errBox.hidden = false;
+        }
+        const cfgNotice = document.getElementById("authConfigNotice");
+        if (cfgNotice) cfgNotice.hidden = authState.configured !== false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Masuk sebagai Superadmin";
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("superadminModal");
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        closeLoginModal();
+      }
+    });
 
     // =========================================================
     // STATE & PERSISTENSI JADWAL USTADZ (SQLite + localStorage)
@@ -3027,6 +3493,7 @@
 
     let saveTimer = null;
     async function persistSchedule(immediate = false) {
+      if (!isSuperadmin()) return;
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(scheduleState));
       setSaveStatus("💾 Menyimpan...");
       clearTimeout(saveTimer);
@@ -3113,6 +3580,7 @@
     }
 
     function updateTeachersCountUi() {
+      const unlocked = isSuperadmin();
       const activeCount = getActiveTeachers().length;
       const totalSaved = scheduleState.teachers.filter((t) => t.name.trim() !== "").length;
       const countEl = document.getElementById("selectedTeachersCount");
@@ -3125,11 +3593,12 @@
       }
       const selAllBtn = document.getElementById("selectAllTeachersBtn");
       const unselAllBtn = document.getElementById("unselectAllTeachersBtn");
-      if (selAllBtn) selAllBtn.disabled = totalSaved === 0;
-      if (unselAllBtn) unselAllBtn.disabled = activeCount === 0;
+      if (selAllBtn) selAllBtn.disabled = !unlocked || totalSaved === 0;
+      if (unselAllBtn) unselAllBtn.disabled = !unlocked || activeCount === 0;
     }
 
     function addTeacherFromInput() {
+      if (!requireSuperadmin()) return;
       const inp = document.getElementById("newTeacherInput");
       if (!inp) return;
       const name = inp.value.trim();
@@ -3160,6 +3629,7 @@
     }
 
     function deleteTeacherById(tid) {
+      if (!requireSuperadmin()) return;
       scheduleState.teachers = scheduleState.teachers.filter((t) => t.id !== tid);
       ["1", "2", "3"].forEach((m) => {
         ["aqidah", "fiqih", "tazkiyah"].forEach((f) => {
@@ -3183,10 +3653,13 @@
 
     function renderTeachersGrid() {
       const grid = document.getElementById("teachersGrid");
+      const unlocked = isSuperadmin();
       updateTeachersCountUi();
 
       if (scheduleState.teachers.length === 0) {
-        grid.innerHTML = `<div class="teachers-empty-state">Belum ada daftar nama ustadz tersimpan. Ketik nama ustadz di kolom atas lalu klik <strong>➕ Tambah Ustadz</strong>.</div>`;
+        grid.innerHTML = unlocked
+          ? `<div class="teachers-empty-state">Belum ada daftar nama ustadz tersimpan. Ketik nama ustadz di kolom atas lalu klik <strong>➕ Tambah Ustadz</strong>.</div>`
+          : `<div class="teachers-empty-state">Belum ada daftar nama ustadz tersimpan. Masuk sebagai <strong>Superadmin</strong> untuk menambahkan dan memilih ustadz pengajar.</div>`;
         return;
       }
 
@@ -3199,6 +3672,7 @@
               class="teacher-checkbox"
               data-toggle-teacher="${escapeHtml(t.id)}"
               ${t.active ? "checked" : ""}
+              ${unlocked ? "" : "disabled"}
               title="Centang jika ustadz ini ikut mengajar"
               aria-label="Pilih ${escapeHtml(t.name || `Ustadz ${idx + 1}`)} untuk mengajar"
             />
@@ -3210,6 +3684,7 @@
               value="${escapeHtml(t.name)}"
               placeholder="Nama Ustadz..."
               aria-label="Nama Ustadz ${idx + 1}"
+              ${unlocked ? "" : "disabled"}
             />
             <button
               type="button"
@@ -3217,6 +3692,7 @@
               data-del-teacher="${escapeHtml(t.id)}"
               title="Hapus ustadz dari daftar"
               aria-label="Hapus ${escapeHtml(t.name || `Ustadz ${idx + 1}`)}"
+              ${unlocked ? "" : "disabled"}
             >✕</button>
           </div>
         `;
@@ -3224,6 +3700,10 @@
 
       grid.querySelectorAll(".teacher-checkbox").forEach((cb) => {
         cb.addEventListener("change", (e) => {
+          if (!requireSuperadmin()) {
+            renderTeachersGrid();
+            return;
+          }
           const tid = e.target.dataset.toggleTeacher;
           const target = scheduleState.teachers.find((x) => x.id === tid);
           if (target) target.active = e.target.checked;
@@ -3242,6 +3722,7 @@
 
       grid.querySelectorAll(".teacher-input").forEach((input) => {
         input.addEventListener("input", (e) => {
+          if (!requireSuperadmin()) return;
           const tid = e.target.dataset.teacherId;
           const target = scheduleState.teachers.find((x) => x.id === tid);
           if (target) target.name = e.target.value;
@@ -3269,16 +3750,19 @@
       const body = document.getElementById("step2AssignBody");
       const badge = document.getElementById("step2Badge");
       const autoBtn = document.getElementById("autoAssignBtn");
+      const unlocked = isSuperadmin();
       const activeTeachers = getActiveTeachers();
 
       if (badge) badge.classList.toggle("is-locked", activeTeachers.length === 0);
-      if (autoBtn) autoBtn.disabled = activeTeachers.length === 0;
+      if (autoBtn) autoBtn.disabled = !unlocked || activeTeachers.length === 0;
 
       if (activeTeachers.length === 0) {
         body.innerHTML = `
           <div class="step-locked-box">
             🔒 <strong>Langkah 2 menunggu pilihan ustadz.</strong><br>
-            Tambahkan dan centang minimal 1 nama ustadz pada <strong>Langkah 1</strong> di atas, lalu pilihan ustadz per pelajaran akan otomatis terbuka di sini.
+            ${unlocked
+              ? "Tambahkan dan centang minimal 1 nama ustadz pada <strong>Langkah 1</strong> di atas, lalu pilihan ustadz per pelajaran akan otomatis terbuka di sini."
+              : "Login sebagai <strong>Superadmin</strong> terlebih dahulu untuk memilih ustadz di Langkah 1 dan mengatur pengampu per pelajaran."}
           </div>
         `;
         return;
@@ -3311,7 +3795,7 @@
                 return `
                   <div class="assign-row">
                     <label for="assign-m${m}-${f.key}">${f.label}</label>
-                    <select id="assign-m${m}-${f.key}" class="assign-select" data-month="${m}" data-field="${f.key}">
+                    <select id="assign-m${m}-${f.key}" class="assign-select" data-month="${m}" data-field="${f.key}" ${unlocked ? "" : "disabled"}>
                       ${buildTeacherOptionsHtml(val, false)}
                     </select>
                   </div>
@@ -3324,6 +3808,10 @@
 
       body.querySelectorAll(".assign-select").forEach((sel) => {
         sel.addEventListener("change", (e) => {
+          if (!requireSuperadmin()) {
+            renderMonthAssignGrid();
+            return;
+          }
           const m = e.target.dataset.month;
           const f = e.target.dataset.field;
           scheduleState.monthDefaults[m][f] = e.target.value;
@@ -3887,6 +4375,7 @@
     });
 
     function renderDateConfigBar() {
+      const unlocked = isSuperadmin();
       const startBtn = document.getElementById("startDateBtn");
       const startBtnText = document.getElementById("startDateBtnText");
       const timeAq = document.getElementById("timeAqidahInput");
@@ -3908,18 +4397,23 @@
           startBtnText.textContent = `📅 ${pair.masehi}`;
           startBtn.classList.add("has-value");
         } else {
-          startBtnText.textContent = "📅 Pilih Tanggal Mulai";
+          startBtnText.textContent = unlocked ? "📅 Pilih Tanggal Mulai" : "📅 Tanggal Belum Diatur";
           startBtn.classList.remove("has-value");
         }
+        startBtn.disabled = !unlocked;
       }
       timeAq.value = cfg.timeSlots?.aqidah || "08.00–09.00 WIB";
       timeFq.value = cfg.timeSlots?.fiqih || "09.30–10.30 WIB";
       timeTz.value = cfg.timeSlots?.tazkiyah || "16.00–17.00 WIB";
+      timeAq.disabled = !unlocked;
+      timeFq.disabled = !unlocked;
+      timeTz.disabled = !unlocked;
 
       daySelects.forEach((sel, idx) => {
         sel.innerHTML = DAY_NAMES_ID.map((name, dayNum) =>
           `<option value="${dayNum}" ${cfg.days[idx] === dayNum ? "selected" : ""}>${name}</option>`
         ).join("");
+        sel.disabled = !unlocked;
       });
     }
 
@@ -3930,9 +4424,11 @@
       renderVisualCalendar();
       renderCurriculum();
       renderRekapGrid();
+      applyAuthUiState();
     }
 
     document.getElementById("startDateBtn").addEventListener("click", (e) => {
+      if (!requireSuperadmin()) return;
       openDatePicker({
         anchorEl: e.currentTarget,
         currentIso: scheduleState.scheduleConfig.startDate || "",
@@ -3967,6 +4463,10 @@
       { id: "timeTazkiyahInput", field: "tazkiyah" }
     ].forEach((item) => {
       document.getElementById(item.id).addEventListener("input", (e) => {
+        if (!requireSuperadmin()) {
+          renderDateConfigBar();
+          return;
+        }
         if (!scheduleState.scheduleConfig.timeSlots) {
           scheduleState.scheduleConfig.timeSlots = {};
         }
@@ -3979,6 +4479,10 @@
 
     ["dayAqidahSelect", "dayFiqihSelect", "dayTazkiyahSelect"].forEach((id, idx) => {
       document.getElementById(id).addEventListener("change", (e) => {
+        if (!requireSuperadmin()) {
+          renderDateConfigBar();
+          return;
+        }
         const val = Number(e.target.value);
         const days = [...scheduleState.scheduleConfig.days];
         const existingIdx = days.indexOf(val);
@@ -4005,6 +4509,7 @@
     });
 
     document.getElementById("selectAllTeachersBtn").addEventListener("click", () => {
+      if (!requireSuperadmin()) return;
       scheduleState.teachers.forEach((t) => {
         if (t.name.trim() !== "") t.active = true;
       });
@@ -4017,6 +4522,7 @@
     });
 
     document.getElementById("unselectAllTeachersBtn").addEventListener("click", () => {
+      if (!requireSuperadmin()) return;
       scheduleState.teachers.forEach((t) => {
         t.active = false;
       });
@@ -4029,6 +4535,7 @@
     });
 
     document.getElementById("autoAssignBtn").addEventListener("click", () => {
+      if (!requireSuperadmin()) return;
       const active = getActiveTeachers();
       if (active.length === 0) return;
       const fields = ["aqidah", "fiqih", "tazkiyah"];
@@ -4047,6 +4554,7 @@
     });
 
     document.getElementById("resetScheduleBtn").addEventListener("click", () => {
+      if (!requireSuperadmin()) return;
       scheduleState.monthDefaults = {
         "1": { aqidah: "", fiqih: "", tazkiyah: "" },
         "2": { aqidah: "", fiqih: "", tazkiyah: "" },
@@ -4105,6 +4613,7 @@
     let searchQuery = "";
 
     function renderSessionCell(month, field, tagClass, sessionObj) {
+      const unlocked = isSuperadmin();
       const eff = getEffectiveTeacher(month, field, sessionObj.sesi);
       const rawMonthDefId = scheduleState.monthDefaults[String(month)]?.[field] || "";
       const monthDefId = isTeacherActive(rawMonthDefId) ? rawMonthDefId : "";
@@ -4138,11 +4647,12 @@
                 aria-label="Ubah Tanggal Sesi ${sessionObj.sesi}"
                 aria-haspopup="dialog"
                 aria-expanded="false"
+                ${unlocked ? "" : "disabled"}
               >
                 <span>📅 ${dt.iso ? escapeHtml(pair.masehi) : "Pilih Tanggal"}</span>
                 <span class="dp-caret">▾</span>
               </button>
-              ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis">↺</button>` : ""}
+              ${dt.isOverride ? `<button type="button" class="mini-reset-btn" data-reset-date="${sessionObj.sesi}" title="Kembalikan ke tanggal otomatis" ${unlocked ? "" : "disabled"}>↺</button>` : ""}
             </div>
           </div>
           <div class="session-teacher-wrap">
@@ -4152,7 +4662,7 @@
               data-month="${month}"
               data-field="${field}"
               aria-label="Pilih Ustadz Sesi ${sessionObj.sesi}"
-              ${hasActiveTeachers ? "" : "disabled"}
+              ${unlocked && hasActiveTeachers ? "" : "disabled"}
             >${selectHtml}</select>
             ${eff.isOverride ? `<span class="override-note">★ Pengganti khusus sesi ini</span>` : ""}
           </div>
@@ -4215,6 +4725,10 @@
 
       container.querySelectorAll(".session-teacher-select").forEach((sel) => {
         sel.addEventListener("change", (e) => {
+          if (!requireSuperadmin()) {
+            renderCurriculum();
+            return;
+          }
           const sesi = e.target.dataset.sesi;
           const m = e.target.dataset.month;
           const f = e.target.dataset.field;
@@ -4238,6 +4752,7 @@
 
       container.querySelectorAll(".session-date-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
+          if (!requireSuperadmin()) return;
           const trigger = e.currentTarget;
           const sesi = trigger.dataset.sesiDate;
           const currentIso = trigger.dataset.currentIso || "";
@@ -4265,6 +4780,7 @@
 
       container.querySelectorAll("[data-reset-date]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
+          if (!requireSuperadmin()) return;
           const sesi = e.target.dataset.resetDate;
           delete scheduleState.dateOverrides[sesi];
           renderVisualCalendar();
@@ -4294,7 +4810,11 @@
       renderCurriculum();
     });
 
-    loadSchedule();
+    (async function initCoordinationPage() {
+      applyAuthUiState();
+      await Promise.all([checkServerSession(), loadSchedule()]);
+      renderAllScheduler();
+    })();
 
     // =========================================================
     // PRESENTER CONTROLS (FONT SCALE, THEME, SCRIPT, PRINT)
