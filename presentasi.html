@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentasi Ustadz — KIAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="sesi-deck.css" />
+  <style>
+    .viewer-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px 18px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .viewer-frame-wrap {
+      flex: 1;
+      min-height: 76vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 76vh;
+      border: none;
+      background: #ffffff;
+    }
+
+    .viewer-info-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface-sage);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .viewer-empty-card {
+      margin: auto;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .viewer-actions-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-left">
+      <a href="koordinasi.html#kurikulum" class="back-link">← Koordinasi</a>
+      <div class="deck-meta">
+        <span class="session-tag tag-aqidah" id="viewerSesiBadge">Sesi -</span>
+        <span class="deck-title-short" id="viewerTitle">Memuat Presentasi...</span>
+      </div>
+    </div>
+    <div class="deck-controls" id="viewerControls">
+      <a class="icon-btn" id="builtinSwitchBtn" href="#" hidden>📖 Slide Bawaan KIAS</a>
+      <a class="icon-btn" id="openExternalBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>↗ Buka Penuh</a>
+      <a class="icon-btn" id="downloadFileBtn" href="#" download hidden>⬇️ Unduh</a>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang / Gelap">🌙</button>
+      <button type="button" class="btn-primary" id="fullscreenBtn" title="Layar Penuh (F)">⛶ Penuh</button>
+    </div>
+  </header>
+
+  <main class="viewer-main" id="viewerMain">
+    <div class="viewer-empty-card">
+      <h2 style="font-size:1.25rem; font-weight:800;">⏳ Memuat Presentasi Ustadz...</h2>
+      <p style="color:var(--text-muted); margin-top:8px;">Sedang mengambil data presentasi dari server.</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const THEME_KEY = "kias_deck_theme";
+      const savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      const themeBtn = document.getElementById("themeToggleBtn");
+      themeBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(THEME_KEY, next);
+        themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+      });
+
+      document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch {}
+      });
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getGoogleSlidesEmbedUrl(rawUrl) {
+        try {
+          const u = new URL(rawUrl);
+          if (!u.hostname.includes("docs.google.com")) return null;
+          const m = u.pathname.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+          if (!m) return null;
+          return `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false&delayms=3000`;
+        } catch {
+          return null;
+        }
+      }
+
+      function getFileExt(item) {
+        const name = (item.fileName || item.pathname || item.url || "").split("?")[0].toLowerCase();
+        const dot = name.lastIndexOf(".");
+        return dot >= 0 ? name.slice(dot) : "";
+      }
+
+      async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const sesi = Number(params.get("sesi"));
+        const badgeEl = document.getElementById("viewerSesiBadge");
+        const titleEl = document.getElementById("viewerTitle");
+        const mainEl = document.getElementById("viewerMain");
+        const builtinBtn = document.getElementById("builtinSwitchBtn");
+        const openExtBtn = document.getElementById("openExternalBtn");
+        const dlBtn = document.getElementById("downloadFileBtn");
+
+        if (!Number.isInteger(sesi) || sesi < 1 || sesi > 36) {
+          badgeEl.textContent = "Tidak Valid";
+          titleEl.textContent = "Nomor sesi tidak ditemukan";
+          mainEl.innerHTML = `
+            <div class="viewer-empty-card">
+              <h2 style="font-size:1.3rem; font-weight:800;">Nomor Sesi Tidak Valid</h2>
+              <p style="color:var(--text-muted); margin-top:8px;">Pilih sesi dari halaman Koordinasi Asatidzah.</p>
+              <div class="viewer-actions-row">
+                <a href="koordinasi.html#kurikulum" class="btn-primary">← Kembali ke Koordinasi</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        badgeEl.textContent = `Sesi ${sesi}`;
+        if (sesi <= 12) {
+          builtinBtn.href = `sesi-${sesi}.html`;
+          builtinBtn.hidden = false;
+        }
+
+        let item = null;
+        try {
+          const res = await fetch("/api/presentations", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            item = data.items?.[String(sesi)] || null;
+          }
+        } catch {
+          item = null;
+        }
+
+        if (!item || !item.url) {
+          titleEl.textContent = `Belum Ada Presentasi Custom (Sesi ${sesi})`;
+          mainEl.innerHTML = `
+            <div class="viewer-empty-card">
+              <h2 style="font-size:1.3rem; font-weight:800;">Belum Ada File Presentasi Custom</h2>
+              <p style="color:var(--text-muted); margin-top:8px;">
+                ${sesi <= 12
+                  ? `Sesi ${sesi} menggunakan slide bawaan KIAS. Superadmin dapat mengunggah presentasi sendiri melalui tombol <strong>Kelola Presentasi</strong> di halaman Koordinasi.`
+                  : `Belum ada file presentasi yang diunggah untuk Sesi ${sesi}. Hubungi Superadmin untuk mengunggah presentasi ustadz pengampu.`}
+              </p>
+              <div class="viewer-actions-row">
+                ${sesi <= 12 ? `<a href="sesi-${sesi}.html" class="btn-primary">▶ Buka Slide Bawaan Sesi ${sesi}</a>` : ""}
+                <a href="koordinasi.html#kurikulum" class="icon-btn">← Kembali ke Koordinasi</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const displayTitle = item.title || item.fileName || `Presentasi Custom Sesi ${sesi}`;
+        document.title = `${displayTitle} — KIAS`;
+        titleEl.textContent = displayTitle;
+        openExtBtn.href = item.url;
+        openExtBtn.hidden = false;
+
+        if (item.mode === "upload") {
+          dlBtn.href = item.url;
+          dlBtn.hidden = false;
+        }
+
+        const ext = getFileExt(item);
+        const mime = (item.mimeType || "").toLowerCase();
+        const isPdf = ext === ".pdf" || mime === "application/pdf";
+        const isPpt = ext === ".pptx" || ext === ".ppt" || mime.includes("powerpoint") || mime.includes("presentationml");
+        const isHtml = ext === ".html" || ext === ".htm" || mime === "text/html";
+        const gSlidesEmbed = getGoogleSlidesEmbedUrl(item.url);
+
+        const infoHtml = `
+          <div class="viewer-info-strip">
+            <div>
+              <strong>📽️ ${escapeHtml(displayTitle)}</strong>
+              ${item.note ? `<span style="color:var(--text-muted); margin-left:8px;">• ${escapeHtml(item.note)}</span>` : ""}
+            </div>
+            <span style="color:var(--text-muted);">
+              ${item.mode === "upload" ? `File Upload (${escapeHtml(item.fileName || ext || "Dokumen")})` : "Tautan Presentasi Eksternal"}
+            </span>
+          </div>
+        `;
+
+        if (isPdf) {
+          mainEl.innerHTML = `
+            ${infoHtml}
+            <div class="viewer-frame-wrap">
+              <iframe class="viewer-iframe" src="${escapeHtml(item.url)}#view=FitH" title="${escapeHtml(displayTitle)}"></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        if (isPpt) {
+          const officeUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(item.url)}`;
+          mainEl.innerHTML = `
+            ${infoHtml}
+            <div class="viewer-frame-wrap">
+              <iframe class="viewer-iframe" src="${escapeHtml(officeUrl)}" title="${escapeHtml(displayTitle)}" allowfullscreen></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        if (isHtml) {
+          mainEl.innerHTML = `
+            ${infoHtml}
+            <div class="viewer-frame-wrap">
+              <iframe class="viewer-iframe" src="${escapeHtml(item.url)}" title="${escapeHtml(displayTitle)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        if (gSlidesEmbed) {
+          mainEl.innerHTML = `
+            ${infoHtml}
+            <div class="viewer-frame-wrap">
+              <iframe class="viewer-iframe" src="${escapeHtml(gSlidesEmbed)}" title="${escapeHtml(displayTitle)}" allowfullscreen></iframe>
+            </div>
+          `;
+          return;
+        }
+
+        mainEl.innerHTML = `
+          ${infoHtml}
+          <div class="viewer-empty-card">
+            <h2 style="font-size:1.3rem; font-weight:800;">🔗 Presentasi Tautan Eksternal Siap Dibuka</h2>
+            <p style="color:var(--text-muted); margin-top:8px;">
+              Presentasi ustadz untuk Sesi ${sesi} tersimpan pada tautan eksternal. Klik tombol di bawah untuk membukanya pada tab penuh saat Share Screen Zoom.
+            </p>
+            <div class="viewer-actions-row">
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">▶ Buka Presentasi Sekarang ↗</a>
+              ${sesi <= 12 ? `<a href="sesi-${sesi}.html" class="icon-btn">📖 Lihat Slide Bawaan KIAS</a>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
