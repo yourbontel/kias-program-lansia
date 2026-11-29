@@ -11,88 +11,89 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     /* =========================================================
-       KIAS — Desain Minimalis Editorial Ramah Lansia
-       Kontras tinggi, huruf lega, minim distraksi visual
+       KIAS — Tata Letak Editorial Cetak Ramah Lansia
+       Hangat, tenang, kontras tinggi, tanpa ornamen berlebihan
        ========================================================= */
     :root {
-      --bg: #faf8f3;
-      --bg-alt: #f2eee4;
-      --surface: #ffffff;
-      --surface-tint: #f6f3eb;
+      --bg: #f6f2e9;
+      --bg-paper: #efe9dc;
+      --surface: #fcfaf5;
+      --surface-warm: #f2ece0;
 
-      --text: #1b241e;
-      --text-muted: #46534a;
-      --border: #ddd7ca;
-      --border-strong: #c2baa9;
+      --ink: #1d1c19;
+      --ink-soft: #4c4a42;
+      --ink-faint: #6f6c61;
+      --rule: #d8d0c1;
+      --rule-strong: #b9ae9a;
 
-      --accent: #2c5241;
-      --accent-hover: #1f3d30;
-      --accent-soft: #e6efe9;
-      --accent-text: #1f4434;
+      --pine: #1c4031;
+      --pine-hover: #142f24;
+      --pine-soft: #e6eee9;
+      --pine-ink: #193a2c;
 
-      --gold: #8a6220;
-      --gold-soft: #f5ebd8;
+      --brass: #8a6427;
+      --brass-soft: #f3ead7;
 
-      --aqidah-bg: #e7f0ea;
-      --aqidah-text: #1f4a36;
-      --aqidah-border: #c3d9ca;
+      --aqidah-line: #23533f;
+      --aqidah-ink: #1d4635;
+      --fiqih-line: #8e611c;
+      --fiqih-ink: #6e4810;
+      --tazkiyah-line: #2b4c6b;
+      --tazkiyah-ink: #223f59;
 
-      --fiqih-bg: #f5ecdc;
-      --fiqih-text: #6d4710;
-      --fiqih-border: #dfd0b1;
+      --cta-bg: #183629;
+      --cta-ink: #f7f3ea;
+      --cta-muted: #cdd9d2;
+      --cta-btn-bg: #f5efe2;
+      --cta-btn-ink: #163327;
+      --cta-btn-hover: #ffffff;
 
-      --tazkiyah-bg: #e8eff5;
-      --tazkiyah-text: #22425e;
-      --tazkiyah-border: #c5d5e3;
-
-      --wa-bg: #245c43;
-      --wa-hover: #1a4733;
-
-      --radius: 8px;
       --font-scale: 1;
     }
 
     html[data-theme="dark"] {
-      --bg: #151a17;
-      --bg-alt: #1b211d;
-      --surface: #1f2722;
-      --surface-tint: #252e28;
+      --bg: #141411;
+      --bg-paper: #1b1a16;
+      --surface: #201f1b;
+      --surface-warm: #272520;
 
-      --text: #f2f0ea;
-      --text-muted: #c2c9c1;
-      --border: #313b34;
-      --border-strong: #46544a;
+      --ink: #f0ece2;
+      --ink-soft: #c4bfb2;
+      --ink-faint: #9c9689;
+      --rule: #34322b;
+      --rule-strong: #4e4b40;
 
-      --accent: #82b39b;
-      --accent-hover: #9bc5b0;
-      --accent-soft: #22342b;
-      --accent-text: #b7dcc9;
+      --pine: #7fb39a;
+      --pine-hover: #97c5af;
+      --pine-soft: #203129;
+      --pine-ink: #b2d8c5;
 
-      --gold: #dfb56b;
-      --gold-soft: #332b1c;
+      --brass: #d9b26a;
+      --brass-soft: #302819;
 
-      --aqidah-bg: #1f3328;
-      --aqidah-text: #a5d6bd;
-      --aqidah-border: #315241;
+      --aqidah-line: #7eb39a;
+      --aqidah-ink: #a4d2bc;
+      --fiqih-line: #d9b066;
+      --fiqih-ink: #e8c688;
+      --tazkiyah-line: #87b1d6;
+      --tazkiyah-ink: #accbe6;
 
-      --fiqih-bg: #332a1b;
-      --fiqih-text: #ecc686;
-      --fiqih-border: #524329;
-
-      --tazkiyah-bg: #1e2d3b;
-      --tazkiyah-text: #a6cae8;
-      --tazkiyah-border: #30475c;
-
-      --wa-bg: #79ad93;
-      --wa-hover: #93c1aa;
+      --cta-bg: #1f332a;
+      --cta-ink: #f3efe6;
+      --cta-muted: #c8d6ce;
+      --cta-btn-bg: #e7decb;
+      --cta-btn-ink: #14281f;
+      --cta-btn-hover: #f7f2e8;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -104,18 +105,20 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.72;
+      color: var(--ink);
+      line-height: 1.7;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     h1, h2, h3, .serif {
-      font-family: "Lora", Georgia, serif;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-weight: 500;
       letter-spacing: -0.015em;
+      color: var(--ink);
     }
 
     .ar {
@@ -124,47 +127,64 @@
       unicode-bidi: isolate;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
     select:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 3px solid var(--pine);
       outline-offset: 2px;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--accent);
+      background: var(--pine);
       color: #ffffff;
       padding: 10px 16px;
-      font-weight: 700;
+      font-weight: 600;
       z-index: 200;
+      text-decoration: none;
     }
-
     .skip-link:focus {
-      left: 12px;
-      top: 12px;
-      border-radius: var(--radius);
+      left: 16px;
+      top: 16px;
     }
 
     /* =========================================================
-       HEADER & NAVIGASI RAMAH LANSIA
+       MASTHEAD / NAVIGASI
        ========================================================= */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 90;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .site-header::after {
+      content: "";
+      display: block;
+      height: 2px;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0.55;
     }
 
     .header-inner {
@@ -172,556 +192,602 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      min-height: 72px;
-      padding: 12px 0;
+      min-height: 70px;
+      padding-top: 10px;
+      padding-bottom: 10px;
     }
 
     .brand {
       display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      align-items: baseline;
+      gap: 12px;
       text-decoration: none;
-      color: var(--text);
       flex-shrink: 0;
     }
 
     .brand-mark {
-      font-family: "Lora", Georgia, serif;
-      font-weight: 700;
-      font-size: 20px;
-      line-height: 1;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
       letter-spacing: 0.06em;
-      color: var(--accent-text);
-      border: 1.5px solid var(--accent);
-      padding: 7px 11px;
-      border-radius: 6px;
+      color: var(--ink);
     }
 
     .brand-sub {
-      font-size: 15px;
-      color: var(--text-muted);
+      font-size: 0.78rem;
       font-weight: 600;
-      white-space: nowrap;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding-left: 12px;
+      border-left: 1px solid var(--rule-strong);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      flex-wrap: nowrap;
+      gap: 24px;
+      list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text-muted);
-      font-size: 15.5px;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 6px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text);
-      background: var(--bg-alt);
+      color: var(--ink);
+      border-bottom-color: var(--brass);
     }
 
     .reader-controls {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .ctrl-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      min-height: 44px;
-      padding: 0 13px;
-      border-radius: var(--radius);
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 40px;
+      padding: 0 12px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .ctrl-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      background-color: var(--bg-paper);
+      border-color: var(--ink-soft);
     }
 
     .ctrl-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
     }
 
     /* =========================================================
-       HERO SECTION — EDITORIAL BERSIH
+       HERO EDITORIAL
        ========================================================= */
     .hero {
-      padding: 56px 0 60px;
-      border-bottom: 1px solid var(--border);
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--rule);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .hero-kicker {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      letter-spacing: 0.01em;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 52px;
+      align-items: center;
     }
 
     .hero-bismillah {
       display: block;
-      font-size: 1.7rem;
-      color: var(--gold);
-      margin-bottom: 10px;
+      font-size: 1.55rem;
+      color: var(--brass);
       line-height: 1.6;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pine-ink);
+      margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--text);
-      margin-bottom: 18px;
+      font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      line-height: 1.14;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--pine-ink);
     }
 
     .hero-desc {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      max-width: 58ch;
-      margin-bottom: 28px;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin-bottom: 30px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
+      gap: 20px;
     }
 
     .btn-wa {
-      text-decoration: none;
-      background: var(--wa-bg);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
-      min-height: 52px;
-      padding: 12px 22px;
-      border-radius: var(--radius);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      transition: background-color 0.15s ease;
+      min-height: 50px;
+      padding: 0 24px;
+      background-color: var(--pine);
+      color: #faf7f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border-radius: 3px;
+      border: 1px solid var(--pine);
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     html[data-theme="dark"] .btn-wa {
-      color: #131b16;
+      color: #13221a;
     }
 
     .btn-wa:hover {
-      background: var(--wa-hover);
+      background-color: var(--pine-hover);
     }
 
     .btn-wa svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
     }
 
-    .btn-outline {
-      text-decoration: none;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font-size: 0.95rem;
-      font-weight: 600;
-      min-height: 52px;
-      padding: 12px 20px;
-      border-radius: var(--radius);
+    .btn-text-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 1.5px solid var(--rule-strong);
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-outline:hover {
-      background: var(--bg-alt);
-      border-color: var(--accent);
+    .btn-text-link:hover {
+      color: var(--pine-ink);
+      border-bottom-color: var(--pine-ink);
     }
 
-    /* Ringkasan Program (Ledger Minimalis, Tanpa Kotak 2x2) */
-    .program-ledger {
-      border-top: 2px solid var(--text);
-      border-bottom: 1px solid var(--border-strong);
-      padding: 20px 0 18px;
+    .hero-figure {
+      margin: 0;
     }
 
-    .ledger-title {
-      font-family: "Plus Jakarta Sans", sans-serif;
+    .hero-photo-frame {
+      position: relative;
+      background: var(--bg-paper);
+      padding: 10px;
+      border: 1px solid var(--rule);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      margin-top: 10px;
       font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-text);
-      margin-bottom: 14px;
-    }
-
-    .ledger-list {
-      list-style: none;
-    }
-
-    .ledger-item {
+      font-style: italic;
+      font-family: "Newsreader", Georgia, serif;
+      color: var(--ink-faint);
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
+      gap: 12px;
     }
 
-    .ledger-label {
-      color: var(--text-muted);
+    /* Colophon bar di bawah hero */
+    .colophon-strip {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    .ledger-value {
-      font-weight: 700;
-      color: var(--text);
-      text-align: right;
+    .colophon-item {
+      padding-right: 16px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .colophon-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .colophon-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .colophon-value {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
     }
 
     .reading-tip {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: var(--surface-tint);
-      border-left: 3px solid var(--accent);
+      margin-top: 22px;
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reading-tip::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--brass);
+      flex-shrink: 0;
     }
 
     /* =========================================================
        SECTIONS UMUM
        ========================================================= */
     .section {
-      padding: 64px 0;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .section-alt {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .section-paper {
+      background-color: var(--bg-paper);
     }
 
-    .section-head {
-      margin-bottom: 36px;
-      max-width: 68ch;
-    }
-
-    .section-eyebrow {
+    .section-kicker {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-text);
-      margin-bottom: 8px;
+      color: var(--brass);
+      margin-bottom: 10px;
     }
 
     .section-title {
-      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--text);
-      margin-bottom: 10px;
+      font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
 
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.98rem;
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      max-width: 60ch;
     }
 
     /* =========================================================
-       BAGIAN 01: MANFAAT & 3 TUJUAN (EDITORIAL RULED LAYOUT)
+       BAGIAN 1: MANFAAT & TUJUAN (SPREAD EDITORIAL)
        ========================================================= */
-    .editorial-two-col {
+    .editorial-spread {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--border-strong);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: start;
     }
 
-    .ruled-item {
-      border-top: 2px solid var(--accent);
-      padding-top: 18px;
+    .spread-intro {
+      position: sticky;
+      top: 96px;
     }
 
-    .item-num {
-      display: inline-block;
-      font-family: "Lora", Georgia, serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
+    .essay-points {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
     }
 
-    .ruled-item h3 {
-      font-size: 1.22rem;
-      font-weight: 700;
+    .essay-point {
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .essay-point:first-child {
+      border-top: 2px solid var(--ink);
+    }
+
+    .essay-point h3 {
+      font-size: 1.38rem;
       margin-bottom: 10px;
-      color: var(--text);
     }
 
-    .ruled-item p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
+    .essay-point p {
+      color: var(--ink-soft);
     }
 
-    .goals-block {
-      margin-top: 36px;
+    .goals-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
     }
 
     .subsection-heading {
-      font-size: 1.22rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: var(--text);
+      font-size: 1.35rem;
+      margin-bottom: 24px;
     }
 
-    .goals-grid {
+    .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
     }
 
-    .goal-item {
-      border-top: 1px solid var(--border-strong);
-      padding-top: 16px;
+    .pillar-item {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-strong);
     }
 
-    .goal-item h4 {
-      font-family: "Lora", Georgia, serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text);
+    .pillar-roman {
+      display: block;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--brass);
       margin-bottom: 8px;
     }
 
-    .goal-item p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
+    .pillar-item h4 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .pillar-item p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
     }
 
     /* =========================================================
-       BAGIAN 02: FORMAT & KITAB RUJUKAN
+       BAGIAN 2: FORMAT & KITAB RUJUKAN (INDEX PUSTAKA)
        ========================================================= */
-    .spec-table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      margin-bottom: 40px;
+    .spec-ledger {
+      margin-top: 36px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
+    .spec-row {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
     }
 
-    th, td {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      font-size: 0.95rem;
-    }
-
-    th {
-      background: var(--surface-tint);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    tr:last-child td {
+    .spec-row:last-child {
       border-bottom: none;
     }
 
-    .tag-row {
+    .spec-key {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .spec-val {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .spec-val strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .inline-topics {
       display: flex;
       flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 2px;
+    }
+
+    .topic-marker {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
-    .session-tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 5px;
-      border: 1px solid transparent;
+    .topic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .tag-aqidah {
-      background: var(--aqidah-bg);
-      color: var(--aqidah-text);
-      border-color: var(--aqidah-border);
+    .is-aqidah .topic-dot { background-color: var(--aqidah-line); }
+    .is-aqidah { color: var(--aqidah-ink); }
+    .is-fiqih .topic-dot { background-color: var(--fiqih-line); }
+    .is-fiqih { color: var(--fiqih-ink); }
+    .is-tazkiyah .topic-dot { background-color: var(--tazkiyah-line); }
+    .is-tazkiyah { color: var(--tazkiyah-ink); }
+
+    .bibliography-wrap {
+      margin-top: 52px;
     }
 
-    .tag-fiqih {
-      background: var(--fiqih-bg);
-      color: var(--fiqih-text);
-      border-color: var(--fiqih-border);
-    }
-
-    .tag-tazkiyah {
-      background: var(--tazkiyah-bg);
-      color: var(--tazkiyah-text);
-      border-color: var(--tazkiyah-border);
-    }
-
-    .books-grid {
+    .bibliography-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      margin-top: 24px;
     }
 
-    .book-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 22px;
+    .bib-col {
+      padding-left: 18px;
+      border-left: 2.5px solid var(--aqidah-line);
     }
 
-    .book-col.is-fiqih {
-      border-top-color: var(--gold);
+    .bib-col.is-fiqih-col {
+      border-left-color: var(--fiqih-line);
     }
 
-    .book-col.is-tazkiyah {
-      border-top-color: var(--tazkiyah-text);
+    .bib-col.is-tazkiyah-col {
+      border-left-color: var(--tazkiyah-line);
     }
 
-    .book-col h3 {
-      font-size: 1.15rem;
-      margin: 10px 0 12px;
-      color: var(--text);
+    .bib-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .clean-list {
+    .bib-col h3 {
+      font-size: 1.28rem;
+      margin-bottom: 14px;
+    }
+
+    .bib-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .clean-list li {
-      position: relative;
-      padding-left: 18px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
+    .bib-list li {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.58;
     }
 
-    .clean-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--border-strong);
-      font-weight: 700;
+    .bib-list strong {
+      display: block;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bib-list em {
+      font-style: italic;
+      color: var(--ink-faint);
+      font-size: 0.9rem;
     }
 
     /* =========================================================
-       BAGIAN 03: KURIKULUM 36 SESI
+       BAGIAN 3: KURIKULUM 36 SESI (SILABUS CETAK)
        ========================================================= */
-    .curriculum-controls {
+    .curriculum-toolbar {
+      margin-top: 32px;
+      margin-bottom: 28px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 18px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 14px;
     }
 
     .tab-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 22px;
     }
 
     .tab-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 2px 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: var(--radius);
+      color: var(--ink-faint);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .tab-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
+      color: var(--ink);
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    html[data-theme="dark"] .tab-btn.active {
-      color: #131b16;
+      color: var(--ink);
+      border-bottom-color: var(--pine);
     }
 
     .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
     }
 
     .filter-input {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+      min-height: 42px;
+      padding: 0 12px;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
       font-family: inherit;
       font-size: 0.9rem;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      min-width: 210px;
+    }
+
+    .filter-input::placeholder {
+      color: var(--ink-faint);
     }
 
     .month-block {
-      margin-bottom: 32px;
+      margin-bottom: 42px;
     }
 
     .month-block:last-child {
@@ -730,279 +796,371 @@
 
     .month-header {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid var(--text);
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
     }
 
     .month-header h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 1.32rem;
+      font-weight: 500;
     }
 
     .month-header span {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent-text);
-    }
-
-    .curriculum-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass);
     }
 
     .curriculum-grid {
-      width: 100%;
-      min-width: calc(108px + var(--topic-cols, 3) * 220px);
+      --topic-cols: 3;
+      display: flex;
+      flex-direction: column;
     }
 
     .curriculum-row {
       display: grid;
-      grid-template-columns: 108px repeat(var(--topic-cols, 3), minmax(0, 1fr));
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 108px repeat(var(--topic-cols), minmax(0, 1fr));
+      border-bottom: 1px solid var(--rule);
     }
 
-    .curriculum-row:last-child {
-      border-bottom: none;
+    .curriculum-row.is-head {
+      background-color: var(--surface-warm);
+      border-bottom: 1px solid var(--rule-strong);
     }
 
     .curriculum-head-cell {
-      padding: 13px 18px;
-      background: var(--surface-tint);
-      color: var(--text);
+      padding: 12px 16px;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.84rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .curriculum-row.is-body {
-      padding: 16px 0;
-      align-items: start;
+      color: var(--ink-soft);
     }
 
     .curriculum-week-cell {
-      padding: 0 18px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--text);
+      padding: 18px 16px;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      border-right: 1px solid var(--rule);
     }
 
     .session-td {
-      padding: 0 18px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 7px;
+      padding: 18px 16px;
+      border-right: 1px solid var(--rule);
+      transition: background-color 0.15s ease;
     }
 
+    .session-td:last-child {
+      border-right: none;
+    }
+
+    .curriculum-row.is-body:hover {
+      background-color: var(--surface);
+    }
+
+    .session-meta {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .meta-aqidah { color: var(--aqidah-ink); }
+    .meta-fiqih { color: var(--fiqih-ink); }
+    .meta-tazkiyah { color: var(--tazkiyah-ink); }
+
     .session-title-text {
+      font-size: 0.96rem;
       line-height: 1.5;
-      color: var(--text);
-      font-size: 0.94rem;
+      color: var(--ink);
       font-weight: 500;
     }
 
     .empty-state {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
+      padding: 36px 24px;
       text-align: center;
-      color: var(--text-muted);
+      border: 1px solid var(--rule);
+      background-color: var(--surface);
+      color: var(--ink-soft);
+      font-style: italic;
     }
 
     /* =========================================================
-       BAGIAN 04: ALUR 60 MENIT & KENYAMANAN BELAJAR
+       BAGIAN 4: ALUR 60 MENIT & KENYAMANAN BELAJAR
        ========================================================= */
+    .rhythm-bar {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 4.5fr 1.5fr;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .rhythm-seg {
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .rhythm-seg.is-open { background-color: var(--rule-strong); }
+    .rhythm-seg.is-core { background-color: var(--pine); }
+    .rhythm-seg.is-close { background-color: var(--brass); }
+
     .timeline-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-bottom: 44px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--border-strong);
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 32px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--rule);
     }
 
     .time-step {
-      border-top: 2px solid var(--accent);
-      padding-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-strong);
     }
 
     .time-step.is-core {
-      border-top-color: var(--gold);
+      border-top: 2px solid var(--pine);
     }
 
     .time-label {
-      display: inline-block;
-      font-size: 0.84rem;
+      display: block;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent-text);
-      margin-bottom: 8px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 6px;
     }
 
     .time-step.is-core .time-label {
-      color: var(--gold);
+      color: var(--pine-ink);
     }
 
     .time-step h3 {
-      font-size: 1.15rem;
+      font-size: 1.24rem;
       margin-bottom: 8px;
-      color: var(--text);
     }
 
     .time-step p {
       font-size: 0.94rem;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
 
-    .comfort-grid {
+    .comfort-layout {
+      margin-top: 52px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px 36px;
-      margin-bottom: 36px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
     }
 
-    .comfort-item {
-      border-top: 1px solid var(--border-strong);
-      padding-top: 16px;
+    .comfort-figure {
+      margin: 0;
+      position: sticky;
+      top: 96px;
     }
 
-    .comfort-item h4 {
-      font-family: "Lora", Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 700;
+    .comfort-photo-frame {
+      background: var(--surface);
+      padding: 10px;
+      border: 1px solid var(--rule);
+    }
+
+    .comfort-photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .comfort-caption {
+      margin-top: 10px;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--ink-faint);
+    }
+
+    .comfort-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .comfort-entry {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .comfort-entry h4 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 500;
       margin-bottom: 6px;
-      color: var(--text);
+      color: var(--ink);
     }
 
-    .comfort-item p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
+    .comfort-entry p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
     }
 
     .family-note {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: var(--radius);
+      margin-top: 32px;
       padding: 22px 24px;
+      background-color: var(--surface);
+      border-left: 3px solid var(--brass);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
 
     .family-note h3 {
       font-size: 1.14rem;
       margin-bottom: 8px;
-      color: var(--text);
     }
 
     .family-note p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
+      font-size: 0.94rem;
+      color: var(--ink-soft);
     }
 
     /* =========================================================
-       AJAKAN WHATSAPP PENUTUP & FOOTER
+       CTA PENUTUP & FOOTER
        ========================================================= */
     .cta-section {
-      padding: 60px 0;
-      text-align: center;
+      padding: 72px 0;
     }
 
-    .cta-box {
-      max-width: 660px;
-      margin: 0 auto;
+    .cta-sheet {
+      background-color: var(--cta-bg);
+      color: var(--cta-ink);
+      padding: 52px 48px;
+      border: 1px solid rgba(217, 178, 106, 0.35);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto;
+      gap: 36px;
+      align-items: center;
     }
 
-    .cta-box h2 {
-      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    .cta-sheet .section-kicker {
+      color: #d9b97b;
+    }
+
+    .cta-sheet h2 {
+      color: var(--cta-ink);
+      font-size: clamp(1.65rem, 2.6vw, 2.2rem);
       margin-bottom: 12px;
-      color: var(--text);
     }
 
-    .cta-box p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
+    .cta-sheet p {
+      color: var(--cta-muted);
+      max-width: 54ch;
       font-size: 0.98rem;
     }
 
+    .cta-action-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cta-sheet .btn-wa {
+      background-color: var(--cta-btn-bg);
+      color: var(--cta-btn-ink);
+      border-color: var(--cta-btn-bg);
+      white-space: nowrap;
+    }
+
+    .cta-sheet .btn-wa:hover {
+      background-color: var(--cta-btn-hover);
+    }
+
     .cta-note {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--cta-muted);
+      max-width: 28ch;
+      font-style: italic;
     }
 
     footer {
-      padding: 28px 0;
-      border-top: 1px solid var(--border);
-      background: var(--bg-alt);
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 36px;
+      font-size: 0.88rem;
+      color: var(--ink-faint);
     }
 
     .footer-inner {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .footer-top-link {
-      color: var(--accent-text);
-      font-weight: 700;
       text-decoration: none;
-      padding: 6px 0;
+      color: var(--ink-soft);
+      font-weight: 600;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
     }
 
     .footer-top-link:hover {
-      text-decoration: underline;
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
     /* =========================================================
-       RESPONSIVE (TETAP MUDAH DIAKSES LANSIA DI HP)
+       RESPONSIF (TABLET & PONSEL)
        ========================================================= */
-    @media (max-width: 1060px) {
-      .brand-sub {
-        display: none;
-      }
-    }
-
     @media (max-width: 960px) {
-      .header-inner {
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
       .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-        padding-top: 10px;
-        border-top: 1px solid var(--border);
-        overflow-x: auto;
-        flex-wrap: nowrap;
-      }
-
-      .nav-links a {
-        white-space: nowrap;
+        display: none;
       }
 
       .hero-grid,
-      .editorial-two-col,
-      .goals-grid,
-      .books-grid,
-      .timeline-grid,
-      .comfort-grid {
+      .editorial-spread,
+      .comfort-layout,
+      .cta-sheet {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .spread-intro,
+      .comfort-figure {
+        position: static;
+      }
+
+      .colophon-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .colophon-item:nth-child(2n) {
+        border-right: none;
+      }
+
+      .pillars-grid,
+      .bibliography-grid,
+      .timeline-grid {
         grid-template-columns: 1fr;
         gap: 24px;
+      }
+
+      .rhythm-bar {
+        display: none;
       }
     }
 
@@ -1016,19 +1174,33 @@
       }
 
       .hero {
-        padding: 36px 0 42px;
+        padding: 36px 0 36px;
       }
 
       .section {
-        padding: 46px 0;
+        padding: 52px 0;
       }
 
-      .filter-input {
-        width: 100%;
+      .colophon-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
 
-      .curriculum-grid {
-        min-width: 0;
+      .colophon-item {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .colophon-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
       }
 
       .curriculum-row.is-head {
@@ -1037,19 +1209,32 @@
 
       .curriculum-row.is-body {
         grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 18px 16px;
-      }
-
-      .curriculum-week-cell,
-      .session-td {
-        padding: 0;
+        padding: 12px 0;
       }
 
       .curriculum-week-cell {
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--border);
-        color: var(--accent-text);
+        border-right: none;
+        padding: 8px 0 6px;
+        border-bottom: 1px dashed var(--rule);
+        color: var(--pine-ink);
+        font-weight: 600;
+      }
+
+      .session-td {
+        border-right: none;
+        padding: 10px 0;
+      }
+
+      .cta-sheet {
+        padding: 34px 24px;
+      }
+
+      .filter-group {
+        width: 100%;
+      }
+
+      .filter-input {
+        flex: 1 1 160px;
       }
     }
   </style>
@@ -1058,7 +1243,7 @@
 
   <a href="#konten-utama" class="skip-link">Langsung ke isi halaman</a>
 
-  <!-- Header & Kontrol Baca -->
+  <!-- Masthead & Kontrol Kenyamanan Baca -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -1088,101 +1273,110 @@
   </header>
 
   <main id="konten-utama">
-    <!-- Hero Section -->
+    <!-- Hero Editorial -->
     <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div>
-          <p class="hero-kicker">Khusus Bapak &amp; Ibu Lansia · Belajar Daring dari Rumah</p>
-          <span class="hero-bismillah ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-          <h1 class="hero-title">Program Agama Lansia 3 Bulan (Manhaj Salaf)</h1>
-          <p class="hero-desc">
-            Pendampingan belajar agama khusus untuk orang tua dan lansia. Materinya disusun tenang, praktis, dan ramah kondisi fisik — mengokohkan tauhid, membimbing fiqih ibadah saat uzur, serta menumbuhkan ketenangan hati menuju <em>husnul khatimah</em>.
-          </p>
-          <div class="hero-actions">
-            <a href="#" class="btn-wa" data-wa-link target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2a9.9 9.9 0 0 0-8.54 14.9L2 22l5.24-1.37A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.2-4.94-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.14.27.1 1.71.8 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
-              </svg>
-              Daftar / Tanya via WhatsApp
-            </a>
-            <a href="#kurikulum" class="btn-outline">Lihat Kurikulum 36 Sesi</a>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-bismillah ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+            <p class="hero-kicker">Khusus Bapak &amp; Ibu Lansia · Belajar Daring dari Rumah</p>
+            <h1 class="hero-title">Program Agama Lansia 3 Bulan <em>(Manhaj Salaf)</em></h1>
+            <p class="hero-desc">
+              Pendampingan belajar agama khusus untuk orang tua dan lansia. Materinya disusun tenang, praktis, dan ramah kondisi fisik — mengokohkan tauhid, membimbing fiqih ibadah saat uzur, serta menumbuhkan ketenangan hati menuju <em>husnul khatimah</em>.
+            </p>
+            <div class="hero-actions">
+              <a href="#" class="btn-wa" data-wa-link target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2a9.9 9.9 0 0 0-8.54 14.9L2 22l5.24-1.37A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.2-4.94-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.14.27.1 1.71.8 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+                </svg>
+                Daftar / Tanya via WhatsApp
+              </a>
+              <a href="#kurikulum" class="btn-text-link">Lihat kurikulum 36 sesi ↓</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="hero-photo-frame">
+              <img
+                src="assets/hero-meja-baca.jpg"
+                alt="Meja baca kayu hangat di tepi jendela dengan kitab terbuka, kacamata baca, dan secangkir teh hangat"
+              />
+            </div>
+            <figcaption class="hero-caption">
+              <span>Menuntut ilmu dengan tenang dari rumah sendiri.</span>
+              <span>KIAS · 36 Sesi</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="colophon-strip" aria-label="Ringkasan Program KIAS">
+          <div class="colophon-item">
+            <span class="colophon-label">Lama Program</span>
+            <span class="colophon-value">3 Bulan (12 Pekan)</span>
+          </div>
+          <div class="colophon-item">
+            <span class="colophon-label">Jadwal Pertemuan</span>
+            <span class="colophon-value">3× Sepekan · 60 Menit</span>
+          </div>
+          <div class="colophon-item">
+            <span class="colophon-label">Media Belajar</span>
+            <span class="colophon-value">Zoom / Google Meet</span>
+          </div>
+          <div class="colophon-item">
+            <span class="colophon-label">Pegangan Bacaan</span>
+            <span class="colophon-value">Lembar Ringkas WhatsApp</span>
           </div>
         </div>
 
-        <aside aria-label="Ringkasan Program KIAS">
-          <div class="program-ledger">
-            <h2 class="ledger-title">Ringkasan Program KIAS</h2>
-            <ul class="ledger-list">
-              <li class="ledger-item">
-                <span class="ledger-label">Lama Program</span>
-                <span class="ledger-value">3 Bulan (12 Pekan)</span>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-label">Jadwal Pertemuan</span>
-                <span class="ledger-value">3× Sepekan · 60 Menit</span>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-label">Jumlah Materi</span>
-                <span class="ledger-value">36 Sesi Terstruktur</span>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-label">Media Belajar</span>
-                <span class="ledger-value">Zoom / Google Meet</span>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-label">Pegangan Bacaan</span>
-                <span class="ledger-value">Lembar Ringkas WhatsApp</span>
-              </li>
-            </ul>
-          </div>
-          <p class="reading-tip">
-            Tulisan terasa kurang besar? Tekan tombol <strong>A+</strong> di bagian kanan atas untuk memperbesar huruf.
-          </p>
-        </aside>
+        <p class="reading-tip">
+          <span>Tulisan terasa kurang besar? Tekan tombol <strong>A+</strong> di pojok kanan atas layar untuk memperbesar huruf.</span>
+        </p>
       </div>
     </section>
 
-    <!-- Bagian 01: Manfaat Program untuk Lansia -->
+    <!-- Manfaat & Tiga Tujuan -->
     <section class="section" id="manfaat">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Bagian 01 · Dirancang Khusus untuk Orang Tua</span>
-          <h2 class="section-title">Mengapa Program Ini Cocok untuk Bapak &amp; Ibu?</h2>
-          <p class="section-sub">Setiap pertemuan disesuaikan dengan ritme belajar usia senja agar menuntut ilmu tetap ringan, tenang, dan menenteramkan jiwa.</p>
+        <div class="editorial-spread">
+          <div class="spread-intro">
+            <span class="section-kicker">Dirancang Khusus untuk Orang Tua</span>
+            <h2 class="section-title">Mengapa Program Ini Cocok untuk Bapak &amp; Ibu?</h2>
+            <p class="section-lead">
+              Setiap pertemuan disesuaikan dengan ritme belajar usia senja agar menuntut ilmu tetap ringan, tenang, dan menenteramkan jiwa.
+            </p>
+          </div>
+
+          <div class="essay-points">
+            <article class="essay-point">
+              <h3>Belajar Nyaman dari Rumah</h3>
+              <p>
+                Bapak dan Ibu tidak perlu lelah menempuh perjalanan ke majelis tatap muka. Cukup menyimak dari ruang keluarga melalui ponsel, tablet, atau layar laptop/televisi, dan dapat didampingi anak atau cucu.
+              </p>
+            </article>
+            <article class="essay-point">
+              <h3>Menjawab Kebutuhan Ibadah Usia Senja</h3>
+              <p>
+                Kajian berfokus pada persoalan ibadah sehari-hari yang sering dialami lansia: tata cara shalat duduk di kursi, solusi saat lupa rakaat, wudhu bagi yang memakai perban atau infus, bersuci bagi kondisi beser (<em>salasul baul</em>), tayammum di tempat tidur, hingga fidyah puasa.
+              </p>
+            </article>
+          </div>
         </div>
 
-        <div class="editorial-two-col">
-          <article class="ruled-item">
-            <span class="item-num">01</span>
-            <h3>Belajar Nyaman dari Rumah</h3>
-            <p>
-              Bapak dan Ibu tidak perlu lelah menempuh perjalanan ke majelis tatap muka. Cukup menyimak dari ruang keluarga melalui ponsel, tablet, atau layar laptop/televisi, dan dapat didampingi anak atau cucu.
-            </p>
-          </article>
-          <article class="ruled-item">
-            <span class="item-num">02</span>
-            <h3>Menjawab Kebutuhan Ibadah Usia Senja</h3>
-            <p>
-              Kajian berfokus pada persoalan ibadah sehari-hari yang sering dialami lansia: tata cara shalat duduk di kursi, solusi saat lupa rakaat, wudhu bagi yang memakai perban atau infus, bersuci bagi kondisi beser (<em>salasul baul</em>), tayammum di tempat tidur, hingga fidyah puasa.
-            </p>
-          </article>
-        </div>
-
-        <div class="goals-block">
+        <div class="goals-section">
           <h3 class="subsection-heading">Tiga Tujuan Utama Program KIAS</h3>
-          <div class="goals-grid">
-            <div class="goal-item">
-              <span class="item-num">Tujuan 1</span>
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <span class="pillar-roman">I.</span>
               <h4>Hati Tenang Mengenal Allah</h4>
               <p>Memperdalam pengenalan kepada Allah Ta'ala (<em>Ma'rifatullah</em>) dan mengokohkan tauhid sebagai sumber ketenangan batin serta bekal utama di akhirat.</p>
             </div>
-            <div class="goal-item">
-              <span class="item-num">Tujuan 2</span>
+            <div class="pillar-item">
+              <span class="pillar-roman">II.</span>
               <h4>Ibadah Sah &amp; Tidak Memberatkan</h4>
               <p>Memahami keringanan syariat (<em>rukhshah</em>) sesuai tuntunan Nabi ﷺ sehingga ibadah tetap sah dan khusyuk tanpa memaksakan kondisi fisik.</p>
             </div>
-            <div class="goal-item">
-              <span class="item-num">Tujuan 3</span>
+            <div class="pillar-item">
+              <span class="pillar-roman">III.</span>
               <h4>Meraih Ketenangan &amp; Husnul Khatimah</h4>
               <p>Menumbuhkan kelapangan dada, melatih prasangka baik (<em>husnudzon</em>) kepada Allah, dan membiasakan dzikir ringan menuju <em>husnul khatimah</em>.</p>
             </div>
@@ -1191,94 +1385,110 @@
       </div>
     </section>
 
-    <!-- Bagian 02: Gambaran Format & Kitab Rujukan -->
-    <section class="section section-alt" id="struktur">
+    <!-- Format Kelas & Kitab Rujukan -->
+    <section class="section section-paper" id="struktur">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Bagian 02 · Format Kelas &amp; Rujukan Ilmiah</span>
-          <h2 class="section-title">Gambaran Format &amp; Rujukan Kitab Utama</h2>
-          <p class="section-sub">Seluruh pembelajaran disusun berurutan dan bersumber dari kitab-kitab induk terpercaya <em>Ahlus Sunnah wal Jama'ah</em>.</p>
+        <span class="section-kicker">Format Kelas &amp; Rujukan Ilmiah</span>
+        <h2 class="section-title">Gambaran Format &amp; Kitab Rujukan Utama</h2>
+        <p class="section-lead">
+          Seluruh pembelajaran disusun berurutan dan bersumber dari kitab-kitab induk terpercaya <em>Ahlus Sunnah wal Jama'ah</em>.
+        </p>
+
+        <div class="spec-ledger">
+          <div class="spec-row">
+            <div class="spec-key">Nama Program</div>
+            <div class="spec-val">Program Agama Lansia 3 Bulan (Manhaj Salaf) — KIAS</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Format &amp; Durasi</div>
+            <div class="spec-val">Daring (<em>online</em> via Zoom / Google Meet), <strong>3× pertemuan sepekan</strong>, <strong>60 menit</strong> per sesi</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Total Pertemuan</div>
+            <div class="spec-val">3 Bulan (12 Pekan / Total <strong>36 Sesi</strong>)</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Pola Materi Pekanan</div>
+            <div class="spec-val">
+              <div class="inline-topics">
+                <span class="topic-marker is-aqidah"><span class="topic-dot"></span>Sesi 1: Aqidah</span>
+                <span class="topic-marker is-fiqih"><span class="topic-dot"></span>Sesi 2: Fiqih Ibadah &amp; Uzur</span>
+                <span class="topic-marker is-tazkiyah"><span class="topic-dot"></span>Sesi 3: Tazkiyatun Nufus &amp; Doa</span>
+              </div>
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Dukungan Belajar</div>
+            <div class="spec-val">Tampilan slide bertuliskan besar dan jelas, pendampingan teknis di kelas, serta <strong>Lembar Ringkas</strong> bacaan harian yang dibagikan di Grup WhatsApp</div>
+          </div>
         </div>
 
-        <div class="spec-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 30%;">Informasi Program</th>
-                <th>Keterangan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Nama Program</strong></td>
-                <td>Program Agama Lansia 3 Bulan (Manhaj Salaf) — KIAS</td>
-              </tr>
-              <tr>
-                <td><strong>Format &amp; Durasi</strong></td>
-                <td>Daring (<em>online</em> via Zoom / Google Meet), <strong>3× pertemuan sepekan</strong>, <strong>60 menit</strong> per sesi</td>
-              </tr>
-              <tr>
-                <td><strong>Total Pertemuan</strong></td>
-                <td>3 Bulan (12 Pekan / Total <strong>36 Sesi</strong>)</td>
-              </tr>
-              <tr>
-                <td><strong>Pola Materi Pekanan</strong></td>
-                <td>
-                  <div class="tag-row">
-                    <span class="session-tag tag-aqidah">Sesi 1: Aqidah</span>
-                    <span class="session-tag tag-fiqih">Sesi 2: Fiqih Ibadah &amp; Uzur</span>
-                    <span class="session-tag tag-tazkiyah">Sesi 3: Tazkiyatun Nufus &amp; Doa</span>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Dukungan Belajar Peserta</strong></td>
-                <td>Tampilan slide bertuliskan besar dan jelas, pendampingan teknis di kelas, serta <strong>Lembar Ringkas</strong> bacaan harian yang dibagikan di Grup WhatsApp</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="bibliography-wrap">
+          <h3 class="subsection-heading">Daftar Kitab Rujukan Utama</h3>
+          <div class="bibliography-grid">
+            <div class="bib-col">
+              <span class="bib-label meta-aqidah">Bidang Aqidah</span>
+              <h3>Aqidah &amp; Tauhid</h3>
+              <ul class="bib-list">
+                <li>
+                  <strong>Al-Ushul Ats-Tsalatsah</strong>
+                  <em>Syaikh Muhammad bin Abdul Wahhab</em>
+                </li>
+                <li>
+                  <strong>Syarah Tsalatsatul Ushul</strong>
+                  <em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>
+                </li>
+                <li>
+                  <strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong>
+                  <em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>
+                </li>
+              </ul>
+            </div>
 
-        <div class="books-grid">
-          <div class="book-col">
-            <span class="session-tag tag-aqidah">Bidang Aqidah</span>
-            <h3>Aqidah &amp; Tauhid</h3>
-            <ul class="clean-list">
-              <li><strong>Al-Ushul Ats-Tsalatsah</strong> (<em>Syaikh Muhammad bin Abdul Wahhab</em>)</li>
-              <li><strong>Syarah Tsalatsatul Ushul</strong> (<em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>)</li>
-              <li><strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong> (<em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>)</li>
-            </ul>
-          </div>
-          <div class="book-col is-fiqih">
-            <span class="session-tag tag-fiqih">Bidang Fiqih</span>
-            <h3>Fiqih Ibadah &amp; Uzur</h3>
-            <ul class="clean-list">
-              <li><strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong> (<em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>)</li>
-              <li><strong>Thaharah wa Shalatul Maridh / Fiqih Orang Sakit</strong> (<em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>)</li>
-            </ul>
-          </div>
-          <div class="book-col is-tazkiyah">
-            <span class="session-tag tag-tazkiyah">Bidang Tazkiyatun Nufus</span>
-            <h3>Adab, Hati &amp; Doa</h3>
-            <ul class="clean-list">
-              <li><strong>Riyadhus Shalihin</strong> (<em>Imam An-Nawawi</em>, dengan <em>Syarah Riyadhus Shalihin</em> oleh <em>Syaikh Ibnu Utsaimin</em>)</li>
-              <li><strong>Hisnul Muslim</strong> (<em>Syaikh Sa'id bin Ali bin Wahf Al-Qahthani</em>)</li>
-            </ul>
+            <div class="bib-col is-fiqih-col">
+              <span class="bib-label meta-fiqih">Bidang Fiqih</span>
+              <h3>Fiqih Ibadah &amp; Uzur</h3>
+              <ul class="bib-list">
+                <li>
+                  <strong>Ad-Durus Al-Muhimmah li 'Ammatil Ummah</strong>
+                  <em>Syaikh Abdul Aziz bin Abdullah bin Baz</em>
+                </li>
+                <li>
+                  <strong>Thaharah wa Shalatul Maridh / Fiqih Orang Sakit</strong>
+                  <em>Syaikh Muhammad bin Shalih Al-Utsaimin</em>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bib-col is-tazkiyah-col">
+              <span class="bib-label meta-tazkiyah">Bidang Tazkiyatun Nufus</span>
+              <h3>Adab, Hati &amp; Doa</h3>
+              <ul class="bib-list">
+                <li>
+                  <strong>Riyadhus Shalihin</strong>
+                  <em>Imam An-Nawawi, dengan Syarah Syaikh Ibnu Utsaimin</em>
+                </li>
+                <li>
+                  <strong>Hisnul Muslim</strong>
+                  <em>Syaikh Sa'id bin Ali bin Wahf Al-Qahthani</em>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bagian 03: Kurikulum 36 Sesi -->
+    <!-- Kurikulum 36 Sesi -->
     <section class="section" id="kurikulum">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Bagian 03 · Kurikulum Lengkap 3 Bulan</span>
-          <h2 class="section-title">Peta Kurikulum 12 Pekan / 36 Sesi</h2>
-          <p class="section-sub">Berikut rangkaian topik materi yang akan dipelajari secara bertahap selama 3 bulan. Bapak dan Ibu dapat memilih bulan, bidang, atau mencari topik tertentu.</p>
-        </div>
+        <span class="section-kicker">Kurikulum Lengkap 3 Bulan</span>
+        <h2 class="section-title">Peta Kurikulum 12 Pekan / 36 Sesi</h2>
+        <p class="section-lead">
+          Rangkaian topik materi yang dipelajari secara bertahap selama 3 bulan. Bapak dan Ibu dapat memilih bulan, menyaring bidang, atau mencari topik tertentu.
+        </p>
 
-        <div class="curriculum-controls">
+        <div class="curriculum-toolbar">
           <div class="tab-group" id="monthTabs" role="tablist" aria-label="Pilih Bulan Kurikulum">
             <button class="tab-btn active" type="button" data-month="all">Semua Bulan (36 Sesi)</button>
             <button class="tab-btn" type="button" data-month="1">Bulan 1 (Sesi 1–12)</button>
@@ -1301,13 +1511,19 @@
       </div>
     </section>
 
-    <!-- Bagian 04: Alur Kelas 60 Menit & 4 Kenyamanan Belajar -->
-    <section class="section section-alt" id="alur">
+    <!-- Alur Kelas 60 Menit & Kenyamanan Belajar -->
+    <section class="section section-paper" id="alur">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Bagian 04 · Suasana Kelas Ramah Lansia</span>
-          <h2 class="section-title">Alur Belajar 60 Menit &amp; Kenyamanan Peserta</h2>
-          <p class="section-sub">Setiap pertemuan berdurasi 60 menit dengan pembagian waktu yang santai agar Bapak dan Ibu tidak merasa lelah.</p>
+        <span class="section-kicker">Suasana Kelas Ramah Lansia</span>
+        <h2 class="section-title">Alur Belajar 60 Menit &amp; Kenyamanan Peserta</h2>
+        <p class="section-lead">
+          Setiap pertemuan berdurasi 60 menit dengan pembagian waktu yang tenang agar Bapak dan Ibu dapat menyimak tanpa merasa lelah.
+        </p>
+
+        <div class="rhythm-bar" aria-hidden="true">
+          <div class="rhythm-seg is-open" title="5 Menit Pembukaan"></div>
+          <div class="rhythm-seg is-core" title="45 Menit Materi Inti"></div>
+          <div class="rhythm-seg is-close" title="10 Menit Tanya Jawab &amp; Penutup"></div>
         </div>
 
         <div class="timeline-grid">
@@ -1334,44 +1550,54 @@
           </div>
         </div>
 
-        <div id="kenyamanan">
-          <h3 class="subsection-heading">4 Kemudahan Belajar bagi Bapak &amp; Ibu di Kelas KIAS</h3>
-          <div class="comfort-grid">
-            <div class="comfort-item">
-              <span class="item-num">01</span>
-              <h4>Huruf Besar &amp; Jelas di Layar</h4>
-              <p>
-                Tampilan materi di Zoom dibuat ringkas dengan huruf besar agar nyaman dibaca mata dan tidak membuat peserta kewalahan mencatat.
-              </p>
+        <div id="kenyamanan" class="comfort-layout">
+          <figure class="comfort-figure">
+            <div class="comfort-photo-frame">
+              <img
+                src="assets/comfort-ruang-keluarga.jpg"
+                alt="Sudut ruang keluarga tenang dengan kursi kayu, tablet di atas penyangga, buku catatan, dan teh hangat"
+              />
             </div>
-            <div class="comfort-item">
-              <span class="item-num">02</span>
-              <h4>Penyampaian Hangat &amp; Tempo Pelan</h4>
-              <p>
-                Bahasa yang digunakan ringan dan santun dengan penjelasan bertempo tenang, sehingga mudah diikuti oleh orang tua maupun lansia.
-              </p>
-            </div>
-            <div class="comfort-item">
-              <span class="item-num">03</span>
-              <h4>Tanpa Beban Hafalan Berat</h4>
-              <p>
-                Tidak ada ujian atau tuntutan hafalan yang memberatkan. Bacaan doa dan dzikir boleh dibaca langsung dari teks dengan tenang.
-              </p>
-            </div>
-            <div class="comfort-item">
-              <span class="item-num">04</span>
-              <h4>Lembar Ringkas di Grup WhatsApp</h4>
-              <p>
-                Setelah kelas selesai, ringkasan materi dibagikan di WhatsApp Group agar mudah dibaca ulang atau diamalkan bersama keluarga di rumah.
-              </p>
-            </div>
-          </div>
+            <figcaption class="comfort-caption">
+              Cukup duduk santai di ruang keluarga; materi disampaikan pelan dengan huruf besar yang nyaman di mata.
+            </figcaption>
+          </figure>
 
-          <div class="family-note">
-            <h3>Catatan Pendampingan Keluarga</h3>
-            <p>
-              Bagi putra, putri, atau anggota keluarga yang mendampingi orang tua mengikuti program ini, kehadiran keluarga untuk membantu membuka tautan Zoom atau membacakan kembali Lembar Ringkas di rumah sangat berarti bagi kelancaran belajar beliau.
-            </p>
+          <div>
+            <h3 class="subsection-heading">4 Kemudahan Belajar di Kelas KIAS</h3>
+            <div class="comfort-list">
+              <div class="comfort-entry">
+                <h4>Huruf Besar &amp; Jelas di Layar</h4>
+                <p>
+                  Tampilan materi di Zoom dibuat ringkas dengan huruf besar agar nyaman dibaca mata dan tidak membuat peserta kewalahan mencatat.
+                </p>
+              </div>
+              <div class="comfort-entry">
+                <h4>Penyampaian Hangat &amp; Tempo Pelan</h4>
+                <p>
+                  Bahasa yang digunakan ringan dan santun dengan penjelasan bertempo tenang, sehingga mudah diikuti oleh orang tua maupun lansia.
+                </p>
+              </div>
+              <div class="comfort-entry">
+                <h4>Tanpa Beban Hafalan Berat</h4>
+                <p>
+                  Tidak ada ujian atau tuntutan hafalan yang memberatkan. Bacaan doa dan dzikir boleh dibaca langsung dari teks dengan tenang.
+                </p>
+              </div>
+              <div class="comfort-entry">
+                <h4>Lembar Ringkas di Grup WhatsApp</h4>
+                <p>
+                  Setelah kelas selesai, ringkasan materi dibagikan di WhatsApp Group agar mudah dibaca ulang atau diamalkan bersama keluarga di rumah.
+                </p>
+              </div>
+            </div>
+
+            <div class="family-note">
+              <h3>Catatan Pendampingan Keluarga</h3>
+              <p>
+                Bagi putra, putri, atau anggota keluarga yang mendampingi orang tua mengikuti program ini, kehadiran keluarga untuk membantu membuka tautan Zoom atau membacakan kembali Lembar Ringkas di rumah sangat berarti bagi kelancaran belajar beliau.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -1380,19 +1606,23 @@
     <!-- Ajakan WhatsApp Penutup -->
     <section class="cta-section" id="kontak">
       <div class="container">
-        <div class="cta-box">
-          <span class="section-eyebrow">Pendaftaran &amp; Informasi Jadwal</span>
-          <h2>Ingin Mendaftar atau Bertanya Lebih Lanjut?</h2>
-          <p>
-            Silakan hubungi admin KIAS melalui WhatsApp untuk menanyakan jadwal kelas terdekat, cara bergabung via Zoom, atau mendaftarkan Bapak dan Ibu.
-          </p>
-          <a href="#" class="btn-wa" data-wa-link target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2a9.9 9.9 0 0 0-8.54 14.9L2 22l5.24-1.37A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.2-4.94-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.14.27.1 1.71.8 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
-            </svg>
-            Hubungi Admin via WhatsApp
-          </a>
-          <p class="cta-note">Tidak perlu sungkan bertanya — admin kami siap membantu Bapak &amp; Ibu dengan sabar.</p>
+        <div class="cta-sheet">
+          <div>
+            <span class="section-kicker">Pendaftaran &amp; Informasi Jadwal</span>
+            <h2>Ingin Mendaftar atau Bertanya Lebih Lanjut?</h2>
+            <p>
+              Silakan hubungi admin KIAS melalui WhatsApp untuk menanyakan jadwal kelas terdekat, cara bergabung via Zoom, atau mendaftarkan Bapak dan Ibu.
+            </p>
+          </div>
+          <div class="cta-action-col">
+            <a href="#" class="btn-wa" data-wa-link target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2a9.9 9.9 0 0 0-8.54 14.9L2 22l5.24-1.37A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.2-4.94-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.14.27.1 1.71.8 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+              </svg>
+              Hubungi Admin via WhatsApp
+            </a>
+            <p class="cta-note">Tidak perlu sungkan bertanya — admin kami siap membantu Bapak &amp; Ibu dengan sabar.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1538,10 +1768,10 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderReadOnlySessionCell(fieldLabel, tagClass, sessionObj) {
+    function renderReadOnlySessionCell(fieldLabel, metaClass, sessionObj) {
       return `
         <div class="session-td">
-          <span class="session-tag ${tagClass}">Sesi ${sessionObj.sesi} · ${escapeHtml(fieldLabel)}</span>
+          <span class="session-meta ${metaClass}">Sesi ${sessionObj.sesi} · ${escapeHtml(fieldLabel)}</span>
           <div class="session-title-text">${escapeHtml(sessionObj.title)}</div>
         </div>
       `;
@@ -1579,23 +1809,21 @@
             <h3>${escapeHtml(m.title)}</h3>
             <span>${escapeHtml(m.range)}</span>
           </div>
-          <div class="curriculum-wrap">
-            <div class="curriculum-grid" style="--topic-cols:${topicCols};">
-              <div class="curriculum-row is-head">
-                <div class="curriculum-head-cell">Pekan</div>
-                ${showAqidah ? `<div class="curriculum-head-cell">Sesi Aqidah</div>` : ""}
-                ${showFiqih ? `<div class="curriculum-head-cell">Sesi Fiqih Ibadah &amp; Uzur</div>` : ""}
-                ${showTazkiyah ? `<div class="curriculum-head-cell">Sesi Tazkiyatun Nufus &amp; Doa</div>` : ""}
-              </div>
-              ${m.weeks.map((w) => `
-                <div class="curriculum-row is-body">
-                  <div class="curriculum-week-cell">${escapeHtml(w.pekan)}</div>
-                  ${showAqidah ? renderReadOnlySessionCell("Aqidah", "tag-aqidah", w.aqidah) : ""}
-                  ${showFiqih ? renderReadOnlySessionCell("Fiqih Uzur", "tag-fiqih", w.fiqih) : ""}
-                  ${showTazkiyah ? renderReadOnlySessionCell("Tazkiyah & Doa", "tag-tazkiyah", w.tazkiyah) : ""}
-                </div>
-              `).join("")}
+          <div class="curriculum-grid" style="--topic-cols:${topicCols};">
+            <div class="curriculum-row is-head">
+              <div class="curriculum-head-cell">Pekan</div>
+              ${showAqidah ? `<div class="curriculum-head-cell">Sesi Aqidah</div>` : ""}
+              ${showFiqih ? `<div class="curriculum-head-cell">Sesi Fiqih Ibadah &amp; Uzur</div>` : ""}
+              ${showTazkiyah ? `<div class="curriculum-head-cell">Sesi Tazkiyatun Nufus &amp; Doa</div>` : ""}
             </div>
+            ${m.weeks.map((w) => `
+              <div class="curriculum-row is-body">
+                <div class="curriculum-week-cell">${escapeHtml(w.pekan)}</div>
+                ${showAqidah ? renderReadOnlySessionCell("Aqidah", "meta-aqidah", w.aqidah) : ""}
+                ${showFiqih ? renderReadOnlySessionCell("Fiqih Uzur", "meta-fiqih", w.fiqih) : ""}
+                ${showTazkiyah ? renderReadOnlySessionCell("Tazkiyah & Doa", "meta-tazkiyah", w.tazkiyah) : ""}
+              </div>
+            `).join("")}
           </div>
         </div>
       `).join("");
