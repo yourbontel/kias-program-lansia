@@ -134,7 +134,7 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -171,15 +171,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 74px;
+      gap: 20px;
+      min-height: 72px;
       padding: 12px 0;
     }
 
     .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       flex-shrink: 0;
@@ -188,37 +188,41 @@
     .brand-mark {
       font-family: "Lora", Georgia, serif;
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 20px;
+      line-height: 1;
       letter-spacing: 0.06em;
       color: var(--accent-text);
       border: 1.5px solid var(--accent);
-      padding: 4px 10px;
+      padding: 7px 11px;
       border-radius: 6px;
     }
 
     .brand-sub {
-      font-size: 0.85rem;
+      font-size: 15px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 15.5px;
       font-weight: 600;
       padding: 8px 12px;
       border-radius: 6px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -239,7 +243,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 14.5px;
       font-weight: 700;
       min-height: 44px;
       padding: 0 13px;
@@ -248,6 +252,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -964,15 +969,23 @@
     /* =========================================================
        RESPONSIVE (TETAP MUDAH DIAKSES LANSIA DI HP)
        ========================================================= */
+    @media (max-width: 1060px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
     @media (max-width: 960px) {
       .header-inner {
         flex-wrap: wrap;
+        gap: 12px;
       }
 
       .nav-links {
         order: 3;
         width: 100%;
-        padding-top: 8px;
+        justify-content: flex-start;
+        padding-top: 10px;
         border-top: 1px solid var(--border);
         overflow-x: auto;
         flex-wrap: nowrap;
@@ -1050,15 +1063,15 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-mark">KIAS</span>
-        <span class="brand-sub">Program Agama Lansia 3 Bulan</span>
+        <span class="brand-sub">Program Lansia</span>
       </a>
 
       <nav class="nav-links" aria-label="Navigasi Halaman">
         <a href="#manfaat">Manfaat</a>
         <a href="#struktur">Kitab Rujukan</a>
-        <a href="#kurikulum">Kurikulum 36 Sesi</a>
+        <a href="#kurikulum">Kurikulum</a>
         <a href="#alur">Alur Belajar</a>
-        <a href="#kontak">Daftar WhatsApp</a>
+        <a href="#kontak">Daftar</a>
       </nav>
 
       <div class="reader-controls" aria-label="Pengaturan Tampilan Baca">
